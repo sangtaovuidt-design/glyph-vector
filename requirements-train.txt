@@ -1,0 +1,7 @@
+# Full training, dataset synthesis, font shaping & evaluation dependencies
+-r requirements.txt
+uharfbuzz>=0.39.0
+fonttools>=4.47.0
+shapely>=2.0.0
+matplotlib>=3.8.0
+pymupdf>=1.24.0

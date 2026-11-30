@@ -1,0 +1,46 @@
+# Glyph Vector V9 MCP Server
+
+Stdio Model Context Protocol (MCP) server exposing V9 Dual-Head vectorization tools so AI assistants (**Antigravity**, **Claude Desktop**, **Claude Code**, **Cursor**) can inspect raster glyph images and generate Adobe Illustrator-ready SVG/PDF curves directly.
+
+## Exposed Tools
+
+- **`get_model_info(checkpoint="", config="")`**
+  Returns the loaded `GlyphBoundaryNetV9` checkpoint path, SHA-256 hash, parameter count (`432,058`), active device (`cuda`/`cpu`), and export optimizer config.
+- **`inspect_glyph_image(image_path)`**
+  Reads image resolution, DPI metadata, ink pixel count, estimated stroke width, and line-segmentation bounding boxes without generating files.
+- **`vectorize_image(image_path, output_svg="", checkpoint="", config="", already_framed=False)`**
+  Runs V9 Dual-Head inference (model cached in memory), exports `.svg`, `_page.svg`, `_page.pdf`, `.png`, and `.json`, and reports `anchor_points`, `legacy_fallback_regions`, `iou`, `mean_boundary_distance_px`, and `topology`.
+
+## Client Configuration
+
+Install dependencies from the repo root:
+```bash
+pip install -r requirements.txt
+```
+
+### Antigravity / Claude Desktop / Cursor (`mcp_config.json`)
+Replace the Python path and repository path for your machine:
+
+```json
+{
+  "mcpServers": {
+    "glyph-vector": {
+      "command": "C:/Users/Admin/Anaconda3/python.exe",
+      "args": [
+        "D:/glyph_vector/mcp_server/glyph_vector_mcp.py"
+      ]
+    }
+  }
+}
+```
+
+### Claude Code CLI
+```bash
+claude mcp add glyph-vector -- python /absolute/path/to/glyph-vector/mcp_server/glyph_vector_mcp.py
+```
+
+### Self-Test
+Verify locally before connecting an AI client:
+```bash
+python mcp_server/glyph_vector_mcp.py --self-test
+```
