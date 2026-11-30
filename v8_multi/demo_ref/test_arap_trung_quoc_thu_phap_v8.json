@@ -1,0 +1,23 @@
+{
+  "neural_model_used": true,
+  "revision": "v8-micro-fillet-and-sharp-corner-balanced",
+  "epoch": 12,
+  "checkpoint_sha256": "510d2f0ab0058323ac898686dbb3a858e09e2c145f017c6da3b5a78ba6d4bb71",
+  "input_sha256": "31699bededbe1af81c83fb3c2a8ee61e7019b512649311bb4aeebf0a36966402",
+  "source": "media_1796021610299_25ab7d2b.tif",
+  "regions_processed": 7,
+  "original_size": [
+    2480,
+    3508
+  ],
+  "closed_contours": 67,
+  "anchor_points": 1272,
+  "cubic_segments": 953,
+  "line_segments": 319,
+  "legacy_fallback_regions": 1,
+  "optimizer": {
+    "tolerance": 0.25,
+    "smoothing": 0.8,
+    "corner_angle": 55
+  }
+}

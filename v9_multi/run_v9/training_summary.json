@@ -1,0 +1,86 @@
+{
+  "status": "completed",
+  "epochs_run": 12,
+  "best_epoch": 8,
+  "best_metrics": {
+    "val_v9": {
+      "geometric_sdf_loss": 0.0093921823733981,
+      "corner_mae": 0.01042327607871266,
+      "mask_iou": 0.9899238114953041,
+      "corner_head_f1": 0.5774573467448354,
+      "by_category": {
+        "v9_arab_round": {
+          "count": 148,
+          "mask_iou": 0.9938758180753605,
+          "corner_head_f1": 0.6069874366795694
+        },
+        "v9_lat_serif_round": {
+          "count": 292,
+          "mask_iou": 0.9770705301875937,
+          "corner_head_f1": 0.42683395188403866
+        },
+        "v9_micro_fillet": {
+          "count": 280,
+          "mask_iou": 0.9958248153328896,
+          "corner_head_f1": 0.4793124964859869
+        },
+        "v9_sharp_contrast": {
+          "count": 280,
+          "mask_iou": 0.9953380261148725,
+          "corner_head_f1": 0.8170721183930124
+        }
+      }
+    },
+    "val_v8": {
+      "geometric_sdf_loss": 0.010130305304984375,
+      "corner_mae": 0.012073999708667455,
+      "mask_iou": 0.9869342658214453,
+      "corner_head_f1": 0.5769310745927392,
+      "by_category": {
+        "micro_fillet": {
+          "count": 260,
+          "mask_iou": 0.9949783167013755,
+          "corner_head_f1": 0.3729216301455521
+        },
+        "replay_arabic": {
+          "count": 150,
+          "mask_iou": 0.9866518859068553,
+          "corner_head_f1": 0.6187598057587942
+        },
+        "replay_calligraphy": {
+          "count": 150,
+          "mask_iou": 0.9800246051947276,
+          "corner_head_f1": 0.44093215697134536
+        },
+        "replay_cjk": {
+          "count": 150,
+          "mask_iou": 0.9877728414535523,
+          "corner_head_f1": 0.6009787295262019
+        },
+        "replay_v6_latin_vi": {
+          "count": 150,
+          "mask_iou": 0.98226744612058,
+          "corner_head_f1": 0.6630328836043676
+        },
+        "rounded_arab": {
+          "count": 176,
+          "mask_iou": 0.9942522550171072,
+          "corner_head_f1": 0.6931340687654235
+        },
+        "rounded_serif": {
+          "count": 344,
+          "mask_iou": 0.9757782792629197,
+          "corner_head_f1": 0.5239672291547407
+        },
+        "sharp_contrast": {
+          "count": 260,
+          "mask_iou": 0.9950545840538465,
+          "corner_head_f1": 0.7631364583969116
+        }
+      }
+    }
+  },
+  "best_checkpoint_sha256": "7412e625ce333db346fc9dffd8d16a5076b3b985989ae7fbf0d8b5ac3e9a3b8b",
+  "seconds": 1860.1409999998286,
+  "test_used_for_selection": false
+}

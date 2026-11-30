@@ -6,12 +6,16 @@ __pycache__/
 *.pyc
 *.pyo
 
-# Large downloaded font binaries (re-fetched via v7_multi/fetch_v7_fonts.py + prepare_fonts_static.py)
+# Large downloaded font binaries (re-fetched via v7_multi/fetch_v7_fonts.py + prepare_fonts_static.py, v8_multi/fetch_v8_fonts.py)
 v7_fonts/**/*.ttf
 v7_fonts/**/*.otf
 v7_fonts/**/*.ttc
+v8_fonts/**/*.ttf
+v8_fonts/**/*.otf
+v8_fonts/**/*.ttc
 
-# Large evaluation prediction dumps (regenerated via evaluate_v6.py / evaluate_v7.py)
+# Large evaluation prediction dumps (regenerated via evaluate_v6.py / evaluate_v7.py / evaluate_v8.py / evaluate_v9.py)
+**/predictions/
 **/eval_test/predictions/
 **/eval_test_multi/predictions/
 **/eval_test_single/predictions/

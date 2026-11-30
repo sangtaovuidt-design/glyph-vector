@@ -1,0 +1,189 @@
+{
+  "test_v8": {
+    "overall": {
+      "count": 1160,
+      "mean_anchors": 53.80948275862069,
+      "mean_iou": 0.9815272897581425,
+      "mean_boundary_distance_px": 0.10020287468157935,
+      "mean_p99_px": 1.0451564991401359,
+      "legacy_fallback_images": 353,
+      "topology_matches": 1005
+    },
+    "by_category": {
+      "micro_fillet": {
+        "count": 200,
+        "mean_anchors": 19.39,
+        "mean_iou": 0.9886941595681347,
+        "mean_boundary_distance_px": 0.08713682312536275,
+        "mean_p99_px": 1.0,
+        "legacy_fallback_images": 28,
+        "topology_matches": 193
+      },
+      "replay_arabic": {
+        "count": 100,
+        "mean_anchors": 66.9,
+        "mean_iou": 0.9786810758710288,
+        "mean_boundary_distance_px": 0.11754515403571655,
+        "mean_p99_px": 1.004142135623731,
+        "legacy_fallback_images": 50,
+        "topology_matches": 91
+      },
+      "replay_calligraphy": {
+        "count": 100,
+        "mean_anchors": 79.03,
+        "mean_iou": 0.9743174325571777,
+        "mean_boundary_distance_px": 0.12394712895072285,
+        "mean_p99_px": 1.1932566994814158,
+        "legacy_fallback_images": 62,
+        "topology_matches": 67
+      },
+      "replay_cjk": {
+        "count": 100,
+        "mean_anchors": 95.21,
+        "mean_iou": 0.9819744321122963,
+        "mean_boundary_distance_px": 0.09009398279462065,
+        "mean_p99_px": 0.98,
+        "legacy_fallback_images": 34,
+        "topology_matches": 79
+      },
+      "replay_v6_latin_vi": {
+        "count": 100,
+        "mean_anchors": 54.85,
+        "mean_iou": 0.9761459055872314,
+        "mean_boundary_distance_px": 0.10777479991403259,
+        "mean_p99_px": 1.0283809945519793,
+        "legacy_fallback_images": 23,
+        "topology_matches": 88
+      },
+      "rounded_arab": {
+        "count": 88,
+        "mean_anchors": 50.68181818181818,
+        "mean_iou": 0.9891008019682885,
+        "mean_boundary_distance_px": 0.08951909764346598,
+        "mean_p99_px": 0.9886363636363636,
+        "legacy_fallback_images": 20,
+        "topology_matches": 77
+      },
+      "rounded_cjk_serif": {
+        "count": 88,
+        "mean_anchors": 107.80681818181819,
+        "mean_iou": 0.9686532982540094,
+        "mean_boundary_distance_px": 0.11402935413501926,
+        "mean_p99_px": 1.3460729062513261,
+        "legacy_fallback_images": 47,
+        "topology_matches": 61
+      },
+      "rounded_serif": {
+        "count": 184,
+        "mean_anchors": 64.20108695652173,
+        "mean_iou": 0.9775983558061315,
+        "mean_boundary_distance_px": 0.10712907172886511,
+        "mean_p99_px": 1.011416370376654,
+        "legacy_fallback_images": 58,
+        "topology_matches": 157
+      },
+      "sharp_contrast": {
+        "count": 200,
+        "mean_anchors": 15.91,
+        "mean_iou": 0.9878024065257729,
+        "mean_boundary_distance_px": 0.08623925240716168,
+        "mean_p99_px": 1.0012426406871193,
+        "legacy_fallback_images": 31,
+        "topology_matches": 192
+      }
+    }
+  },
+  "test_v7": {
+    "overall": {
+      "count": 1310,
+      "mean_anchors": 75.87786259541984,
+      "mean_iou": 0.97725629824956,
+      "mean_boundary_distance_px": 0.11356684822511008,
+      "mean_p99_px": 1.075883861293985,
+      "legacy_fallback_images": 561,
+      "topology_matches": 1072
+    },
+    "by_category": {
+      "arabic": {
+        "count": 355,
+        "mean_anchors": 65.30985915492958,
+        "mean_iou": 0.9791932168333407,
+        "mean_boundary_distance_px": 0.1155963632472708,
+        "mean_p99_px": 1.0405284941801403,
+        "legacy_fallback_images": 139,
+        "topology_matches": 323
+      },
+      "calligraphy": {
+        "count": 365,
+        "mean_anchors": 78.9041095890411,
+        "mean_iou": 0.9744927981929825,
+        "mean_boundary_distance_px": 0.12691729884690392,
+        "mean_p99_px": 1.1148876512834873,
+        "legacy_fallback_images": 233,
+        "topology_matches": 251
+      },
+      "cjk": {
+        "count": 350,
+        "mean_anchors": 95.99428571428571,
+        "mean_iou": 0.9797710442590947,
+        "mean_boundary_distance_px": 0.09999305042213069,
+        "mean_p99_px": 1.1007424754750066,
+        "legacy_fallback_images": 125,
+        "topology_matches": 286
+      },
+      "v6_latin_vi": {
+        "count": 240,
+        "mean_anchors": 57.57083333333333,
+        "mean_iou": 0.9749267579165245,
+        "mean_boundary_distance_px": 0.11005616873019765,
+        "mean_p99_px": 1.0326099321935225,
+        "legacy_fallback_images": 64,
+        "topology_matches": 212
+      }
+    }
+  },
+  "v6_test_multi": {
+    "overall": {
+      "count": 620,
+      "mean_anchors": 55.693548387096776,
+      "mean_iou": 0.9757164204653925,
+      "mean_boundary_distance_px": 0.10887508940174082,
+      "mean_p99_px": 1.0390666725405096,
+      "legacy_fallback_images": 158,
+      "topology_matches": 546
+    },
+    "by_category": {
+      "all": {
+        "count": 620,
+        "mean_anchors": 55.693548387096776,
+        "mean_iou": 0.9757164204653925,
+        "mean_boundary_distance_px": 0.10887508940174082,
+        "mean_p99_px": 1.0390666725405096,
+        "legacy_fallback_images": 158,
+        "topology_matches": 546
+      }
+    }
+  },
+  "v5_test_single": {
+    "overall": {
+      "count": 1176,
+      "mean_anchors": 28.141156462585034,
+      "mean_iou": 0.9895058229078619,
+      "mean_boundary_distance_px": 0.10081694420007772,
+      "mean_p99_px": 1.0331984850323308,
+      "legacy_fallback_images": 7,
+      "topology_matches": 1168
+    },
+    "by_category": {
+      "all": {
+        "count": 1176,
+        "mean_anchors": 28.141156462585034,
+        "mean_iou": 0.9895058229078619,
+        "mean_boundary_distance_px": 0.10081694420007772,
+        "mean_p99_px": 1.0331984850323308,
+        "legacy_fallback_images": 7,
+        "topology_matches": 1168
+      }
+    }
+  }
+}

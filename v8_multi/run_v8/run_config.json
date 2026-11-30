@@ -1,0 +1,124 @@
+{
+  "architecture": {
+    "name": "GlyphBoundaryNet-v8",
+    "tile_size": 256,
+    "distance_scale": 12.0,
+    "preprocessing": "antialias-aware signed distance at arbitrary (H, W), GroupNorm-free local FCN",
+    "channels": [
+      16,
+      32,
+      48,
+      64
+    ]
+  },
+  "param_count": 406833,
+  "init_checkpoint": "D:\\glyph_vector\\v7_multi\\run_v7\\best.pt",
+  "epochs_planned": 12,
+  "batch_size": 32,
+  "learning_rate": 0.00025,
+  "non_regression_max_drop": 0.0005,
+  "baseline": {
+    "val_v8": {
+      "geometric_sdf_loss": 0.010798564498274085,
+      "corner_mae": 0.013046953069129901,
+      "mask_iou": 0.9861447534183176,
+      "by_category": {
+        "micro_fillet": {
+          "count": 260,
+          "geometric_sdf_loss": 0.01787627323691805,
+          "corner_mae": 0.019023546346131927,
+          "mask_iou": 0.9948613558824245
+        },
+        "replay_arabic": {
+          "count": 150,
+          "geometric_sdf_loss": 0.006278170269603531,
+          "corner_mae": 0.009821508340537547,
+          "mask_iou": 0.9861306035518647
+        },
+        "replay_calligraphy": {
+          "count": 150,
+          "geometric_sdf_loss": 0.0028168971456276875,
+          "corner_mae": 0.005787399218728145,
+          "mask_iou": 0.9795463856061299
+        },
+        "replay_cjk": {
+          "count": 150,
+          "geometric_sdf_loss": 0.02310979085615448,
+          "corner_mae": 0.026645754248990367,
+          "mask_iou": 0.9872814659277598
+        },
+        "replay_v6_latin_vi": {
+          "count": 150,
+          "geometric_sdf_loss": 0.007321360427013133,
+          "corner_mae": 0.011269044230769699,
+          "mask_iou": 0.9820709196726481
+        },
+        "rounded_arab": {
+          "count": 176,
+          "geometric_sdf_loss": 0.010206113963001619,
+          "corner_mae": 0.01170586246139878,
+          "mask_iou": 0.9940438094464216
+        },
+        "rounded_serif": {
+          "count": 344,
+          "geometric_sdf_loss": 0.013666666510352813,
+          "corner_mae": 0.015592858953019713,
+          "mask_iou": 0.9732223168708557
+        },
+        "sharp_contrast": {
+          "count": 260,
+          "geometric_sdf_loss": 0.0024433561298512637,
+          "corner_mae": 0.0038390377095381084,
+          "mask_iou": 0.9946878822950217
+        }
+      }
+    },
+    "val_v7": {
+      "geometric_sdf_loss": 0.00991544451835391,
+      "corner_mae": 0.013193764668195924,
+      "mask_iou": 0.9837595369063967,
+      "by_category": {
+        "arabic": {
+          "count": 500,
+          "geometric_sdf_loss": 0.006003962585469708,
+          "corner_mae": 0.009458135938737542,
+          "mask_iou": 0.9851825141906738
+        },
+        "calligraphy": {
+          "count": 513,
+          "geometric_sdf_loss": 0.0024472144836018435,
+          "corner_mae": 0.005487024000270354,
+          "mask_iou": 0.9798029669311776
+        },
+        "cjk": {
+          "count": 515,
+          "geometric_sdf_loss": 0.023050714318710606,
+          "corner_mae": 0.02605205867823792,
+          "mask_iou": 0.9864163195045249
+        },
+        "v6_latin_vi": {
+          "count": 400,
+          "geometric_sdf_loss": 0.0074711420860694485,
+          "corner_mae": 0.011192141948704375,
+          "mask_iou": 0.9836345086991787
+        }
+      }
+    },
+    "val_v6": {
+      "geometric_sdf_loss": 0.00731471159132828,
+      "corner_mae": 0.011200345734808555,
+      "mask_iou": 0.983492164115111
+    },
+    "val_v5": {
+      "geometric_sdf_loss": 0.0009467748104897218,
+      "corner_mae": 0.0034930813239586233,
+      "mask_iou": 0.995850464492065
+    },
+    "val_v5_it": {
+      "geometric_sdf_loss": 0.0015537609014288699,
+      "corner_mae": 0.004284509138792569,
+      "mask_iou": 0.9946941387693898
+    }
+  },
+  "test_used_for_selection": false
+}

@@ -1,0 +1,94 @@
+{
+  "overall": {
+    "count": 1160,
+    "mean_anchors": 53.80948275862069,
+    "mean_iou": 0.9815272897581425,
+    "mean_boundary_distance_px": 0.10020287468157935,
+    "mean_p99_px": 1.0451564991401359,
+    "legacy_fallback_images": 353,
+    "topology_matches": 1005
+  },
+  "by_category": {
+    "micro_fillet": {
+      "count": 200,
+      "mean_anchors": 19.39,
+      "mean_iou": 0.9886941595681347,
+      "mean_boundary_distance_px": 0.08713682312536275,
+      "mean_p99_px": 1.0,
+      "legacy_fallback_images": 28,
+      "topology_matches": 193
+    },
+    "replay_arabic": {
+      "count": 100,
+      "mean_anchors": 66.9,
+      "mean_iou": 0.9786810758710288,
+      "mean_boundary_distance_px": 0.11754515403571655,
+      "mean_p99_px": 1.004142135623731,
+      "legacy_fallback_images": 50,
+      "topology_matches": 91
+    },
+    "replay_calligraphy": {
+      "count": 100,
+      "mean_anchors": 79.03,
+      "mean_iou": 0.9743174325571777,
+      "mean_boundary_distance_px": 0.12394712895072285,
+      "mean_p99_px": 1.1932566994814158,
+      "legacy_fallback_images": 62,
+      "topology_matches": 67
+    },
+    "replay_cjk": {
+      "count": 100,
+      "mean_anchors": 95.21,
+      "mean_iou": 0.9819744321122963,
+      "mean_boundary_distance_px": 0.09009398279462065,
+      "mean_p99_px": 0.98,
+      "legacy_fallback_images": 34,
+      "topology_matches": 79
+    },
+    "replay_v6_latin_vi": {
+      "count": 100,
+      "mean_anchors": 54.85,
+      "mean_iou": 0.9761459055872314,
+      "mean_boundary_distance_px": 0.10777479991403259,
+      "mean_p99_px": 1.0283809945519793,
+      "legacy_fallback_images": 23,
+      "topology_matches": 88
+    },
+    "rounded_arab": {
+      "count": 88,
+      "mean_anchors": 50.68181818181818,
+      "mean_iou": 0.9891008019682885,
+      "mean_boundary_distance_px": 0.08951909764346598,
+      "mean_p99_px": 0.9886363636363636,
+      "legacy_fallback_images": 20,
+      "topology_matches": 77
+    },
+    "rounded_cjk_serif": {
+      "count": 88,
+      "mean_anchors": 107.80681818181819,
+      "mean_iou": 0.9686532982540094,
+      "mean_boundary_distance_px": 0.11402935413501926,
+      "mean_p99_px": 1.3460729062513261,
+      "legacy_fallback_images": 47,
+      "topology_matches": 61
+    },
+    "rounded_serif": {
+      "count": 184,
+      "mean_anchors": 64.20108695652173,
+      "mean_iou": 0.9775983558061315,
+      "mean_boundary_distance_px": 0.10712907172886511,
+      "mean_p99_px": 1.011416370376654,
+      "legacy_fallback_images": 58,
+      "topology_matches": 157
+    },
+    "sharp_contrast": {
+      "count": 200,
+      "mean_anchors": 15.91,
+      "mean_iou": 0.9878024065257729,
+      "mean_boundary_distance_px": 0.08623925240716168,
+      "mean_p99_px": 1.0012426406871193,
+      "legacy_fallback_images": 31,
+      "topology_matches": 192
+    }
+  }
+}
