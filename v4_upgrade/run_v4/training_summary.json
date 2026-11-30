@@ -1,0 +1,13 @@
+{
+  "status": "completed",
+  "epochs_run": 12,
+  "best_epoch": 12,
+  "best_val_metrics": {
+    "geometric_loss": 0.0011354337091354803,
+    "v4_loss": 0.004183007206122421,
+    "mask_iou": 0.9920807138315401
+  },
+  "best_checkpoint_sha256": "20bbd251f4ba966509df8d0d96edf1c293eb032fe1ac266c80f8e7d71a4a5b83",
+  "seconds": 1034.2161126998253,
+  "test_used_for_selection": false
+}

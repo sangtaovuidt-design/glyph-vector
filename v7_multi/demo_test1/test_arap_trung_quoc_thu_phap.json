@@ -1,0 +1,23 @@
+{
+  "neural_model_used": true,
+  "revision": "v7-multilingual-cjk-arabic-calligraphy",
+  "epoch": 11,
+  "checkpoint_sha256": "40d2a18ecb3e9656ecc65064082ef02e5948df00222d7fcf8476a394593f9390",
+  "input_sha256": "31699bededbe1af81c83fb3c2a8ee61e7019b512649311bb4aeebf0a36966402",
+  "source": "media_1796019108176_599ee0b4.tif",
+  "regions_processed": 7,
+  "original_size": [
+    2480,
+    3508
+  ],
+  "closed_contours": 71,
+  "anchor_points": 1230,
+  "cubic_segments": 929,
+  "line_segments": 301,
+  "legacy_fallback_regions": 1,
+  "optimizer": {
+    "tolerance": 0.25,
+    "smoothing": 0.8,
+    "corner_angle": 55
+  }
+}

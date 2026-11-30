@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0",
+  "group_id": "noto_mono__U004C",
+  "font_id": "noto_mono",
+  "character": "L",
+  "codepoint": "U+004C",
+  "glyph_name": "L",
+  "split": "train",
+  "coordinate_system": "SVG pixels, x right, y down",
+  "canvas": [
+    256,
+    256
+  ],
+  "fill_rule": "nonzero",
+  "commands": [
+    {
+      "op": "M",
+      "values": [
+        69.526676,
+        232.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        69.526676,
+        24.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        96.131327,
+        24.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        96.131327,
+        208.383037
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        186.473324,
+        208.383037
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        186.473324,
+        232.0
+      ]
+    },
+    {
+      "op": "Z",
+      "values": []
+    }
+  ],
+  "path_d": "M69.526676 232 L69.526676 24 L96.131327 24 L96.131327 208.383037 L186.473324 208.383037 L186.473324 232 Z",
+  "original_font_units_commands": [
+    {
+      "op": "M",
+      "values": [
+        233.0,
+        0.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        233.0,
+        1462.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        420.0,
+        1462.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        420.0,
+        166.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        1055.0,
+        166.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        1055.0,
+        0.0
+      ]
+    },
+    {
+      "op": "Z",
+      "values": []
+    }
+  ],
+  "original_bbox_font_units": [
+    233,
+    0,
+    1055,
+    1462
+  ],
+  "advance_width_font_units": 1229,
+  "units_per_em": 2048,
+  "font_to_svg_matrix": [
+    0.14227086183310533,
+    0,
+    0,
+    -0.14227086183310533,
+    36.377564979480155,
+    232.0
+  ],
+  "baseline_y_svg": 232.0,
+  "rounding_decimals": 6
+}

@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0",
+  "group_id": "dejavu_sans__U004C",
+  "font_id": "dejavu_sans",
+  "character": "L",
+  "codepoint": "U+004C",
+  "glyph_name": "L",
+  "split": "train",
+  "coordinate_system": "SVG pixels, x right, y down",
+  "canvas": [
+    256,
+    256
+  ],
+  "fill_rule": "nonzero",
+  "commands": [
+    {
+      "op": "M",
+      "values": [
+        63.287341,
+        24.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        91.429337,
+        24.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        91.429337,
+        208.316142
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        192.712659,
+        208.316142
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        192.712659,
+        232.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        63.287341,
+        232.0
+      ]
+    },
+    {
+      "op": "Z",
+      "values": []
+    }
+  ],
+  "path_d": "M63.287341 24 L91.429337 24 L91.429337 208.316142 L192.712659 208.316142 L192.712659 232 L63.287341 232 Z",
+  "original_font_units_commands": [
+    {
+      "op": "M",
+      "values": [
+        201.0,
+        1493.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        403.0,
+        1493.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        403.0,
+        170.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        1130.0,
+        170.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        1130.0,
+        0.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        201.0,
+        0.0
+      ]
+    },
+    {
+      "op": "Z",
+      "values": []
+    }
+  ],
+  "original_bbox_font_units": [
+    201,
+    0,
+    1130,
+    1493
+  ],
+  "advance_width_font_units": 1141,
+  "units_per_em": 2048,
+  "font_to_svg_matrix": [
+    0.13931681178834562,
+    0,
+    0,
+    -0.13931681178834562,
+    35.28466175485599,
+    232.0
+  ],
+  "baseline_y_svg": 232.0,
+  "rounding_decimals": 6
+}

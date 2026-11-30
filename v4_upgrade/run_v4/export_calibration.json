@@ -1,0 +1,87 @@
+{
+  "split": "validation only",
+  "seed": 44,
+  "glyph_groups": 32,
+  "images": 95,
+  "v3_baseline": {
+    "iou": 0.9846214659577558,
+    "mean_boundary_distance_px": 0.15511936121617273,
+    "anchors": 34.589473684210525,
+    "topology_matches": 95
+  },
+  "candidates": [
+    {
+      "config": {
+        "tolerance": 0.15,
+        "smoothing": 0.8,
+        "corner_angle": 55
+      },
+      "iou": 0.9895613872073283,
+      "mean_boundary_distance_px": 0.10193356659130183,
+      "anchors": 35.37894736842105,
+      "topology_matches": 95,
+      "eligible": true
+    },
+    {
+      "config": {
+        "tolerance": 0.2,
+        "smoothing": 0.8,
+        "corner_angle": 55
+      },
+      "iou": 0.9884184686093724,
+      "mean_boundary_distance_px": 0.11324734735502019,
+      "anchors": 28.88421052631579,
+      "topology_matches": 95,
+      "eligible": true
+    },
+    {
+      "config": {
+        "tolerance": 0.25,
+        "smoothing": 0.8,
+        "corner_angle": 55
+      },
+      "iou": 0.9875561894739251,
+      "mean_boundary_distance_px": 0.12366081493511678,
+      "anchors": 25.305263157894736,
+      "topology_matches": 95,
+      "eligible": true
+    },
+    {
+      "config": {
+        "tolerance": 0.35,
+        "smoothing": 0.8,
+        "corner_angle": 55
+      },
+      "iou": 0.9856368349701963,
+      "mean_boundary_distance_px": 0.143055179703444,
+      "anchors": 20.905263157894737,
+      "topology_matches": 95,
+      "eligible": true
+    },
+    {
+      "config": {
+        "tolerance": 0.45,
+        "smoothing": 0.8,
+        "corner_angle": 55
+      },
+      "iou": 0.9833416655991277,
+      "mean_boundary_distance_px": 0.1666792315078399,
+      "anchors": 18.873684210526317,
+      "topology_matches": 94,
+      "eligible": false
+    }
+  ],
+  "selected": {
+    "config": {
+      "tolerance": 0.35,
+      "smoothing": 0.8,
+      "corner_angle": 55
+    },
+    "iou": 0.9856368349701963,
+    "mean_boundary_distance_px": 0.143055179703444,
+    "anchors": 20.905263157894737,
+    "topology_matches": 95,
+    "eligible": true
+  },
+  "selection_rule": "Fewest mean anchors among candidates maintaining >= v3 validation IoU (-0.05pp), boundary distance (+0.005px), and topology matches."
+}

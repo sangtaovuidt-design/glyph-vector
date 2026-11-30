@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "group_id": "dejavu_sans__U00EC",
+  "font_id": "dejavu_sans",
+  "character": "ì",
+  "codepoint": "U+00EC",
+  "glyph_name": "igrave",
+  "split": "train",
+  "coordinate_system": "SVG pixels, x right, y down",
+  "canvas": [
+    256,
+    256
+  ],
+  "fill_rule": "nonzero",
+  "commands": [
+    {
+      "op": "M",
+      "values": [
+        122.603175,
+        24.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        158.412698,
+        71.492063
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        138.984127,
+        71.492063
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        97.587302,
+        24.0
+      ]
+    },
+    {
+      "op": "Z",
+      "values": []
+    },
+    {
+      "op": "M",
+      "values": [
+        129.333333,
+        89.777778
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        152.698413,
+        89.777778
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        152.698413,
+        232.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        129.333333,
+        232.0
+      ]
+    },
+    {
+      "op": "Z",
+      "values": []
+    },
+    {
+      "op": "M",
+      "values": [
+        141.015873,
+        86.349206
+      ]
+    },
+    {
+      "op": "Z",
+      "values": []
+    }
+  ],
+  "path_d": "M122.603175 24 L158.412698 71.492063 L138.984127 71.492063 L97.587302 24 Z M129.333333 89.777778 L152.698413 89.777778 L152.698413 232 L129.333333 232 Z M141.015873 86.349206 Z",
+  "original_font_units_commands": [
+    {
+      "op": "M",
+      "values": [
+        140.0,
+        1638.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        422.0,
+        1264.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        269.0,
+        1264.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        -57.0,
+        1638.0
+      ]
+    },
+    {
+      "op": "Z",
+      "values": []
+    },
+    {
+      "op": "M",
+      "values": [
+        193.0,
+        1120.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        377.0,
+        1120.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        377.0,
+        0.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        193.0,
+        0.0
+      ]
+    },
+    {
+      "op": "Z",
+      "values": []
+    },
+    {
+      "op": "M",
+      "values": [
+        285.0,
+        1147.0
+      ]
+    },
+    {
+      "op": "Z",
+      "values": []
+    }
+  ],
+  "original_bbox_font_units": [
+    -57,
+    0,
+    422,
+    1638
+  ],
+  "advance_width_font_units": 569,
+  "units_per_em": 2048,
+  "font_to_svg_matrix": [
+    0.12698412698412698,
+    0,
+    0,
+    -0.12698412698412698,
+    104.82539682539684,
+    232.0
+  ],
+  "baseline_y_svg": 232.0,
+  "rounding_decimals": 6
+}

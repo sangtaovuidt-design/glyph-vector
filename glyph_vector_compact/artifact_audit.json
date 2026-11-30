@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "new_weights_match_evaluation_and_b_demo": true,
+  "weights_updated_from_parent": true,
+  "all_weight_tensors_finite": true,
+  "svg_files_and_actual_anchor_counts_verified": 1176,
+  "test_png_files_verified": 1176,
+  "b_anchor_count": 25,
+  "unit_tests_passed": 5,
+  "embedded_raster_images_in_test_svgs": 0
+}

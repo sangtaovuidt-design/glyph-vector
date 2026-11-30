@@ -1,0 +1,9 @@
+{
+  "count": 1176,
+  "mean_anchors": 25.94047619047619,
+  "mean_iou": 0.9876301956792098,
+  "mean_boundary_distance_px": 0.10672926165600599,
+  "mean_p99_px": 1.1112865516790975,
+  "legacy_fallback_images": 9,
+  "topology_matches": 1136
+}

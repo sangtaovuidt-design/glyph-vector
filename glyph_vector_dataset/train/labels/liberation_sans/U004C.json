@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0",
+  "group_id": "liberation_sans__U004C",
+  "font_id": "liberation_sans",
+  "character": "L",
+  "codepoint": "U+004C",
+  "glyph_name": "L",
+  "split": "train",
+  "coordinate_system": "SVG pixels, x right, y down",
+  "canvas": [
+    256,
+    256
+  ],
+  "fill_rule": "nonzero",
+  "commands": [
+    {
+      "op": "M",
+      "values": [
+        61.348474,
+        232.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        61.348474,
+        24.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        89.544358,
+        24.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        89.544358,
+        208.970901
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        194.651526,
+        208.970901
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        194.651526,
+        232.0
+      ]
+    },
+    {
+      "op": "Z",
+      "values": []
+    }
+  ],
+  "path_d": "M61.348474 232 L61.348474 24 L89.544358 24 L89.544358 208.970901 L194.651526 208.970901 L194.651526 232 Z",
+  "original_font_units_commands": [
+    {
+      "op": "M",
+      "values": [
+        168.0,
+        0.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        168.0,
+        1409.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        359.0,
+        1409.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        359.0,
+        156.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        1071.0,
+        156.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        1071.0,
+        0.0
+      ]
+    },
+    {
+      "op": "Z",
+      "values": []
+    }
+  ],
+  "original_bbox_font_units": [
+    168,
+    0,
+    1071,
+    1409
+  ],
+  "advance_width_font_units": 1139,
+  "units_per_em": 2048,
+  "font_to_svg_matrix": [
+    0.14762242725337119,
+    0,
+    0,
+    -0.14762242725337119,
+    36.547906316536555,
+    232.0
+  ],
+  "baseline_y_svg": 232.0,
+  "rounding_decimals": 6
+}

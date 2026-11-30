@@ -1,0 +1,33 @@
+{
+  "architecture": {
+    "name": "GlyphBoundaryNet-v5",
+    "image_size": 256,
+    "distance_scale": 12.0,
+    "preprocessing": "antialias-aware signed distance at 256x256, pixel-center convention",
+    "channels": [
+      16,
+      32,
+      48,
+      64
+    ]
+  },
+  "param_count": 334385,
+  "device": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "epochs_planned": 16,
+  "batch_size": 32,
+  "learning_rate": 0.0012,
+  "train_images": 11733,
+  "val_images": 1166,
+  "val_italic_images": 1176,
+  "baseline_val": {
+    "geometric_sdf_loss": 0.01484051784484505,
+    "corner_mae": 0.016071407507791936,
+    "mask_iou": 0.9645625927436005
+  },
+  "baseline_val_italic": {
+    "geometric_sdf_loss": 0.014447950434928037,
+    "corner_mae": 0.016323313801264276,
+    "mask_iou": 0.9565850569277393
+  },
+  "test_used_for_selection": false
+}

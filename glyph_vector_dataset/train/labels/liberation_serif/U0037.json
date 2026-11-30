@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0",
+  "group_id": "liberation_serif__U0037",
+  "font_id": "liberation_serif",
+  "character": "7",
+  "codepoint": "U+0037",
+  "glyph_name": "seven",
+  "split": "train",
+  "coordinate_system": "SVG pixels, x right, y down",
+  "canvas": [
+    256,
+    256
+  ],
+  "fill_rule": "nonzero",
+  "commands": [
+    {
+      "op": "M",
+      "values": [
+        73.867263,
+        73.169277
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        63.630127,
+        73.169277
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        63.630127,
+        24.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        192.369873,
+        24.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        192.369873,
+        35.943326
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        99.615213,
+        232.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        79.606264,
+        232.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        170.654735,
+        47.731544
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        79.296048,
+        47.731544
+      ]
+    },
+    {
+      "op": "Z",
+      "values": []
+    }
+  ],
+  "path_d": "M73.867263 73.169277 L63.630127 73.169277 L63.630127 24 L192.369873 24 L192.369873 35.943326 L99.615213 232 L79.606264 232 L170.654735 47.731544 L79.296048 47.731544 Z",
+  "original_font_units_commands": [
+    {
+      "op": "M",
+      "values": [
+        201.0,
+        1024.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        135.0,
+        1024.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        135.0,
+        1341.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        965.0,
+        1341.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        965.0,
+        1264.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        367.0,
+        0.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        238.0,
+        0.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        825.0,
+        1188.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        236.0,
+        1188.0
+      ]
+    },
+    {
+      "op": "Z",
+      "values": []
+    }
+  ],
+  "original_bbox_font_units": [
+    135,
+    0,
+    965,
+    1341
+  ],
+  "advance_width_font_units": 1024,
+  "units_per_em": 2048,
+  "font_to_svg_matrix": [
+    0.15510812826249068,
+    0,
+    0,
+    -0.15510812826249068,
+    42.69052945563013,
+    232.0
+  ],
+  "baseline_y_svg": 232.0,
+  "rounding_decimals": 6
+}

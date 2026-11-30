@@ -1,0 +1,782 @@
+{
+  "qc_version": "1.0",
+  "structural_status": "PASS",
+  "scope_verdict": "Meets requested minimum 10-font paired dataset; suitable for a pilot image-to-vector pipeline.",
+  "generalization_verdict": "Not demonstrated: no model has been trained/evaluated; real-image coverage is absent.",
+  "coverage": {
+    "families": 12,
+    "characters_per_font": 196,
+    "all_fonts_complete": true,
+    "vectors": 2352,
+    "images": 7056,
+    "independent_explicit_vietnamese_alphabet": true
+  },
+  "geometry": {
+    "closed_contours": 5719,
+    "command_counts": {
+      "M": 5719,
+      "L": 25138,
+      "Z": 5719,
+      "Q": 30264,
+      "C": 9260
+    },
+    "commands_per_glyph_percentiles": {
+      "0": 5.0,
+      "50": 31.0,
+      "95": 55.0,
+      "99": 63.48999999999978,
+      "100": 74.0
+    },
+    "coordinate_range": [
+      23.50358,
+      232.0
+    ],
+    "source_cmap_metrics_bounds_transforms_checked": 2352,
+    "clipped_or_off_center_glyphs": 0
+  },
+  "raster": {
+    "recipes_verified_pixel_exact": 7056,
+    "all_borders_white": true,
+    "ink_fraction_range": [
+      0.041015625,
+      0.33251953125
+    ]
+  },
+  "duplicates": {
+    "unique_decoded_images": 7056,
+    "exact_image_duplicate_groups": 0,
+    "cross_split_exact_image_groups": 0,
+    "same_image_different_svg_groups": 0,
+    "exact_command_duplicate_groups": 0,
+    "cross_split_exact_command_groups": 0,
+    "note": "Exact hashes only; near-duplicate or equivalent curves with different parameterizations are not ruled out."
+  },
+  "manifest_csv_rows_checked": 14112,
+  "near_similarity_summary": {
+    "method": "Binary ink-mask IoU at grayscale <128, clean_256; same Unicode across different splits.",
+    "comparison_count": 7056,
+    "threshold_0_99_count": 7,
+    "threshold_0_995_count": 3,
+    "max_iou": 1.0
+  },
+  "optional_filtered_manifests": {
+    "path": "metadata/qc_filtered/<split>/manifest.jsonl",
+    "removed_images": 37,
+    "retained_images": 7019,
+    "split_images": {
+      "train": 4677,
+      "val": 1166,
+      "test": 1176
+    },
+    "all_original_glyphs_retained": true,
+    "note": "Optional conservative subset. Original images/manifests are unchanged; flagged images are valid low-resolution stress examples."
+  },
+  "font_operation_counts": {
+    "dejavu_sans": {
+      "M": 512,
+      "L": 1852,
+      "Z": 512,
+      "Q": 2878
+    },
+    "dejavu_serif": {
+      "M": 494,
+      "L": 2768,
+      "Z": 494,
+      "Q": 3180
+    },
+    "liberation_sans": {
+      "M": 470,
+      "L": 2093,
+      "Z": 470,
+      "Q": 2930
+    },
+    "liberation_serif": {
+      "M": 471,
+      "L": 2852,
+      "Z": 471,
+      "Q": 2836
+    },
+    "liberation_mono": {
+      "M": 475,
+      "L": 2197,
+      "Z": 475,
+      "Q": 2781
+    },
+    "noto_sans": {
+      "M": 470,
+      "L": 1697,
+      "Z": 470,
+      "Q": 3811
+    },
+    "noto_serif": {
+      "M": 471,
+      "L": 2428,
+      "Q": 5221,
+      "Z": 471
+    },
+    "noto_mono": {
+      "M": 471,
+      "L": 1738,
+      "Z": 471,
+      "Q": 3432
+    },
+    "open_sans": {
+      "M": 471,
+      "L": 1694,
+      "Z": 471,
+      "Q": 3195
+    },
+    "latin_modern_roman": {
+      "M": 472,
+      "L": 2076,
+      "C": 3386,
+      "Z": 472
+    },
+    "latin_modern_sans": {
+      "M": 471,
+      "L": 2031,
+      "Z": 471,
+      "C": 1792
+    },
+    "latin_modern_mono": {
+      "M": 471,
+      "C": 4082,
+      "L": 1712,
+      "Z": 471
+    }
+  },
+  "topology_diagnostics": {
+    "threshold": "ink <128; 8-connected ink, 4-connected background",
+    "count": 37,
+    "by_variant": {
+      "pixelated_64": 34,
+      "smooth_128": 3
+    },
+    "affected_characters": [
+      "6",
+      "9",
+      "đ",
+      "Ấ",
+      "ấ",
+      "Ầ",
+      "ầ",
+      "Ẫ",
+      "ẳ",
+      "Ế",
+      "ế",
+      "Ề",
+      "ề",
+      "Ể",
+      "Ễ",
+      "Ố",
+      "ố",
+      "Ồ",
+      "ồ",
+      "Ổ"
+    ],
+    "meaning": "Thresholded low-resolution topology changes; diagnostic only, not proof that a label is wrong."
+  },
+  "topology_changes": [
+    {
+      "sample_id": "dejavu_serif__U1EB3__pixelated_64",
+      "font_id": "dejavu_serif",
+      "character": "ẳ",
+      "variant": "pixelated_64",
+      "split": "train",
+      "image": "train/images/dejavu_serif/U1EB3__pixelated_64.png",
+      "clean_topology": {
+        "ink_components": 3,
+        "holes": 1
+      },
+      "variant_topology": {
+        "ink_components": 2,
+        "holes": 1
+      }
+    },
+    {
+      "sample_id": "dejavu_serif__U1ED4__pixelated_64",
+      "font_id": "dejavu_serif",
+      "character": "Ổ",
+      "variant": "pixelated_64",
+      "split": "train",
+      "image": "train/images/dejavu_serif/U1ED4__pixelated_64.png",
+      "clean_topology": {
+        "ink_components": 3,
+        "holes": 1
+      },
+      "variant_topology": {
+        "ink_components": 2,
+        "holes": 1
+      }
+    },
+    {
+      "sample_id": "liberation_sans__U1EA7__pixelated_64",
+      "font_id": "liberation_sans",
+      "character": "ầ",
+      "variant": "pixelated_64",
+      "split": "train",
+      "image": "train/images/liberation_sans/U1EA7__pixelated_64.png",
+      "clean_topology": {
+        "ink_components": 3,
+        "holes": 1
+      },
+      "variant_topology": {
+        "ink_components": 2,
+        "holes": 1
+      }
+    },
+    {
+      "sample_id": "liberation_sans__U1EBF__pixelated_64",
+      "font_id": "liberation_sans",
+      "character": "ế",
+      "variant": "pixelated_64",
+      "split": "train",
+      "image": "train/images/liberation_sans/U1EBF__pixelated_64.png",
+      "clean_topology": {
+        "ink_components": 3,
+        "holes": 1
+      },
+      "variant_topology": {
+        "ink_components": 2,
+        "holes": 1
+      }
+    },
+    {
+      "sample_id": "liberation_sans__U1ED3__pixelated_64",
+      "font_id": "liberation_sans",
+      "character": "ồ",
+      "variant": "pixelated_64",
+      "split": "train",
+      "image": "train/images/liberation_sans/U1ED3__pixelated_64.png",
+      "clean_topology": {
+        "ink_components": 3,
+        "holes": 1
+      },
+      "variant_topology": {
+        "ink_components": 2,
+        "holes": 1
+      }
+    },
+    {
+      "sample_id": "liberation_sans__U1ED1__pixelated_64",
+      "font_id": "liberation_sans",
+      "character": "ố",
+      "variant": "pixelated_64",
+      "split": "train",
+      "image": "train/images/liberation_sans/U1ED1__pixelated_64.png",
+      "clean_topology": {
+        "ink_components": 3,
+        "holes": 1
+      },
+      "variant_topology": {
+        "ink_components": 2,
+        "holes": 1
+      }
+    },
+    {
+      "sample_id": "liberation_sans__U1EA6__pixelated_64",
+      "font_id": "liberation_sans",
+      "character": "Ầ",
+      "variant": "pixelated_64",
+      "split": "train",
+      "image": "train/images/liberation_sans/U1EA6__pixelated_64.png",
+      "clean_topology": {
+        "ink_components": 3,
+        "holes": 1
+      },
+      "variant_topology": {
+        "ink_components": 2,
+        "holes": 1
+      }
+    },
+    {
+      "sample_id": "liberation_sans__U1EA4__pixelated_64",
+      "font_id": "liberation_sans",
+      "character": "Ấ",
+      "variant": "pixelated_64",
+      "split": "train",
+      "image": "train/images/liberation_sans/U1EA4__pixelated_64.png",
+      "clean_topology": {
+        "ink_components": 3,
+        "holes": 1
+      },
+      "variant_topology": {
+        "ink_components": 2,
+        "holes": 1
+      }
+    },
+    {
+      "sample_id": "liberation_sans__U1EC0__pixelated_64",
+      "font_id": "liberation_sans",
+      "character": "Ề",
+      "variant": "pixelated_64",
+      "split": "train",
+      "image": "train/images/liberation_sans/U1EC0__pixelated_64.png",
+      "clean_topology": {
+        "ink_components": 3,
+        "holes": 0
+      },
+      "variant_topology": {
+        "ink_components": 2,
+        "holes": 0
+      }
+    },
+    {
+      "sample_id": "liberation_sans__U1EBE__pixelated_64",
+      "font_id": "liberation_sans",
+      "character": "Ế",
+      "variant": "pixelated_64",
+      "split": "train",
+      "image": "train/images/liberation_sans/U1EBE__pixelated_64.png",
+      "clean_topology": {
+        "ink_components": 3,
+        "holes": 0
+      },
+      "variant_topology": {
+        "ink_components": 2,
+        "holes": 0
+      }
+    },
+    {
+      "sample_id": "liberation_sans__U1ED2__pixelated_64",
+      "font_id": "liberation_sans",
+      "character": "Ồ",
+      "variant": "pixelated_64",
+      "split": "train",
+      "image": "train/images/liberation_sans/U1ED2__pixelated_64.png",
+      "clean_topology": {
+        "ink_components": 3,
+        "holes": 1
+      },
+      "variant_topology": {
+        "ink_components": 2,
+        "holes": 1
+      }
+    },
+    {
+      "sample_id": "liberation_sans__U0111__smooth_128",
+      "font_id": "liberation_sans",
+      "character": "đ",
+      "variant": "smooth_128",
+      "split": "train",
+      "image": "train/images/liberation_sans/U0111__smooth_128.png",
+      "clean_topology": {
+        "ink_components": 1,
+        "holes": 2
+      },
+      "variant_topology": {
+        "ink_components": 1,
+        "holes": 1
+      }
+    },
+    {
+      "sample_id": "liberation_sans__U0111__pixelated_64",
+      "font_id": "liberation_sans",
+      "character": "đ",
+      "variant": "pixelated_64",
+      "split": "train",
+      "image": "train/images/liberation_sans/U0111__pixelated_64.png",
+      "clean_topology": {
+        "ink_components": 1,
+        "holes": 2
+      },
+      "variant_topology": {
+        "ink_components": 1,
+        "holes": 1
+      }
+    },
+    {
+      "sample_id": "liberation_serif__U1EA7__pixelated_64",
+      "font_id": "liberation_serif",
+      "character": "ầ",
+      "variant": "pixelated_64",
+      "split": "train",
+      "image": "train/images/liberation_serif/U1EA7__pixelated_64.png",
+      "clean_topology": {
+        "ink_components": 3,
+        "holes": 1
+      },
+      "variant_topology": {
+        "ink_components": 2,
+        "holes": 1
+      }
+    },
+    {
+      "sample_id": "liberation_serif__U1EA5__pixelated_64",
+      "font_id": "liberation_serif",
+      "character": "ấ",
+      "variant": "pixelated_64",
+      "split": "train",
+      "image": "train/images/liberation_serif/U1EA5__pixelated_64.png",
+      "clean_topology": {
+        "ink_components": 3,
+        "holes": 1
+      },
+      "variant_topology": {
+        "ink_components": 2,
+        "holes": 1
+      }
+    },
+    {
+      "sample_id": "liberation_serif__U1EC1__pixelated_64",
+      "font_id": "liberation_serif",
+      "character": "ề",
+      "variant": "pixelated_64",
+      "split": "train",
+      "image": "train/images/liberation_serif/U1EC1__pixelated_64.png",
+      "clean_topology": {
+        "ink_components": 3,
+        "holes": 1
+      },
+      "variant_topology": {
+        "ink_components": 2,
+        "holes": 1
+      }
+    },
+    {
+      "sample_id": "liberation_serif__U1EBF__pixelated_64",
+      "font_id": "liberation_serif",
+      "character": "ế",
+      "variant": "pixelated_64",
+      "split": "train",
+      "image": "train/images/liberation_serif/U1EBF__pixelated_64.png",
+      "clean_topology": {
+        "ink_components": 3,
+        "holes": 1
+      },
+      "variant_topology": {
+        "ink_components": 2,
+        "holes": 1
+      }
+    },
+    {
+      "sample_id": "liberation_serif__U1EA6__pixelated_64",
+      "font_id": "liberation_serif",
+      "character": "Ầ",
+      "variant": "pixelated_64",
+      "split": "train",
+      "image": "train/images/liberation_serif/U1EA6__pixelated_64.png",
+      "clean_topology": {
+        "ink_components": 3,
+        "holes": 1
+      },
+      "variant_topology": {
+        "ink_components": 2,
+        "holes": 1
+      }
+    },
+    {
+      "sample_id": "liberation_serif__U1EA4__pixelated_64",
+      "font_id": "liberation_serif",
+      "character": "Ấ",
+      "variant": "pixelated_64",
+      "split": "train",
+      "image": "train/images/liberation_serif/U1EA4__pixelated_64.png",
+      "clean_topology": {
+        "ink_components": 3,
+        "holes": 1
+      },
+      "variant_topology": {
+        "ink_components": 2,
+        "holes": 1
+      }
+    },
+    {
+      "sample_id": "liberation_serif__U1EBE__pixelated_64",
+      "font_id": "liberation_serif",
+      "character": "Ế",
+      "variant": "pixelated_64",
+      "split": "train",
+      "image": "train/images/liberation_serif/U1EBE__pixelated_64.png",
+      "clean_topology": {
+        "ink_components": 3,
+        "holes": 0
+      },
+      "variant_topology": {
+        "ink_components": 2,
+        "holes": 0
+      }
+    },
+    {
+      "sample_id": "liberation_serif__U1EC2__pixelated_64",
+      "font_id": "liberation_serif",
+      "character": "Ể",
+      "variant": "pixelated_64",
+      "split": "train",
+      "image": "train/images/liberation_serif/U1EC2__pixelated_64.png",
+      "clean_topology": {
+        "ink_components": 3,
+        "holes": 0
+      },
+      "variant_topology": {
+        "ink_components": 2,
+        "holes": 0
+      }
+    },
+    {
+      "sample_id": "liberation_serif__U1ED2__pixelated_64",
+      "font_id": "liberation_serif",
+      "character": "Ồ",
+      "variant": "pixelated_64",
+      "split": "train",
+      "image": "train/images/liberation_serif/U1ED2__pixelated_64.png",
+      "clean_topology": {
+        "ink_components": 3,
+        "holes": 1
+      },
+      "variant_topology": {
+        "ink_components": 2,
+        "holes": 1
+      }
+    },
+    {
+      "sample_id": "liberation_serif__U1ED0__pixelated_64",
+      "font_id": "liberation_serif",
+      "character": "Ố",
+      "variant": "pixelated_64",
+      "split": "train",
+      "image": "train/images/liberation_serif/U1ED0__pixelated_64.png",
+      "clean_topology": {
+        "ink_components": 3,
+        "holes": 1
+      },
+      "variant_topology": {
+        "ink_components": 2,
+        "holes": 1
+      }
+    },
+    {
+      "sample_id": "liberation_mono__U1EC1__pixelated_64",
+      "font_id": "liberation_mono",
+      "character": "ề",
+      "variant": "pixelated_64",
+      "split": "val",
+      "image": "val/images/liberation_mono/U1EC1__pixelated_64.png",
+      "clean_topology": {
+        "ink_components": 3,
+        "holes": 1
+      },
+      "variant_topology": {
+        "ink_components": 2,
+        "holes": 1
+      }
+    },
+    {
+      "sample_id": "liberation_mono__U1EBF__pixelated_64",
+      "font_id": "liberation_mono",
+      "character": "ế",
+      "variant": "pixelated_64",
+      "split": "val",
+      "image": "val/images/liberation_mono/U1EBF__pixelated_64.png",
+      "clean_topology": {
+        "ink_components": 3,
+        "holes": 1
+      },
+      "variant_topology": {
+        "ink_components": 2,
+        "holes": 1
+      }
+    },
+    {
+      "sample_id": "liberation_mono__U1ED3__pixelated_64",
+      "font_id": "liberation_mono",
+      "character": "ồ",
+      "variant": "pixelated_64",
+      "split": "val",
+      "image": "val/images/liberation_mono/U1ED3__pixelated_64.png",
+      "clean_topology": {
+        "ink_components": 3,
+        "holes": 1
+      },
+      "variant_topology": {
+        "ink_components": 2,
+        "holes": 1
+      }
+    },
+    {
+      "sample_id": "liberation_mono__U1ED1__pixelated_64",
+      "font_id": "liberation_mono",
+      "character": "ố",
+      "variant": "pixelated_64",
+      "split": "val",
+      "image": "val/images/liberation_mono/U1ED1__pixelated_64.png",
+      "clean_topology": {
+        "ink_components": 3,
+        "holes": 1
+      },
+      "variant_topology": {
+        "ink_components": 2,
+        "holes": 1
+      }
+    },
+    {
+      "sample_id": "liberation_mono__U1EA6__pixelated_64",
+      "font_id": "liberation_mono",
+      "character": "Ầ",
+      "variant": "pixelated_64",
+      "split": "val",
+      "image": "val/images/liberation_mono/U1EA6__pixelated_64.png",
+      "clean_topology": {
+        "ink_components": 3,
+        "holes": 1
+      },
+      "variant_topology": {
+        "ink_components": 2,
+        "holes": 1
+      }
+    },
+    {
+      "sample_id": "liberation_mono__U1EA4__pixelated_64",
+      "font_id": "liberation_mono",
+      "character": "Ấ",
+      "variant": "pixelated_64",
+      "split": "val",
+      "image": "val/images/liberation_mono/U1EA4__pixelated_64.png",
+      "clean_topology": {
+        "ink_components": 3,
+        "holes": 1
+      },
+      "variant_topology": {
+        "ink_components": 2,
+        "holes": 1
+      }
+    },
+    {
+      "sample_id": "liberation_mono__U1EAA__pixelated_64",
+      "font_id": "liberation_mono",
+      "character": "Ẫ",
+      "variant": "pixelated_64",
+      "split": "val",
+      "image": "val/images/liberation_mono/U1EAA__pixelated_64.png",
+      "clean_topology": {
+        "ink_components": 3,
+        "holes": 1
+      },
+      "variant_topology": {
+        "ink_components": 2,
+        "holes": 1
+      }
+    },
+    {
+      "sample_id": "liberation_mono__U1EBE__pixelated_64",
+      "font_id": "liberation_mono",
+      "character": "Ế",
+      "variant": "pixelated_64",
+      "split": "val",
+      "image": "val/images/liberation_mono/U1EBE__pixelated_64.png",
+      "clean_topology": {
+        "ink_components": 3,
+        "holes": 0
+      },
+      "variant_topology": {
+        "ink_components": 2,
+        "holes": 0
+      }
+    },
+    {
+      "sample_id": "liberation_mono__U1EC4__pixelated_64",
+      "font_id": "liberation_mono",
+      "character": "Ễ",
+      "variant": "pixelated_64",
+      "split": "val",
+      "image": "val/images/liberation_mono/U1EC4__pixelated_64.png",
+      "clean_topology": {
+        "ink_components": 3,
+        "holes": 0
+      },
+      "variant_topology": {
+        "ink_components": 2,
+        "holes": 0
+      }
+    },
+    {
+      "sample_id": "liberation_mono__U1ED2__pixelated_64",
+      "font_id": "liberation_mono",
+      "character": "Ồ",
+      "variant": "pixelated_64",
+      "split": "val",
+      "image": "val/images/liberation_mono/U1ED2__pixelated_64.png",
+      "clean_topology": {
+        "ink_components": 3,
+        "holes": 1
+      },
+      "variant_topology": {
+        "ink_components": 2,
+        "holes": 1
+      }
+    },
+    {
+      "sample_id": "latin_modern_sans__U0036__smooth_128",
+      "font_id": "latin_modern_sans",
+      "character": "6",
+      "variant": "smooth_128",
+      "split": "train",
+      "image": "train/images/latin_modern_sans/U0036__smooth_128.png",
+      "clean_topology": {
+        "ink_components": 1,
+        "holes": 2
+      },
+      "variant_topology": {
+        "ink_components": 1,
+        "holes": 1
+      }
+    },
+    {
+      "sample_id": "latin_modern_sans__U0036__pixelated_64",
+      "font_id": "latin_modern_sans",
+      "character": "6",
+      "variant": "pixelated_64",
+      "split": "train",
+      "image": "train/images/latin_modern_sans/U0036__pixelated_64.png",
+      "clean_topology": {
+        "ink_components": 1,
+        "holes": 2
+      },
+      "variant_topology": {
+        "ink_components": 1,
+        "holes": 1
+      }
+    },
+    {
+      "sample_id": "latin_modern_sans__U0039__smooth_128",
+      "font_id": "latin_modern_sans",
+      "character": "9",
+      "variant": "smooth_128",
+      "split": "train",
+      "image": "train/images/latin_modern_sans/U0039__smooth_128.png",
+      "clean_topology": {
+        "ink_components": 1,
+        "holes": 2
+      },
+      "variant_topology": {
+        "ink_components": 1,
+        "holes": 1
+      }
+    },
+    {
+      "sample_id": "latin_modern_sans__U0039__pixelated_64",
+      "font_id": "latin_modern_sans",
+      "character": "9",
+      "variant": "pixelated_64",
+      "split": "train",
+      "image": "train/images/latin_modern_sans/U0039__pixelated_64.png",
+      "clean_topology": {
+        "ink_components": 1,
+        "holes": 2
+      },
+      "variant_topology": {
+        "ink_components": 1,
+        "holes": 1
+      }
+    }
+  ],
+  "limitations": [
+    "12 regular/book styles; only 8 font families in train.",
+    "Only 3 deterministic raster variants per unique vector; these are not independent new shapes.",
+    "Only black glyphs on white, centered per glyph; no real photos, perspective, compression, or varied backgrounds.",
+    "No punctuation, words, lines, kerning examples, or whitespace.",
+    "Ground-truth tokenization is source-dependent: both Q/C curves, source contour order/start points.",
+    "Not sufficient evidence for production accuracy or exact recovery on unseen arbitrary vectors."
+  ],
+  "hard_failures": []
+}

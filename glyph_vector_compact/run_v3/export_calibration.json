@@ -1,0 +1,74 @@
+{
+  "split": "validation only",
+  "seed": 44,
+  "glyph_groups": 32,
+  "images": 95,
+  "baseline": {
+    "iou": 0.9848546596031345,
+    "mean_boundary_distance_px": 0.14900649774334335,
+    "anchors": 77.9578947368421
+  },
+  "candidates": [
+    {
+      "config": {
+        "tolerance": 0.15,
+        "smoothing": 0.8,
+        "corner_angle": 55
+      },
+      "iou": 0.984571095790024,
+      "mean_boundary_distance_px": 0.15371518659500139,
+      "anchors": 63.02105263157895,
+      "topology_matches": 95,
+      "eligible": true
+    },
+    {
+      "config": {
+        "tolerance": 0.25,
+        "smoothing": 0.8,
+        "corner_angle": 55
+      },
+      "iou": 0.9839347989003155,
+      "mean_boundary_distance_px": 0.15869192258194267,
+      "anchors": 49.77894736842105,
+      "topology_matches": 95,
+      "eligible": true
+    },
+    {
+      "config": {
+        "tolerance": 0.35,
+        "smoothing": 0.8,
+        "corner_angle": 55
+      },
+      "iou": 0.981906454458678,
+      "mean_boundary_distance_px": 0.17949662565726981,
+      "anchors": 41.43157894736842,
+      "topology_matches": 95,
+      "eligible": false
+    },
+    {
+      "config": {
+        "tolerance": 0.45,
+        "smoothing": 0.8,
+        "corner_angle": 55
+      },
+      "iou": 0.9810475972967891,
+      "mean_boundary_distance_px": 0.18736548121302832,
+      "anchors": 33.89473684210526,
+      "topology_matches": 95,
+      "eligible": false
+    }
+  ],
+  "selected": {
+    "config": {
+      "tolerance": 0.25,
+      "smoothing": 0.8,
+      "corner_angle": 55
+    },
+    "iou": 0.9839347989003155,
+    "mean_boundary_distance_px": 0.15869192258194267,
+    "anchors": 49.77894736842105,
+    "topology_matches": 95,
+    "eligible": true
+  },
+  "selection_rule": "Fewest mean anchors with mean IoU loss <=0.15 percentage points and mean boundary distance increase <=0.02 SVG pixel versus parent pipeline."
+}

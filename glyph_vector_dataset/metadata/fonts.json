@@ -1,0 +1,134 @@
+[
+  {
+    "id": "dejavu_sans",
+    "file": "sources/fonts/DejaVuSans.ttf",
+    "split": "train",
+    "license_file": "sources/licenses/dejavu.txt",
+    "family": "DejaVu Sans",
+    "style": "Book",
+    "units_per_em": 2048,
+    "sha256": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+    "num_glyphs": 196
+  },
+  {
+    "id": "dejavu_serif",
+    "file": "sources/fonts/DejaVuSerif.ttf",
+    "split": "train",
+    "license_file": "sources/licenses/dejavu.txt",
+    "family": "DejaVu Serif",
+    "style": "Book",
+    "units_per_em": 2048,
+    "sha256": "8cb29f7db250ebb2551a6ce2c1e0bfd5a0eb520e9e233370db0493e82e1f36f7",
+    "num_glyphs": 196
+  },
+  {
+    "id": "liberation_sans",
+    "file": "sources/fonts/LiberationSans-Regular.ttf",
+    "split": "train",
+    "license_file": "sources/licenses/liberation.txt",
+    "family": "Liberation Sans",
+    "style": "Regular",
+    "units_per_em": 2048,
+    "sha256": "bade59d822652f76e6941aa87b40a87c13d1cc70db98ededb5011127efafd1d3",
+    "num_glyphs": 196
+  },
+  {
+    "id": "liberation_serif",
+    "file": "sources/fonts/LiberationSerif-Regular.ttf",
+    "split": "train",
+    "license_file": "sources/licenses/liberation.txt",
+    "family": "Liberation Serif",
+    "style": "Regular",
+    "units_per_em": 2048,
+    "sha256": "9caef765d2e891c10dd73658894f01e660fe0c1c83e0bda7d6edf561d8f623d4",
+    "num_glyphs": 196
+  },
+  {
+    "id": "liberation_mono",
+    "file": "sources/fonts/LiberationMono-Regular.ttf",
+    "split": "val",
+    "license_file": "sources/licenses/liberation.txt",
+    "family": "Liberation Mono",
+    "style": "Regular",
+    "units_per_em": 2048,
+    "sha256": "5883330d94debd992952cd8f0571b225f478c2d797d3f36c7521b0a5c9bde0f2",
+    "num_glyphs": 196
+  },
+  {
+    "id": "noto_sans",
+    "file": "sources/fonts/NotoSans-Regular.ttf",
+    "split": "train",
+    "license_file": "sources/licenses/noto-core.txt",
+    "family": "Noto Sans",
+    "style": "Regular",
+    "units_per_em": 1000,
+    "sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+    "num_glyphs": 196
+  },
+  {
+    "id": "noto_serif",
+    "file": "sources/fonts/NotoSerif-Regular.ttf",
+    "split": "test",
+    "license_file": "sources/licenses/noto-core.txt",
+    "family": "Noto Serif",
+    "style": "Regular",
+    "units_per_em": 1000,
+    "sha256": "9d7583b7dc9e812afd32a14280c5cac3160012efe50c8d08938f4fea266ff67f",
+    "num_glyphs": 196
+  },
+  {
+    "id": "noto_mono",
+    "file": "sources/fonts/NotoMono-Regular.ttf",
+    "split": "train",
+    "license_file": "sources/licenses/noto-core.txt",
+    "family": "Noto Mono",
+    "style": "Regular",
+    "units_per_em": 2048,
+    "sha256": "41fd7ccc82375e2a1e47f0cc2c941c14d7c99ba2f57cf69c9f738d07fb257686",
+    "num_glyphs": 196
+  },
+  {
+    "id": "open_sans",
+    "file": "sources/fonts/OpenSans-Regular.ttf",
+    "split": "val",
+    "license_file": "sources/licenses/open-sans.txt",
+    "family": "Open Sans",
+    "style": "Regular",
+    "units_per_em": 2048,
+    "sha256": "e64e508b2aa2880f907e470c4550980ec4c0694d103a43f36150ac3f93189bee",
+    "num_glyphs": 196
+  },
+  {
+    "id": "latin_modern_roman",
+    "file": "sources/fonts/lmroman10-regular.otf",
+    "split": "train",
+    "license_file": "sources/licenses/lmodern.txt",
+    "family": "Latin Modern Roman",
+    "style": "10 Regular",
+    "units_per_em": 1000,
+    "sha256": "1aa18cfefa58132c52ce5de70db1fd1154201c19cd2b2cdaffba4906a33e6852",
+    "num_glyphs": 196
+  },
+  {
+    "id": "latin_modern_sans",
+    "file": "sources/fonts/lmsans10-regular.otf",
+    "split": "train",
+    "license_file": "sources/licenses/lmodern.txt",
+    "family": "Latin Modern Sans",
+    "style": "10 Regular",
+    "units_per_em": 1000,
+    "sha256": "d431b786b9b603662718e79cfe9b441f47a8b0b3e854dde89d5acb3ed7cfd682",
+    "num_glyphs": 196
+  },
+  {
+    "id": "latin_modern_mono",
+    "file": "sources/fonts/lmmono10-regular.otf",
+    "split": "test",
+    "license_file": "sources/licenses/lmodern.txt",
+    "family": "Latin Modern Mono",
+    "style": "10 Regular",
+    "units_per_em": 1000,
+    "sha256": "22deb6d3be3ffcb40b33f0e010afb256c677d97c2a2bdee1f5740cdc97751558",
+    "num_glyphs": 196
+  }
+]

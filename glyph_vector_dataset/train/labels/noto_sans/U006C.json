@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "group_id": "noto_sans__U006C",
+  "font_id": "noto_sans",
+  "character": "l",
+  "codepoint": "U+006C",
+  "glyph_name": "l",
+  "split": "train",
+  "coordinate_system": "SVG pixels, x right, y down",
+  "canvas": [
+    256,
+    256
+  ],
+  "fill_rule": "nonzero",
+  "commands": [
+    {
+      "op": "M",
+      "values": [
+        140.042105,
+        232.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        115.957895,
+        232.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        115.957895,
+        24.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        140.042105,
+        24.0
+      ]
+    },
+    {
+      "op": "Z",
+      "values": []
+    }
+  ],
+  "path_d": "M140.042105 232 L115.957895 232 L115.957895 24 L140.042105 24 Z",
+  "original_font_units_commands": [
+    {
+      "op": "M",
+      "values": [
+        173.0,
+        0.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        85.0,
+        0.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        85.0,
+        760.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        173.0,
+        760.0
+      ]
+    },
+    {
+      "op": "Z",
+      "values": []
+    }
+  ],
+  "original_bbox_font_units": [
+    85,
+    0,
+    173,
+    760
+  ],
+  "advance_width_font_units": 258,
+  "units_per_em": 1000,
+  "font_to_svg_matrix": [
+    0.2736842105263158,
+    0,
+    0,
+    -0.2736842105263158,
+    92.69473684210527,
+    232.0
+  ],
+  "baseline_y_svg": 232.0,
+  "rounding_decimals": 6
+}

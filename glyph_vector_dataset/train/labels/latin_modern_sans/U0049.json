@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "group_id": "latin_modern_sans__U0049",
+  "font_id": "latin_modern_sans",
+  "character": "I",
+  "codepoint": "U+0049",
+  "glyph_name": "I",
+  "split": "train",
+  "coordinate_system": "SVG pixels, x right, y down",
+  "canvas": [
+    256,
+    256
+  ],
+  "fill_rule": "nonzero",
+  "commands": [
+    {
+      "op": "M",
+      "values": [
+        141.337176,
+        232.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        141.337176,
+        24.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        114.662824,
+        24.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        114.662824,
+        232.0
+      ]
+    },
+    {
+      "op": "Z",
+      "values": []
+    }
+  ],
+  "path_d": "M141.337176 232 L141.337176 24 L114.662824 24 L114.662824 232 Z",
+  "original_font_units_commands": [
+    {
+      "op": "M",
+      "values": [
+        183.0,
+        0.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        183.0,
+        694.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        94.0,
+        694.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        94.0,
+        0.0
+      ]
+    },
+    {
+      "op": "Z",
+      "values": []
+    }
+  ],
+  "original_bbox_font_units": [
+    94,
+    0,
+    183,
+    694
+  ],
+  "advance_width_font_units": 278,
+  "units_per_em": 1000,
+  "font_to_svg_matrix": [
+    0.29971181556195964,
+    0,
+    0,
+    -0.29971181556195964,
+    86.4899135446686,
+    232.0
+  ],
+  "baseline_y_svg": 232.0,
+  "rounding_decimals": 6
+}

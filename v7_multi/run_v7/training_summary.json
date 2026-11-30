@@ -1,0 +1,46 @@
+{
+  "status": "completed",
+  "epochs_run": 12,
+  "best_epoch": 11,
+  "best_metrics": {
+    "val_v7": {
+      "geometric_sdf_loss": 0.00991544451835391,
+      "corner_mae": 0.013193764668195924,
+      "mask_iou": 0.9837595369063967,
+      "by_category": {
+        "arabic": {
+          "count": 500,
+          "geometric_sdf_loss": 0.006003962585469708,
+          "corner_mae": 0.009458135938737542,
+          "mask_iou": 0.9851825141906738
+        },
+        "calligraphy": {
+          "count": 513,
+          "geometric_sdf_loss": 0.0024472144836018435,
+          "corner_mae": 0.005487024000270354,
+          "mask_iou": 0.9798029669311776
+        },
+        "cjk": {
+          "count": 515,
+          "geometric_sdf_loss": 0.023050714318710606,
+          "corner_mae": 0.02605205867823792,
+          "mask_iou": 0.9864163195045249
+        },
+        "v6_latin_vi": {
+          "count": 400,
+          "geometric_sdf_loss": 0.0074711420860694485,
+          "corner_mae": 0.011192141948704375,
+          "mask_iou": 0.9836345086991787
+        }
+      }
+    },
+    "val_v6_multi": {
+      "geometric_sdf_loss": 0.00731471159132828,
+      "corner_mae": 0.011200345734808555,
+      "mask_iou": 0.983492164115111
+    }
+  },
+  "best_checkpoint_sha256": "40d2a18ecb3e9656ecc65064082ef02e5948df00222d7fcf8476a394593f9390",
+  "seconds": 2774.9220000000205,
+  "test_used_for_selection": false
+}

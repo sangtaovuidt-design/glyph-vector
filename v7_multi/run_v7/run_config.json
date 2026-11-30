@@ -1,0 +1,69 @@
+{
+  "architecture": {
+    "name": "GlyphBoundaryNet-v7",
+    "tile_size": 256,
+    "distance_scale": 12.0,
+    "preprocessing": "antialias-aware signed distance at arbitrary (H, W), GroupNorm-free local FCN",
+    "channels": [
+      16,
+      32,
+      48,
+      64
+    ],
+    "scripts": [
+      "latin",
+      "vietnamese",
+      "cjk",
+      "arabic",
+      "calligraphy"
+    ]
+  },
+  "param_count": 406833,
+  "init_checkpoint": "D:\\glyph_vector\\v6_multi\\run_v6\\best.pt",
+  "device": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "epochs_planned": 12,
+  "batch_size": 32,
+  "learning_rate": 0.0005,
+  "train_images": 24608,
+  "val_v7_images": 1928,
+  "val_v6_multi_images": 1200,
+  "baseline": {
+    "val_v7": {
+      "geometric_sdf_loss": 0.012215809890187898,
+      "corner_mae": 0.016297111392052095,
+      "mask_iou": 0.9791750480339735,
+      "by_category": {
+        "arabic": {
+          "count": 500,
+          "geometric_sdf_loss": 0.009057101686950774,
+          "corner_mae": 0.012309524699579924,
+          "mask_iou": 0.9792690501213074
+        },
+        "calligraphy": {
+          "count": 513,
+          "geometric_sdf_loss": 0.0047887222522885135,
+          "corner_mae": 0.007925569600621728,
+          "mask_iou": 0.9739710119267886
+        },
+        "cjk": {
+          "count": 515,
+          "geometric_sdf_loss": 0.02635483694096374,
+          "corner_mae": 0.032270092449322774,
+          "mask_iou": 0.9825103563012428
+        },
+        "v6_latin_vi": {
+          "count": 400,
+          "geometric_sdf_loss": 0.00748543771196637,
+          "corner_mae": 0.011452883993915747,
+          "mask_iou": 0.9814375123381615
+        }
+      }
+    },
+    "val_v6_multi": {
+      "geometric_sdf_loss": 0.007445646804323284,
+      "corner_mae": 0.011515813194661556,
+      "mask_iou": 0.9816765058537325
+    }
+  },
+  "test_used_for_selection": false
+}

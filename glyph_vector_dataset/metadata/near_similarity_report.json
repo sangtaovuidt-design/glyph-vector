@@ -1,0 +1,170 @@
+{
+  "method": "Binary ink-mask IoU at grayscale <128, clean_256; same Unicode across different splits.",
+  "comparison_count": 7056,
+  "threshold_0_99_count": 7,
+  "threshold_0_995_count": 3,
+  "max_iou": 1.0,
+  "top_20": [
+    {
+      "iou": 1.0,
+      "character": "l",
+      "a": "open_sans__U006C",
+      "a_split": "val",
+      "b": "latin_modern_sans__U006C",
+      "b_split": "train"
+    },
+    {
+      "iou": 0.9988757026858214,
+      "character": "u",
+      "a": "liberation_sans__U0075",
+      "a_split": "train",
+      "b": "liberation_mono__U0075",
+      "b_split": "val"
+    },
+    {
+      "iou": 0.9954527081649152,
+      "character": "k",
+      "a": "liberation_sans__U006B",
+      "a_split": "train",
+      "b": "liberation_mono__U006B",
+      "b_split": "val"
+    },
+    {
+      "iou": 0.9917905342372038,
+      "character": "n",
+      "a": "liberation_sans__U006E",
+      "a_split": "train",
+      "b": "liberation_mono__U006E",
+      "b_split": "val"
+    },
+    {
+      "iou": 0.9913563829787234,
+      "character": "h",
+      "a": "liberation_sans__U0068",
+      "a_split": "train",
+      "b": "liberation_mono__U0068",
+      "b_split": "val"
+    },
+    {
+      "iou": 0.990917516218721,
+      "character": "ế",
+      "a": "liberation_sans__U1EBF",
+      "a_split": "train",
+      "b": "liberation_mono__U1EBF",
+      "b_split": "val"
+    },
+    {
+      "iou": 0.9908935685828116,
+      "character": "e",
+      "a": "liberation_sans__U0065",
+      "a_split": "train",
+      "b": "liberation_mono__U0065",
+      "b_split": "val"
+    },
+    {
+      "iou": 0.9832376365993702,
+      "character": "ẻ",
+      "a": "liberation_sans__U1EBB",
+      "a_split": "train",
+      "b": "liberation_mono__U1EBB",
+      "b_split": "val"
+    },
+    {
+      "iou": 0.9823008849557522,
+      "character": "ỏ",
+      "a": "liberation_sans__U1ECF",
+      "a_split": "train",
+      "b": "liberation_mono__U1ECF",
+      "b_split": "val"
+    },
+    {
+      "iou": 0.9816021232959343,
+      "character": "o",
+      "a": "liberation_sans__U006F",
+      "a_split": "train",
+      "b": "liberation_mono__U006F",
+      "b_split": "val"
+    },
+    {
+      "iou": 0.9815911976301311,
+      "character": "ủ",
+      "a": "liberation_sans__U1EE7",
+      "a_split": "train",
+      "b": "liberation_mono__U1EE7",
+      "b_split": "val"
+    },
+    {
+      "iou": 0.9770026089477244,
+      "character": "ố",
+      "a": "liberation_sans__U1ED1",
+      "a_split": "train",
+      "b": "liberation_mono__U1ED1",
+      "b_split": "val"
+    },
+    {
+      "iou": 0.9766801141395257,
+      "character": "ể",
+      "a": "liberation_sans__U1EC3",
+      "a_split": "train",
+      "b": "liberation_mono__U1EC3",
+      "b_split": "val"
+    },
+    {
+      "iou": 0.9686867713652567,
+      "character": "ồ",
+      "a": "liberation_sans__U1ED3",
+      "a_split": "train",
+      "b": "liberation_mono__U1ED3",
+      "b_split": "val"
+    },
+    {
+      "iou": 0.9669184981684982,
+      "character": "L",
+      "a": "liberation_sans__U004C",
+      "a_split": "train",
+      "b": "liberation_mono__U004C",
+      "b_split": "val"
+    },
+    {
+      "iou": 0.9664715274081959,
+      "character": "j",
+      "a": "noto_sans__U006A",
+      "a_split": "train",
+      "b": "open_sans__U006A",
+      "b_split": "val"
+    },
+    {
+      "iou": 0.9629306239085569,
+      "character": "Z",
+      "a": "liberation_sans__U005A",
+      "a_split": "train",
+      "b": "liberation_mono__U005A",
+      "b_split": "val"
+    },
+    {
+      "iou": 0.9628952659477243,
+      "character": "ề",
+      "a": "liberation_sans__U1EC1",
+      "a_split": "train",
+      "b": "liberation_mono__U1EC1",
+      "b_split": "val"
+    },
+    {
+      "iou": 0.9617800583915774,
+      "character": "q",
+      "a": "liberation_sans__U0071",
+      "a_split": "train",
+      "b": "liberation_mono__U0071",
+      "b_split": "val"
+    },
+    {
+      "iou": 0.9561693870562721,
+      "character": "ễ",
+      "a": "noto_sans__U1EC5",
+      "a_split": "train",
+      "b": "open_sans__U1EC5",
+      "b_split": "val"
+    }
+  ],
+  "note": "Similarity alone does not prove duplicate curves or leakage. Cross-character pairs are not scanned."
+}

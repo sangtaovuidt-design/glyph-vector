@@ -1,0 +1,166 @@
+{
+  "schema_version": "1.0",
+  "group_id": "dejavu_sans__U00CD",
+  "font_id": "dejavu_sans",
+  "character": "Í",
+  "codepoint": "U+00CD",
+  "glyph_name": "Iacute",
+  "split": "train",
+  "coordinate_system": "SVG pixels, x right, y down",
+  "canvas": [
+    256,
+    256
+  ],
+  "fill_rule": "nonzero",
+  "commands": [
+    {
+      "op": "M",
+      "values": [
+        111.406003,
+        68.469721
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        133.531332,
+        68.469721
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        133.531332,
+        232.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        111.406003,
+        232.0
+      ]
+    },
+    {
+      "op": "Z",
+      "values": []
+    },
+    {
+      "op": "M",
+      "values": [
+        128.602422,
+        24.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        148.865719,
+        24.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        123.892575,
+        52.916272
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        107.134281,
+        52.916272
+      ]
+    },
+    {
+      "op": "Z",
+      "values": []
+    }
+  ],
+  "path_d": "M111.406003 68.469721 L133.531332 68.469721 L133.531332 232 L111.406003 232 Z M128.602422 24 L148.865719 24 L123.892575 52.916272 L107.134281 52.916272 Z",
+  "original_font_units_commands": [
+    {
+      "op": "M",
+      "values": [
+        201.0,
+        1493.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        403.0,
+        1493.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        403.0,
+        0.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        201.0,
+        0.0
+      ]
+    },
+    {
+      "op": "Z",
+      "values": []
+    },
+    {
+      "op": "M",
+      "values": [
+        358.0,
+        1899.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        543.0,
+        1899.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        315.0,
+        1635.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        162.0,
+        1635.0
+      ]
+    },
+    {
+      "op": "Z",
+      "values": []
+    }
+  ],
+  "original_bbox_font_units": [
+    162,
+    0,
+    543,
+    1899
+  ],
+  "advance_width_font_units": 604,
+  "units_per_em": 2048,
+  "font_to_svg_matrix": [
+    0.10953133228014744,
+    0,
+    0,
+    -0.10953133228014744,
+    89.39020537124802,
+    232.0
+  ],
+  "baseline_y_svg": 232.0,
+  "rounding_decimals": 6
+}

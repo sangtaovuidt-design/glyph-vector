@@ -1,0 +1,24 @@
+{
+  "old": {
+    "iou": 0.9863840871418423,
+    "mean_boundary_distance_px": 0.12994845832996238,
+    "boundary_distance_p99_px": 1.0
+  },
+  "new": {
+    "iou": 0.9772378818256869,
+    "mean_boundary_distance_px": 0.22158204046543767,
+    "boundary_distance_p99_px": 1.4610764773832714
+  },
+  "source_topology": [
+    1,
+    1
+  ],
+  "old_topology": [
+    1,
+    1
+  ],
+  "new_topology": [
+    1,
+    1
+  ]
+}

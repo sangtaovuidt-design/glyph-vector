@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.0",
+  "group_id": "dejavu_sans__U0076",
+  "font_id": "dejavu_sans",
+  "character": "v",
+  "codepoint": "U+0076",
+  "glyph_name": "v",
+  "split": "train",
+  "coordinate_system": "SVG pixels, x right, y down",
+  "canvas": [
+    256,
+    256
+  ],
+  "fill_rule": "nonzero",
+  "commands": [
+    {
+      "op": "M",
+      "values": [
+        26.785714,
+        24.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        63.0,
+        24.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        128.0,
+        198.571429
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        193.0,
+        24.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        229.214286,
+        24.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        151.214286,
+        232.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        104.785714,
+        232.0
+      ]
+    },
+    {
+      "op": "Z",
+      "values": []
+    }
+  ],
+  "path_d": "M26.785714 24 L63 24 L128 198.571429 L193 24 L229.214286 24 L151.214286 232 L104.785714 232 Z",
+  "original_font_units_commands": [
+    {
+      "op": "M",
+      "values": [
+        61.0,
+        1120.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        256.0,
+        1120.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        606.0,
+        180.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        956.0,
+        1120.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        1151.0,
+        1120.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        731.0,
+        0.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        481.0,
+        0.0
+      ]
+    },
+    {
+      "op": "Z",
+      "values": []
+    }
+  ],
+  "original_bbox_font_units": [
+    61,
+    0,
+    1151,
+    1120
+  ],
+  "advance_width_font_units": 1212,
+  "units_per_em": 2048,
+  "font_to_svg_matrix": [
+    0.18571428571428572,
+    0,
+    0,
+    -0.18571428571428572,
+    15.457142857142848,
+    232.0
+  ],
+  "baseline_y_svg": 232.0,
+  "rounding_decimals": 6
+}

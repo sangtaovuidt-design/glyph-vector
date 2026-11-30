@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "verified_png": 7056,
+  "verified_svg": 2352,
+  "verified_labels": 2352,
+  "distinct_font_families": 12,
+  "checksums": "all image, SVG and label files verified",
+  "font_split_overlap": [],
+  "glyph_variant_split_overlap": [],
+  "svg_label_render": "pixel-identical for every clean image",
+  "source_font_reference_max_pixel_error": 0,
+  "source_font_reference_pixel_error_tolerance": 2
+}

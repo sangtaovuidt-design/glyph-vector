@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "font_count": 12,
+  "characters_per_font": 196,
+  "svg_count": 2352,
+  "label_count": 2352,
+  "png_count": 7056,
+  "images_per_glyph": 3,
+  "image_shape": [
+    256,
+    256
+  ],
+  "image_mode": "L",
+  "background": "white",
+  "foreground": "black",
+  "split_strategy": "held-out font families; all glyph variants stay together",
+  "split_fonts": {
+    "train": [
+      "dejavu_sans",
+      "dejavu_serif",
+      "liberation_sans",
+      "liberation_serif",
+      "noto_sans",
+      "noto_mono",
+      "latin_modern_roman",
+      "latin_modern_sans"
+    ],
+    "val": [
+      "liberation_mono",
+      "open_sans"
+    ],
+    "test": [
+      "noto_serif",
+      "latin_modern_mono"
+    ]
+  },
+  "split_images": {
+    "train": 4704,
+    "val": 1176,
+    "test": 1176
+  },
+  "split_vectors": {
+    "train": 1568,
+    "val": 392,
+    "test": 392
+  },
+  "svg_command_count": {
+    "min": 5,
+    "max": 74
+  },
+  "python_version": "3.12.14",
+  "training_started": false
+}

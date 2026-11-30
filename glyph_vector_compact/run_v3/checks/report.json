@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "tests_passed": 5,
+  "circles_have_few_anchors": true,
+  "counters_preserved": true,
+  "sharp_L_shape_iou_over_099": true,
+  "L_anchor_count_reduced_at_least_30_percent": true,
+  "checkpoint_weights_changed": true,
+  "b_forward_matches_saved_field": true
+}

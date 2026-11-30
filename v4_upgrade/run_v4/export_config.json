@@ -1,0 +1,5 @@
+{
+  "tolerance": 0.35,
+  "smoothing": 0.8,
+  "corner_angle": 55
+}

@@ -1,0 +1,35 @@
+{
+  "neural_model_used": true,
+  "revision": "v6-multiglyph-fcn-gpu",
+  "epoch": 13,
+  "checkpoint_sha256": "4e93a995ef96c3c29dc2f3065ebaaaa223290f92c98b4cbc25a215c6eba36d13",
+  "input_sha256": "d6715c6d7f336ee9e280d29997d50edd7f758cfb7b0396be53b5d280afcbf52a",
+  "source": "input_normalized.png",
+  "closed_contours": 2,
+  "anchor_points": 19,
+  "cubic_segments": 15,
+  "line_segments": 4,
+  "fit_tolerance_svg_pixels": 0.25,
+  "smoothing_arc_pixels": 0.8,
+  "corner_angle_degrees": 55,
+  "optimizer": "v6 neck-safe corner-unrounding + arbitrary (W, H) fit",
+  "quality_guard_passed": true,
+  "legacy_fallback": false,
+  "reference_anchor_points": 39,
+  "agreement_with_neural_reference": {
+    "iou": 0.9863889217658894,
+    "mean_boundary_distance_px": 0.12955665272556155,
+    "boundary_distance_p99_px": 1.0
+  },
+  "attempts": [
+    {
+      "factor": 1.0,
+      "anchors": 19,
+      "accepted": true,
+      "iou": 0.9863889217658894,
+      "mean_boundary_distance_px": 0.12955665272556155,
+      "boundary_distance_p99_px": 1.0
+    }
+  ],
+  "filled_single_cell_holes": 0
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "fonts": [
+    {
+      "id": "dejavu_sans",
+      "file": "sources/fonts/DejaVuSans.ttf",
+      "split": "train",
+      "license_file": "sources/licenses/dejavu.txt"
+    },
+    {
+      "id": "dejavu_serif",
+      "file": "sources/fonts/DejaVuSerif.ttf",
+      "split": "train",
+      "license_file": "sources/licenses/dejavu.txt"
+    },
+    {
+      "id": "liberation_sans",
+      "file": "sources/fonts/LiberationSans-Regular.ttf",
+      "split": "train",
+      "license_file": "sources/licenses/liberation.txt"
+    },
+    {
+      "id": "liberation_serif",
+      "file": "sources/fonts/LiberationSerif-Regular.ttf",
+      "split": "train",
+      "license_file": "sources/licenses/liberation.txt"
+    },
+    {
+      "id": "liberation_mono",
+      "file": "sources/fonts/LiberationMono-Regular.ttf",
+      "split": "val",
+      "license_file": "sources/licenses/liberation.txt"
+    },
+    {
+      "id": "noto_sans",
+      "file": "sources/fonts/NotoSans-Regular.ttf",
+      "split": "train",
+      "license_file": "sources/licenses/noto-core.txt"
+    },
+    {
+      "id": "noto_serif",
+      "file": "sources/fonts/NotoSerif-Regular.ttf",
+      "split": "test",
+      "license_file": "sources/licenses/noto-core.txt"
+    },
+    {
+      "id": "noto_mono",
+      "file": "sources/fonts/NotoMono-Regular.ttf",
+      "split": "train",
+      "license_file": "sources/licenses/noto-core.txt"
+    },
+    {
+      "id": "open_sans",
+      "file": "sources/fonts/OpenSans-Regular.ttf",
+      "split": "val",
+      "license_file": "sources/licenses/open-sans.txt"
+    },
+    {
+      "id": "latin_modern_roman",
+      "file": "sources/fonts/lmroman10-regular.otf",
+      "split": "train",
+      "license_file": "sources/licenses/lmodern.txt"
+    },
+    {
+      "id": "latin_modern_sans",
+      "file": "sources/fonts/lmsans10-regular.otf",
+      "split": "train",
+      "license_file": "sources/licenses/lmodern.txt"
+    },
+    {
+      "id": "latin_modern_mono",
+      "file": "sources/fonts/lmmono10-regular.otf",
+      "split": "test",
+      "license_file": "sources/licenses/lmodern.txt"
+    }
+  ]
+}

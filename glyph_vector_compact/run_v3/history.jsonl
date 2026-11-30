@@ -1,0 +1,5 @@
+{"additional_epoch": 1, "train_geometric_loss": 0.006622359790035374, "val_geometric_loss": 0.0057802829311563155, "val_mask_iou": 0.9772493475297303, "seconds": 42.84262609800044, "elapsed_seconds": 42.84278260500014}
+{"additional_epoch": 2, "train_geometric_loss": 0.006019603874815538, "val_geometric_loss": 0.005422461098203784, "val_mask_iou": 0.9753735985600519, "seconds": 40.01354323199939, "elapsed_seconds": 82.85969101000046}
+{"additional_epoch": 3, "train_geometric_loss": 0.0057743569966549006, "val_geometric_loss": 0.005230073249175199, "val_mask_iou": 0.9745528407612142, "seconds": 40.99191373799931, "elapsed_seconds": 123.85348613400038}
+{"additional_epoch": 4, "train_geometric_loss": 0.005611734376152548, "val_geometric_loss": 0.005082135660634544, "val_mask_iou": 0.9740070691444044, "seconds": 40.08047982400058, "elapsed_seconds": 163.93616036599997}
+{"additional_epoch": 5, "train_geometric_loss": 0.005484457775812635, "val_geometric_loss": 0.004978411465940764, "val_mask_iou": 0.9739236782590889, "seconds": 39.966342565999184, "elapsed_seconds": 203.9042005320007}

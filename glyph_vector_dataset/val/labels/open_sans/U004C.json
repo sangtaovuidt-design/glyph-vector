@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0",
+  "group_id": "open_sans__U004C",
+  "font_id": "open_sans",
+  "character": "L",
+  "codepoint": "U+004C",
+  "glyph_name": "L",
+  "split": "val",
+  "coordinate_system": "SVG pixels, x right, y down",
+  "canvas": [
+    256,
+    256
+  ],
+  "fill_rule": "nonzero",
+  "commands": [
+    {
+      "op": "M",
+      "values": [
+        70.024624,
+        232.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        70.024624,
+        24.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        94.21067,
+        24.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        94.21067,
+        210.090287
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        185.975376,
+        210.090287
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        185.975376,
+        232.0
+      ]
+    },
+    {
+      "op": "Z",
+      "values": []
+    }
+  ],
+  "path_d": "M70.024624 232 L70.024624 24 L94.21067 24 L94.21067 210.090287 L185.975376 210.090287 L185.975376 232 Z",
+  "original_font_units_commands": [
+    {
+      "op": "M",
+      "values": [
+        201.0,
+        0.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        201.0,
+        1462.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        371.0,
+        1462.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        371.0,
+        154.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        1016.0,
+        154.0
+      ]
+    },
+    {
+      "op": "L",
+      "values": [
+        1016.0,
+        0.0
+      ]
+    },
+    {
+      "op": "Z",
+      "values": []
+    }
+  ],
+  "original_bbox_font_units": [
+    201,
+    0,
+    1016,
+    1462
+  ],
+  "advance_width_font_units": 1063,
+  "units_per_em": 2048,
+  "font_to_svg_matrix": [
+    0.14227086183310533,
+    0,
+    0,
+    -0.14227086183310533,
+    41.4281805745554,
+    232.0
+  ],
+  "baseline_y_svg": 232.0,
+  "rounding_decimals": 6
+}

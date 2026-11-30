@@ -1,0 +1,36 @@
+{
+  "neural_model_used": true,
+  "revision": "v5-256-corner-italic-gpu",
+  "epoch": 16,
+  "checkpoint_sha256": "4dff5455a4c73d2e47e34e0ae89bcf1c2decb6e064ca037ce53ac87837e4788a",
+  "input_sha256": "d6715c6d7f336ee9e280d29997d50edd7f758cfb7b0396be53b5d280afcbf52a",
+  "source": "input_normalized.png",
+  "anchor_definition": "Closed-contour segment endpoints; tangent handles and duplicated closing points are excluded.",
+  "closed_contours": 2,
+  "anchor_points": 12,
+  "cubic_segments": 6,
+  "line_segments": 6,
+  "fit_tolerance_svg_pixels": 0.35,
+  "smoothing_arc_pixels": 0.8,
+  "corner_angle_degrees": 55,
+  "optimizer": "v5 corner-unrounding + G1 counter refit + short-cap intersection + straight extraction",
+  "quality_guard_passed": true,
+  "legacy_fallback": false,
+  "filled_single_cell_holes": 1,
+  "reference_anchor_points": 49,
+  "agreement_with_neural_reference": {
+    "iou": 0.9815532839854306,
+    "mean_boundary_distance_px": 0.1777921727093667,
+    "boundary_distance_p99_px": 1.0
+  },
+  "attempts": [
+    {
+      "factor": 1.0,
+      "anchors": 12,
+      "accepted": true,
+      "iou": 0.9815532839854306,
+      "mean_boundary_distance_px": 0.1777921727093667,
+      "boundary_distance_p99_px": 1.0
+    }
+  ]
+}

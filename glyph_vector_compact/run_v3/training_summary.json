@@ -1,0 +1,12 @@
+{
+  "status": "completed",
+  "additional_epochs_run": 5,
+  "best_additional_epoch": 1,
+  "parent_epoch": 9,
+  "selected_lineage_epoch": 10,
+  "best_val_geometric_loss": 0.0057802829311563155,
+  "parent_val_geometric_loss": 0.008205508274916003,
+  "seconds": 203.90590180600066,
+  "test_used_for_selection": false,
+  "weights_changed": true
+}

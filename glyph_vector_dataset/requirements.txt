@@ -1,0 +1,5 @@
+fonttools==4.61.1
+Pillow==13.0.0
+CairoSVG==2.9.1
+numpy==2.3.5
+scipy==1.17.0

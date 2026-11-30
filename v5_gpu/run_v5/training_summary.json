@@ -1,0 +1,20 @@
+{
+  "status": "completed",
+  "epochs_run": 16,
+  "best_epoch": 16,
+  "best_metrics": {
+    "val": {
+      "geometric_sdf_loss": 0.0002531912357516037,
+      "corner_mae": 0.0021273455727129765,
+      "mask_iou": 0.9965769128161475
+    },
+    "val_italic": {
+      "geometric_sdf_loss": 0.0007133634014967449,
+      "corner_mae": 0.003327540904410234,
+      "mask_iou": 0.9952998112659065
+    }
+  },
+  "best_checkpoint_sha256": "4dff5455a4c73d2e47e34e0ae89bcf1c2decb6e064ca037ce53ac87837e4788a",
+  "seconds": 2704.594000000041,
+  "test_used_for_selection": false
+}

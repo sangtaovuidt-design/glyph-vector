@@ -1,0 +1,73 @@
+{
+  "test_v7": {
+    "overall": {
+      "count": 1310,
+      "mean_anchors": 72.99083969465649,
+      "mean_iou": 0.976443497522047,
+      "mean_boundary_distance_px": 0.11719992669432841,
+      "mean_p99_px": 1.0749618596242987,
+      "legacy_fallback_images": 461,
+      "topology_matches": 1062
+    },
+    "by_category": {
+      "arabic": {
+        "count": 355,
+        "mean_anchors": 63.83661971830986,
+        "mean_iou": 0.9788314785162526,
+        "mean_boundary_distance_px": 0.11717305070181515,
+        "mean_p99_px": 1.0412869133788518,
+        "legacy_fallback_images": 114,
+        "topology_matches": 325
+      },
+      "calligraphy": {
+        "count": 365,
+        "mean_anchors": 75.15342465753425,
+        "mean_iou": 0.9735617790407086,
+        "mean_boundary_distance_px": 0.1314257133647886,
+        "mean_p99_px": 1.1176534719013742,
+        "legacy_fallback_images": 191,
+        "topology_matches": 243
+      },
+      "cjk": {
+        "count": 350,
+        "mean_anchors": 92.08571428571429,
+        "mean_iou": 0.9789735437610454,
+        "mean_boundary_distance_px": 0.10327820732886918,
+        "mean_p99_px": 1.0925196478313153,
+        "legacy_fallback_images": 98,
+        "topology_matches": 285
+      },
+      "v6_latin_vi": {
+        "count": 240,
+        "mean_anchors": 55.395833333333336,
+        "mean_iou": 0.9736042383932803,
+        "mean_boundary_distance_px": 0.11590713761322406,
+        "mean_p99_px": 1.034240782805737,
+        "legacy_fallback_images": 58,
+        "topology_matches": 209
+      }
+    }
+  },
+  "v6_test_multi": {
+    "overall": {
+      "count": 620,
+      "mean_anchors": 53.85,
+      "mean_iou": 0.9747098650372946,
+      "mean_boundary_distance_px": 0.11296448530139315,
+      "mean_p99_px": 1.0429943057208675,
+      "legacy_fallback_images": 148,
+      "topology_matches": 542
+    },
+    "by_category": {
+      "all": {
+        "count": 620,
+        "mean_anchors": 53.85,
+        "mean_iou": 0.9747098650372946,
+        "mean_boundary_distance_px": 0.11296448530139315,
+        "mean_p99_px": 1.0429943057208675,
+        "legacy_fallback_images": 148,
+        "topology_matches": 542
+      }
+    }
+  }
+}

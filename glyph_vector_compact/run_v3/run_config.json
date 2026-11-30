@@ -1,0 +1,25 @@
+{
+  "architecture": {
+    "name": "GlyphBoundaryNet-v2",
+    "image_size": 128,
+    "distance_scale": 8.0,
+    "preprocessing": "antialias-aware signed distance, pixel-center convention"
+  },
+  "revision": "v3-geometric-finetune",
+  "parent_checkpoint_sha256": "cdfb58e7f5eee621620d1cc39f62f572e74c305626ebe3b5bdc9a359693953cb",
+  "parent_epoch": 9,
+  "additional_epochs_planned": 10,
+  "learning_rate": 0.0003,
+  "seed": 43,
+  "loss": "Weighted continuous geometric SDF Smooth L1 plus gradient and Hessian residual matching",
+  "selection": "Lowest validation geometric loss subject to mask IoU no more than 0.002 below parent on the same geometric targets",
+  "baseline_validation": {
+    "geometric_loss": 0.008205508274916003,
+    "mask_iou": 0.9786432406914581
+  },
+  "source_training_images": 4677,
+  "source_validation_images": 1166,
+  "test_used_for_selection": false,
+  "cache_path": "/workspace/glyph_vector_training/run_v2/cache",
+  "target_path": "/workspace/glyph_vector_compact/run_v3/targets"
+}

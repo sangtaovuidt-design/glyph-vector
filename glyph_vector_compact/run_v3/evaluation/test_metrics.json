@@ -1,0 +1,119 @@
+{
+  "checkpoint_sha256": "41a9fc1e6bdbc55e7a887f05980159e2e6068f0983dd70d6cd2a385f09eb20a2",
+  "revision": "v3-geometric-finetune",
+  "additional_epoch_selected": 1,
+  "test_fonts": [
+    "latin_modern_mono",
+    "noto_serif"
+  ],
+  "export_config": {
+    "tolerance": 0.25,
+    "smoothing": 0.8,
+    "corner_angle": 55
+  },
+  "all_samples": {
+    "count": 1176,
+    "old_anchors": 90.29591836734694,
+    "new_anchors": 59.67006802721088,
+    "old_iou": 0.9827974117420272,
+    "new_iou": 0.9819738873927245,
+    "old_mean_boundary_distance_px": 0.16458261240489033,
+    "new_mean_boundary_distance_px": 0.173139457510845,
+    "old_boundary_distance_p99_px": 1.174841201994917,
+    "new_boundary_distance_p99_px": 1.2420803059123937,
+    "anchor_reduction_percent": 33.91720345048406,
+    "iou_change_percentage_points": -0.08235243493026623,
+    "legacy_fallback_images": 0,
+    "old_topology_matches": 1175,
+    "new_topology_matches": 1175
+  },
+  "by_variant": {
+    "clean_256": {
+      "count": 392,
+      "old_anchors": 62.650510204081634,
+      "new_anchors": 43.38520408163265,
+      "old_iou": 0.9884848759428997,
+      "new_iou": 0.985749394657016,
+      "old_mean_boundary_distance_px": 0.10941240658443997,
+      "new_mean_boundary_distance_px": 0.1362774625400541,
+      "old_boundary_distance_p99_px": 1.0398598558349432,
+      "new_boundary_distance_p99_px": 1.1083088363670723,
+      "anchor_reduction_percent": 30.7504377214056,
+      "iou_change_percentage_points": -0.2735481285883634,
+      "legacy_fallback_images": 0,
+      "old_topology_matches": 392,
+      "new_topology_matches": 392
+    },
+    "pixelated_64": {
+      "count": 392,
+      "old_anchors": 147.78316326530611,
+      "new_anchors": 91.8061224489796,
+      "old_iou": 0.9721950237056802,
+      "new_iou": 0.9744787972353118,
+      "old_mean_boundary_distance_px": 0.26725460784731137,
+      "new_mean_boundary_distance_px": 0.24585330572112463,
+      "old_boundary_distance_p99_px": 1.3733567446728938,
+      "new_boundary_distance_p99_px": 1.442240444120338,
+      "anchor_reduction_percent": 37.877820165369144,
+      "iou_change_percentage_points": 0.22837735296316053,
+      "legacy_fallback_images": 0,
+      "old_topology_matches": 391,
+      "new_topology_matches": 391
+    },
+    "smooth_128": {
+      "count": 392,
+      "old_anchors": 60.454081632653065,
+      "new_anchors": 43.81887755102041,
+      "old_iou": 0.9877123355775013,
+      "new_iou": 0.9856934702858461,
+      "old_mean_boundary_distance_px": 0.11708082278291965,
+      "new_mean_boundary_distance_px": 0.1372876042713563,
+      "old_boundary_distance_p99_px": 1.1113070054769139,
+      "new_boundary_distance_p99_px": 1.175691637249771,
+      "anchor_reduction_percent": 27.517090049793236,
+      "iou_change_percentage_points": -0.20188652916551808,
+      "legacy_fallback_images": 0,
+      "old_topology_matches": 392,
+      "new_topology_matches": 392
+    }
+  },
+  "by_font": {
+    "latin_modern_mono": {
+      "count": 588,
+      "old_anchors": 87.85884353741497,
+      "new_anchors": 60.326530612244895,
+      "old_iou": 0.9832819683238487,
+      "new_iou": 0.9823522995839226,
+      "old_mean_boundary_distance_px": 0.16479061500629205,
+      "new_mean_boundary_distance_px": 0.17421404448409125,
+      "old_boundary_distance_p99_px": 1.225283652909652,
+      "new_boundary_distance_p99_px": 1.2949683257651012,
+      "anchor_reduction_percent": 31.336985346779976,
+      "iou_change_percentage_points": -0.09296687399261705,
+      "legacy_fallback_images": 0,
+      "old_topology_matches": 587,
+      "new_topology_matches": 587
+    },
+    "noto_serif": {
+      "count": 588,
+      "old_anchors": 92.73299319727892,
+      "new_anchors": 59.01360544217687,
+      "old_iou": 0.9823128551602053,
+      "new_iou": 0.9815954752015268,
+      "old_mean_boundary_distance_px": 0.16437460980348864,
+      "new_mean_boundary_distance_px": 0.1720648705375988,
+      "old_boundary_distance_p99_px": 1.1243987510801823,
+      "new_boundary_distance_p99_px": 1.1891922860596864,
+      "anchor_reduction_percent": 36.361802409815326,
+      "iou_change_percentage_points": -0.07173799586784879,
+      "legacy_fallback_images": 0,
+      "old_topology_matches": 588,
+      "new_topology_matches": 588
+    }
+  },
+  "seconds": 268.3623947800006,
+  "test_used_to_select_checkpoint_or_export_config": false,
+  "anchor_definition": "Endpoint anchors per closed contour, excluding Bezier handles and repeated closing endpoints.",
+  "old_pipeline": "Original v2 checkpoint + original dense cubic fitter",
+  "new_pipeline": "Fine-tuned continuous-geometry checkpoint + corner-aware smooth low-anchor fitting with per-image neural-geometry guard"
+}

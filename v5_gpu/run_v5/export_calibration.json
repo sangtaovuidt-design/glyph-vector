@@ -1,0 +1,67 @@
+{
+  "split": "validation only",
+  "seed": 44,
+  "images": 95,
+  "candidates": [
+    {
+      "config": {
+        "tolerance": 0.15,
+        "smoothing": 0.8,
+        "corner_angle": 55
+      },
+      "iou": 0.9939605038353697,
+      "mean_boundary_distance_px": 0.059933649788141564,
+      "anchors": 22.978947368421053,
+      "topology_matches": 95,
+      "eligible": true
+    },
+    {
+      "config": {
+        "tolerance": 0.2,
+        "smoothing": 0.8,
+        "corner_angle": 55
+      },
+      "iou": 0.9925637514701466,
+      "mean_boundary_distance_px": 0.07395905510771639,
+      "anchors": 20.54736842105263,
+      "topology_matches": 95,
+      "eligible": true
+    },
+    {
+      "config": {
+        "tolerance": 0.25,
+        "smoothing": 0.8,
+        "corner_angle": 55
+      },
+      "iou": 0.9917617290623661,
+      "mean_boundary_distance_px": 0.0827189516871979,
+      "anchors": 18.821052631578947,
+      "topology_matches": 95,
+      "eligible": true
+    },
+    {
+      "config": {
+        "tolerance": 0.35,
+        "smoothing": 0.8,
+        "corner_angle": 55
+      },
+      "iou": 0.990056695880879,
+      "mean_boundary_distance_px": 0.10111201009272812,
+      "anchors": 17.568421052631578,
+      "topology_matches": 95,
+      "eligible": true
+    }
+  ],
+  "selected": {
+    "config": {
+      "tolerance": 0.35,
+      "smoothing": 0.8,
+      "corner_angle": 55
+    },
+    "iou": 0.990056695880879,
+    "mean_boundary_distance_px": 0.10111201009272812,
+    "anchors": 17.568421052631578,
+    "topology_matches": 95,
+    "eligible": true
+  }
+}

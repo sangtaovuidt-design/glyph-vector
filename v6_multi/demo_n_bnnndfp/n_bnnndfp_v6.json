@@ -1,0 +1,23 @@
+{
+  "neural_model_used": true,
+  "revision": "v6-multiglyph-fcn-gpu",
+  "epoch": 13,
+  "checkpoint_sha256": "4e93a995ef96c3c29dc2f3065ebaaaa223290f92c98b4cbc25a215c6eba36d13",
+  "input_sha256": "472ed2b4daf5912dde6c1e6e92fb326c835cfc1996c29befb1a2e7bd166613c7",
+  "source": "n_bnnndfp.tif",
+  "regions_processed": 2,
+  "original_size": [
+    2480,
+    3508
+  ],
+  "closed_contours": 11,
+  "anchor_points": 217,
+  "cubic_segments": 145,
+  "line_segments": 72,
+  "legacy_fallback_regions": 0,
+  "optimizer": {
+    "tolerance": 0.25,
+    "smoothing": 0.8,
+    "corner_angle": 55
+  }
+}

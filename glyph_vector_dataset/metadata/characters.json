@@ -1,0 +1,982 @@
+[
+  {
+    "character": "A",
+    "codepoint": "U+0041",
+    "unicode_name": "LATIN CAPITAL LETTER A"
+  },
+  {
+    "character": "B",
+    "codepoint": "U+0042",
+    "unicode_name": "LATIN CAPITAL LETTER B"
+  },
+  {
+    "character": "C",
+    "codepoint": "U+0043",
+    "unicode_name": "LATIN CAPITAL LETTER C"
+  },
+  {
+    "character": "D",
+    "codepoint": "U+0044",
+    "unicode_name": "LATIN CAPITAL LETTER D"
+  },
+  {
+    "character": "E",
+    "codepoint": "U+0045",
+    "unicode_name": "LATIN CAPITAL LETTER E"
+  },
+  {
+    "character": "F",
+    "codepoint": "U+0046",
+    "unicode_name": "LATIN CAPITAL LETTER F"
+  },
+  {
+    "character": "G",
+    "codepoint": "U+0047",
+    "unicode_name": "LATIN CAPITAL LETTER G"
+  },
+  {
+    "character": "H",
+    "codepoint": "U+0048",
+    "unicode_name": "LATIN CAPITAL LETTER H"
+  },
+  {
+    "character": "I",
+    "codepoint": "U+0049",
+    "unicode_name": "LATIN CAPITAL LETTER I"
+  },
+  {
+    "character": "J",
+    "codepoint": "U+004A",
+    "unicode_name": "LATIN CAPITAL LETTER J"
+  },
+  {
+    "character": "K",
+    "codepoint": "U+004B",
+    "unicode_name": "LATIN CAPITAL LETTER K"
+  },
+  {
+    "character": "L",
+    "codepoint": "U+004C",
+    "unicode_name": "LATIN CAPITAL LETTER L"
+  },
+  {
+    "character": "M",
+    "codepoint": "U+004D",
+    "unicode_name": "LATIN CAPITAL LETTER M"
+  },
+  {
+    "character": "N",
+    "codepoint": "U+004E",
+    "unicode_name": "LATIN CAPITAL LETTER N"
+  },
+  {
+    "character": "O",
+    "codepoint": "U+004F",
+    "unicode_name": "LATIN CAPITAL LETTER O"
+  },
+  {
+    "character": "P",
+    "codepoint": "U+0050",
+    "unicode_name": "LATIN CAPITAL LETTER P"
+  },
+  {
+    "character": "Q",
+    "codepoint": "U+0051",
+    "unicode_name": "LATIN CAPITAL LETTER Q"
+  },
+  {
+    "character": "R",
+    "codepoint": "U+0052",
+    "unicode_name": "LATIN CAPITAL LETTER R"
+  },
+  {
+    "character": "S",
+    "codepoint": "U+0053",
+    "unicode_name": "LATIN CAPITAL LETTER S"
+  },
+  {
+    "character": "T",
+    "codepoint": "U+0054",
+    "unicode_name": "LATIN CAPITAL LETTER T"
+  },
+  {
+    "character": "U",
+    "codepoint": "U+0055",
+    "unicode_name": "LATIN CAPITAL LETTER U"
+  },
+  {
+    "character": "V",
+    "codepoint": "U+0056",
+    "unicode_name": "LATIN CAPITAL LETTER V"
+  },
+  {
+    "character": "W",
+    "codepoint": "U+0057",
+    "unicode_name": "LATIN CAPITAL LETTER W"
+  },
+  {
+    "character": "X",
+    "codepoint": "U+0058",
+    "unicode_name": "LATIN CAPITAL LETTER X"
+  },
+  {
+    "character": "Y",
+    "codepoint": "U+0059",
+    "unicode_name": "LATIN CAPITAL LETTER Y"
+  },
+  {
+    "character": "Z",
+    "codepoint": "U+005A",
+    "unicode_name": "LATIN CAPITAL LETTER Z"
+  },
+  {
+    "character": "a",
+    "codepoint": "U+0061",
+    "unicode_name": "LATIN SMALL LETTER A"
+  },
+  {
+    "character": "b",
+    "codepoint": "U+0062",
+    "unicode_name": "LATIN SMALL LETTER B"
+  },
+  {
+    "character": "c",
+    "codepoint": "U+0063",
+    "unicode_name": "LATIN SMALL LETTER C"
+  },
+  {
+    "character": "d",
+    "codepoint": "U+0064",
+    "unicode_name": "LATIN SMALL LETTER D"
+  },
+  {
+    "character": "e",
+    "codepoint": "U+0065",
+    "unicode_name": "LATIN SMALL LETTER E"
+  },
+  {
+    "character": "f",
+    "codepoint": "U+0066",
+    "unicode_name": "LATIN SMALL LETTER F"
+  },
+  {
+    "character": "g",
+    "codepoint": "U+0067",
+    "unicode_name": "LATIN SMALL LETTER G"
+  },
+  {
+    "character": "h",
+    "codepoint": "U+0068",
+    "unicode_name": "LATIN SMALL LETTER H"
+  },
+  {
+    "character": "i",
+    "codepoint": "U+0069",
+    "unicode_name": "LATIN SMALL LETTER I"
+  },
+  {
+    "character": "j",
+    "codepoint": "U+006A",
+    "unicode_name": "LATIN SMALL LETTER J"
+  },
+  {
+    "character": "k",
+    "codepoint": "U+006B",
+    "unicode_name": "LATIN SMALL LETTER K"
+  },
+  {
+    "character": "l",
+    "codepoint": "U+006C",
+    "unicode_name": "LATIN SMALL LETTER L"
+  },
+  {
+    "character": "m",
+    "codepoint": "U+006D",
+    "unicode_name": "LATIN SMALL LETTER M"
+  },
+  {
+    "character": "n",
+    "codepoint": "U+006E",
+    "unicode_name": "LATIN SMALL LETTER N"
+  },
+  {
+    "character": "o",
+    "codepoint": "U+006F",
+    "unicode_name": "LATIN SMALL LETTER O"
+  },
+  {
+    "character": "p",
+    "codepoint": "U+0070",
+    "unicode_name": "LATIN SMALL LETTER P"
+  },
+  {
+    "character": "q",
+    "codepoint": "U+0071",
+    "unicode_name": "LATIN SMALL LETTER Q"
+  },
+  {
+    "character": "r",
+    "codepoint": "U+0072",
+    "unicode_name": "LATIN SMALL LETTER R"
+  },
+  {
+    "character": "s",
+    "codepoint": "U+0073",
+    "unicode_name": "LATIN SMALL LETTER S"
+  },
+  {
+    "character": "t",
+    "codepoint": "U+0074",
+    "unicode_name": "LATIN SMALL LETTER T"
+  },
+  {
+    "character": "u",
+    "codepoint": "U+0075",
+    "unicode_name": "LATIN SMALL LETTER U"
+  },
+  {
+    "character": "v",
+    "codepoint": "U+0076",
+    "unicode_name": "LATIN SMALL LETTER V"
+  },
+  {
+    "character": "w",
+    "codepoint": "U+0077",
+    "unicode_name": "LATIN SMALL LETTER W"
+  },
+  {
+    "character": "x",
+    "codepoint": "U+0078",
+    "unicode_name": "LATIN SMALL LETTER X"
+  },
+  {
+    "character": "y",
+    "codepoint": "U+0079",
+    "unicode_name": "LATIN SMALL LETTER Y"
+  },
+  {
+    "character": "z",
+    "codepoint": "U+007A",
+    "unicode_name": "LATIN SMALL LETTER Z"
+  },
+  {
+    "character": "0",
+    "codepoint": "U+0030",
+    "unicode_name": "DIGIT ZERO"
+  },
+  {
+    "character": "1",
+    "codepoint": "U+0031",
+    "unicode_name": "DIGIT ONE"
+  },
+  {
+    "character": "2",
+    "codepoint": "U+0032",
+    "unicode_name": "DIGIT TWO"
+  },
+  {
+    "character": "3",
+    "codepoint": "U+0033",
+    "unicode_name": "DIGIT THREE"
+  },
+  {
+    "character": "4",
+    "codepoint": "U+0034",
+    "unicode_name": "DIGIT FOUR"
+  },
+  {
+    "character": "5",
+    "codepoint": "U+0035",
+    "unicode_name": "DIGIT FIVE"
+  },
+  {
+    "character": "6",
+    "codepoint": "U+0036",
+    "unicode_name": "DIGIT SIX"
+  },
+  {
+    "character": "7",
+    "codepoint": "U+0037",
+    "unicode_name": "DIGIT SEVEN"
+  },
+  {
+    "character": "8",
+    "codepoint": "U+0038",
+    "unicode_name": "DIGIT EIGHT"
+  },
+  {
+    "character": "9",
+    "codepoint": "U+0039",
+    "unicode_name": "DIGIT NINE"
+  },
+  {
+    "character": "à",
+    "codepoint": "U+00E0",
+    "unicode_name": "LATIN SMALL LETTER A WITH GRAVE"
+  },
+  {
+    "character": "á",
+    "codepoint": "U+00E1",
+    "unicode_name": "LATIN SMALL LETTER A WITH ACUTE"
+  },
+  {
+    "character": "ả",
+    "codepoint": "U+1EA3",
+    "unicode_name": "LATIN SMALL LETTER A WITH HOOK ABOVE"
+  },
+  {
+    "character": "ã",
+    "codepoint": "U+00E3",
+    "unicode_name": "LATIN SMALL LETTER A WITH TILDE"
+  },
+  {
+    "character": "ạ",
+    "codepoint": "U+1EA1",
+    "unicode_name": "LATIN SMALL LETTER A WITH DOT BELOW"
+  },
+  {
+    "character": "ă",
+    "codepoint": "U+0103",
+    "unicode_name": "LATIN SMALL LETTER A WITH BREVE"
+  },
+  {
+    "character": "ằ",
+    "codepoint": "U+1EB1",
+    "unicode_name": "LATIN SMALL LETTER A WITH BREVE AND GRAVE"
+  },
+  {
+    "character": "ắ",
+    "codepoint": "U+1EAF",
+    "unicode_name": "LATIN SMALL LETTER A WITH BREVE AND ACUTE"
+  },
+  {
+    "character": "ẳ",
+    "codepoint": "U+1EB3",
+    "unicode_name": "LATIN SMALL LETTER A WITH BREVE AND HOOK ABOVE"
+  },
+  {
+    "character": "ẵ",
+    "codepoint": "U+1EB5",
+    "unicode_name": "LATIN SMALL LETTER A WITH BREVE AND TILDE"
+  },
+  {
+    "character": "ặ",
+    "codepoint": "U+1EB7",
+    "unicode_name": "LATIN SMALL LETTER A WITH BREVE AND DOT BELOW"
+  },
+  {
+    "character": "â",
+    "codepoint": "U+00E2",
+    "unicode_name": "LATIN SMALL LETTER A WITH CIRCUMFLEX"
+  },
+  {
+    "character": "ầ",
+    "codepoint": "U+1EA7",
+    "unicode_name": "LATIN SMALL LETTER A WITH CIRCUMFLEX AND GRAVE"
+  },
+  {
+    "character": "ấ",
+    "codepoint": "U+1EA5",
+    "unicode_name": "LATIN SMALL LETTER A WITH CIRCUMFLEX AND ACUTE"
+  },
+  {
+    "character": "ẩ",
+    "codepoint": "U+1EA9",
+    "unicode_name": "LATIN SMALL LETTER A WITH CIRCUMFLEX AND HOOK ABOVE"
+  },
+  {
+    "character": "ẫ",
+    "codepoint": "U+1EAB",
+    "unicode_name": "LATIN SMALL LETTER A WITH CIRCUMFLEX AND TILDE"
+  },
+  {
+    "character": "ậ",
+    "codepoint": "U+1EAD",
+    "unicode_name": "LATIN SMALL LETTER A WITH CIRCUMFLEX AND DOT BELOW"
+  },
+  {
+    "character": "è",
+    "codepoint": "U+00E8",
+    "unicode_name": "LATIN SMALL LETTER E WITH GRAVE"
+  },
+  {
+    "character": "é",
+    "codepoint": "U+00E9",
+    "unicode_name": "LATIN SMALL LETTER E WITH ACUTE"
+  },
+  {
+    "character": "ẻ",
+    "codepoint": "U+1EBB",
+    "unicode_name": "LATIN SMALL LETTER E WITH HOOK ABOVE"
+  },
+  {
+    "character": "ẽ",
+    "codepoint": "U+1EBD",
+    "unicode_name": "LATIN SMALL LETTER E WITH TILDE"
+  },
+  {
+    "character": "ẹ",
+    "codepoint": "U+1EB9",
+    "unicode_name": "LATIN SMALL LETTER E WITH DOT BELOW"
+  },
+  {
+    "character": "ê",
+    "codepoint": "U+00EA",
+    "unicode_name": "LATIN SMALL LETTER E WITH CIRCUMFLEX"
+  },
+  {
+    "character": "ề",
+    "codepoint": "U+1EC1",
+    "unicode_name": "LATIN SMALL LETTER E WITH CIRCUMFLEX AND GRAVE"
+  },
+  {
+    "character": "ế",
+    "codepoint": "U+1EBF",
+    "unicode_name": "LATIN SMALL LETTER E WITH CIRCUMFLEX AND ACUTE"
+  },
+  {
+    "character": "ể",
+    "codepoint": "U+1EC3",
+    "unicode_name": "LATIN SMALL LETTER E WITH CIRCUMFLEX AND HOOK ABOVE"
+  },
+  {
+    "character": "ễ",
+    "codepoint": "U+1EC5",
+    "unicode_name": "LATIN SMALL LETTER E WITH CIRCUMFLEX AND TILDE"
+  },
+  {
+    "character": "ệ",
+    "codepoint": "U+1EC7",
+    "unicode_name": "LATIN SMALL LETTER E WITH CIRCUMFLEX AND DOT BELOW"
+  },
+  {
+    "character": "ì",
+    "codepoint": "U+00EC",
+    "unicode_name": "LATIN SMALL LETTER I WITH GRAVE"
+  },
+  {
+    "character": "í",
+    "codepoint": "U+00ED",
+    "unicode_name": "LATIN SMALL LETTER I WITH ACUTE"
+  },
+  {
+    "character": "ỉ",
+    "codepoint": "U+1EC9",
+    "unicode_name": "LATIN SMALL LETTER I WITH HOOK ABOVE"
+  },
+  {
+    "character": "ĩ",
+    "codepoint": "U+0129",
+    "unicode_name": "LATIN SMALL LETTER I WITH TILDE"
+  },
+  {
+    "character": "ị",
+    "codepoint": "U+1ECB",
+    "unicode_name": "LATIN SMALL LETTER I WITH DOT BELOW"
+  },
+  {
+    "character": "ò",
+    "codepoint": "U+00F2",
+    "unicode_name": "LATIN SMALL LETTER O WITH GRAVE"
+  },
+  {
+    "character": "ó",
+    "codepoint": "U+00F3",
+    "unicode_name": "LATIN SMALL LETTER O WITH ACUTE"
+  },
+  {
+    "character": "ỏ",
+    "codepoint": "U+1ECF",
+    "unicode_name": "LATIN SMALL LETTER O WITH HOOK ABOVE"
+  },
+  {
+    "character": "õ",
+    "codepoint": "U+00F5",
+    "unicode_name": "LATIN SMALL LETTER O WITH TILDE"
+  },
+  {
+    "character": "ọ",
+    "codepoint": "U+1ECD",
+    "unicode_name": "LATIN SMALL LETTER O WITH DOT BELOW"
+  },
+  {
+    "character": "ô",
+    "codepoint": "U+00F4",
+    "unicode_name": "LATIN SMALL LETTER O WITH CIRCUMFLEX"
+  },
+  {
+    "character": "ồ",
+    "codepoint": "U+1ED3",
+    "unicode_name": "LATIN SMALL LETTER O WITH CIRCUMFLEX AND GRAVE"
+  },
+  {
+    "character": "ố",
+    "codepoint": "U+1ED1",
+    "unicode_name": "LATIN SMALL LETTER O WITH CIRCUMFLEX AND ACUTE"
+  },
+  {
+    "character": "ổ",
+    "codepoint": "U+1ED5",
+    "unicode_name": "LATIN SMALL LETTER O WITH CIRCUMFLEX AND HOOK ABOVE"
+  },
+  {
+    "character": "ỗ",
+    "codepoint": "U+1ED7",
+    "unicode_name": "LATIN SMALL LETTER O WITH CIRCUMFLEX AND TILDE"
+  },
+  {
+    "character": "ộ",
+    "codepoint": "U+1ED9",
+    "unicode_name": "LATIN SMALL LETTER O WITH CIRCUMFLEX AND DOT BELOW"
+  },
+  {
+    "character": "ơ",
+    "codepoint": "U+01A1",
+    "unicode_name": "LATIN SMALL LETTER O WITH HORN"
+  },
+  {
+    "character": "ờ",
+    "codepoint": "U+1EDD",
+    "unicode_name": "LATIN SMALL LETTER O WITH HORN AND GRAVE"
+  },
+  {
+    "character": "ớ",
+    "codepoint": "U+1EDB",
+    "unicode_name": "LATIN SMALL LETTER O WITH HORN AND ACUTE"
+  },
+  {
+    "character": "ở",
+    "codepoint": "U+1EDF",
+    "unicode_name": "LATIN SMALL LETTER O WITH HORN AND HOOK ABOVE"
+  },
+  {
+    "character": "ỡ",
+    "codepoint": "U+1EE1",
+    "unicode_name": "LATIN SMALL LETTER O WITH HORN AND TILDE"
+  },
+  {
+    "character": "ợ",
+    "codepoint": "U+1EE3",
+    "unicode_name": "LATIN SMALL LETTER O WITH HORN AND DOT BELOW"
+  },
+  {
+    "character": "ù",
+    "codepoint": "U+00F9",
+    "unicode_name": "LATIN SMALL LETTER U WITH GRAVE"
+  },
+  {
+    "character": "ú",
+    "codepoint": "U+00FA",
+    "unicode_name": "LATIN SMALL LETTER U WITH ACUTE"
+  },
+  {
+    "character": "ủ",
+    "codepoint": "U+1EE7",
+    "unicode_name": "LATIN SMALL LETTER U WITH HOOK ABOVE"
+  },
+  {
+    "character": "ũ",
+    "codepoint": "U+0169",
+    "unicode_name": "LATIN SMALL LETTER U WITH TILDE"
+  },
+  {
+    "character": "ụ",
+    "codepoint": "U+1EE5",
+    "unicode_name": "LATIN SMALL LETTER U WITH DOT BELOW"
+  },
+  {
+    "character": "ư",
+    "codepoint": "U+01B0",
+    "unicode_name": "LATIN SMALL LETTER U WITH HORN"
+  },
+  {
+    "character": "ừ",
+    "codepoint": "U+1EEB",
+    "unicode_name": "LATIN SMALL LETTER U WITH HORN AND GRAVE"
+  },
+  {
+    "character": "ứ",
+    "codepoint": "U+1EE9",
+    "unicode_name": "LATIN SMALL LETTER U WITH HORN AND ACUTE"
+  },
+  {
+    "character": "ử",
+    "codepoint": "U+1EED",
+    "unicode_name": "LATIN SMALL LETTER U WITH HORN AND HOOK ABOVE"
+  },
+  {
+    "character": "ữ",
+    "codepoint": "U+1EEF",
+    "unicode_name": "LATIN SMALL LETTER U WITH HORN AND TILDE"
+  },
+  {
+    "character": "ự",
+    "codepoint": "U+1EF1",
+    "unicode_name": "LATIN SMALL LETTER U WITH HORN AND DOT BELOW"
+  },
+  {
+    "character": "ỳ",
+    "codepoint": "U+1EF3",
+    "unicode_name": "LATIN SMALL LETTER Y WITH GRAVE"
+  },
+  {
+    "character": "ý",
+    "codepoint": "U+00FD",
+    "unicode_name": "LATIN SMALL LETTER Y WITH ACUTE"
+  },
+  {
+    "character": "ỷ",
+    "codepoint": "U+1EF7",
+    "unicode_name": "LATIN SMALL LETTER Y WITH HOOK ABOVE"
+  },
+  {
+    "character": "ỹ",
+    "codepoint": "U+1EF9",
+    "unicode_name": "LATIN SMALL LETTER Y WITH TILDE"
+  },
+  {
+    "character": "ỵ",
+    "codepoint": "U+1EF5",
+    "unicode_name": "LATIN SMALL LETTER Y WITH DOT BELOW"
+  },
+  {
+    "character": "À",
+    "codepoint": "U+00C0",
+    "unicode_name": "LATIN CAPITAL LETTER A WITH GRAVE"
+  },
+  {
+    "character": "Á",
+    "codepoint": "U+00C1",
+    "unicode_name": "LATIN CAPITAL LETTER A WITH ACUTE"
+  },
+  {
+    "character": "Ả",
+    "codepoint": "U+1EA2",
+    "unicode_name": "LATIN CAPITAL LETTER A WITH HOOK ABOVE"
+  },
+  {
+    "character": "Ã",
+    "codepoint": "U+00C3",
+    "unicode_name": "LATIN CAPITAL LETTER A WITH TILDE"
+  },
+  {
+    "character": "Ạ",
+    "codepoint": "U+1EA0",
+    "unicode_name": "LATIN CAPITAL LETTER A WITH DOT BELOW"
+  },
+  {
+    "character": "Ă",
+    "codepoint": "U+0102",
+    "unicode_name": "LATIN CAPITAL LETTER A WITH BREVE"
+  },
+  {
+    "character": "Ằ",
+    "codepoint": "U+1EB0",
+    "unicode_name": "LATIN CAPITAL LETTER A WITH BREVE AND GRAVE"
+  },
+  {
+    "character": "Ắ",
+    "codepoint": "U+1EAE",
+    "unicode_name": "LATIN CAPITAL LETTER A WITH BREVE AND ACUTE"
+  },
+  {
+    "character": "Ẳ",
+    "codepoint": "U+1EB2",
+    "unicode_name": "LATIN CAPITAL LETTER A WITH BREVE AND HOOK ABOVE"
+  },
+  {
+    "character": "Ẵ",
+    "codepoint": "U+1EB4",
+    "unicode_name": "LATIN CAPITAL LETTER A WITH BREVE AND TILDE"
+  },
+  {
+    "character": "Ặ",
+    "codepoint": "U+1EB6",
+    "unicode_name": "LATIN CAPITAL LETTER A WITH BREVE AND DOT BELOW"
+  },
+  {
+    "character": "Â",
+    "codepoint": "U+00C2",
+    "unicode_name": "LATIN CAPITAL LETTER A WITH CIRCUMFLEX"
+  },
+  {
+    "character": "Ầ",
+    "codepoint": "U+1EA6",
+    "unicode_name": "LATIN CAPITAL LETTER A WITH CIRCUMFLEX AND GRAVE"
+  },
+  {
+    "character": "Ấ",
+    "codepoint": "U+1EA4",
+    "unicode_name": "LATIN CAPITAL LETTER A WITH CIRCUMFLEX AND ACUTE"
+  },
+  {
+    "character": "Ẩ",
+    "codepoint": "U+1EA8",
+    "unicode_name": "LATIN CAPITAL LETTER A WITH CIRCUMFLEX AND HOOK ABOVE"
+  },
+  {
+    "character": "Ẫ",
+    "codepoint": "U+1EAA",
+    "unicode_name": "LATIN CAPITAL LETTER A WITH CIRCUMFLEX AND TILDE"
+  },
+  {
+    "character": "Ậ",
+    "codepoint": "U+1EAC",
+    "unicode_name": "LATIN CAPITAL LETTER A WITH CIRCUMFLEX AND DOT BELOW"
+  },
+  {
+    "character": "È",
+    "codepoint": "U+00C8",
+    "unicode_name": "LATIN CAPITAL LETTER E WITH GRAVE"
+  },
+  {
+    "character": "É",
+    "codepoint": "U+00C9",
+    "unicode_name": "LATIN CAPITAL LETTER E WITH ACUTE"
+  },
+  {
+    "character": "Ẻ",
+    "codepoint": "U+1EBA",
+    "unicode_name": "LATIN CAPITAL LETTER E WITH HOOK ABOVE"
+  },
+  {
+    "character": "Ẽ",
+    "codepoint": "U+1EBC",
+    "unicode_name": "LATIN CAPITAL LETTER E WITH TILDE"
+  },
+  {
+    "character": "Ẹ",
+    "codepoint": "U+1EB8",
+    "unicode_name": "LATIN CAPITAL LETTER E WITH DOT BELOW"
+  },
+  {
+    "character": "Ê",
+    "codepoint": "U+00CA",
+    "unicode_name": "LATIN CAPITAL LETTER E WITH CIRCUMFLEX"
+  },
+  {
+    "character": "Ề",
+    "codepoint": "U+1EC0",
+    "unicode_name": "LATIN CAPITAL LETTER E WITH CIRCUMFLEX AND GRAVE"
+  },
+  {
+    "character": "Ế",
+    "codepoint": "U+1EBE",
+    "unicode_name": "LATIN CAPITAL LETTER E WITH CIRCUMFLEX AND ACUTE"
+  },
+  {
+    "character": "Ể",
+    "codepoint": "U+1EC2",
+    "unicode_name": "LATIN CAPITAL LETTER E WITH CIRCUMFLEX AND HOOK ABOVE"
+  },
+  {
+    "character": "Ễ",
+    "codepoint": "U+1EC4",
+    "unicode_name": "LATIN CAPITAL LETTER E WITH CIRCUMFLEX AND TILDE"
+  },
+  {
+    "character": "Ệ",
+    "codepoint": "U+1EC6",
+    "unicode_name": "LATIN CAPITAL LETTER E WITH CIRCUMFLEX AND DOT BELOW"
+  },
+  {
+    "character": "Ì",
+    "codepoint": "U+00CC",
+    "unicode_name": "LATIN CAPITAL LETTER I WITH GRAVE"
+  },
+  {
+    "character": "Í",
+    "codepoint": "U+00CD",
+    "unicode_name": "LATIN CAPITAL LETTER I WITH ACUTE"
+  },
+  {
+    "character": "Ỉ",
+    "codepoint": "U+1EC8",
+    "unicode_name": "LATIN CAPITAL LETTER I WITH HOOK ABOVE"
+  },
+  {
+    "character": "Ĩ",
+    "codepoint": "U+0128",
+    "unicode_name": "LATIN CAPITAL LETTER I WITH TILDE"
+  },
+  {
+    "character": "Ị",
+    "codepoint": "U+1ECA",
+    "unicode_name": "LATIN CAPITAL LETTER I WITH DOT BELOW"
+  },
+  {
+    "character": "Ò",
+    "codepoint": "U+00D2",
+    "unicode_name": "LATIN CAPITAL LETTER O WITH GRAVE"
+  },
+  {
+    "character": "Ó",
+    "codepoint": "U+00D3",
+    "unicode_name": "LATIN CAPITAL LETTER O WITH ACUTE"
+  },
+  {
+    "character": "Ỏ",
+    "codepoint": "U+1ECE",
+    "unicode_name": "LATIN CAPITAL LETTER O WITH HOOK ABOVE"
+  },
+  {
+    "character": "Õ",
+    "codepoint": "U+00D5",
+    "unicode_name": "LATIN CAPITAL LETTER O WITH TILDE"
+  },
+  {
+    "character": "Ọ",
+    "codepoint": "U+1ECC",
+    "unicode_name": "LATIN CAPITAL LETTER O WITH DOT BELOW"
+  },
+  {
+    "character": "Ô",
+    "codepoint": "U+00D4",
+    "unicode_name": "LATIN CAPITAL LETTER O WITH CIRCUMFLEX"
+  },
+  {
+    "character": "Ồ",
+    "codepoint": "U+1ED2",
+    "unicode_name": "LATIN CAPITAL LETTER O WITH CIRCUMFLEX AND GRAVE"
+  },
+  {
+    "character": "Ố",
+    "codepoint": "U+1ED0",
+    "unicode_name": "LATIN CAPITAL LETTER O WITH CIRCUMFLEX AND ACUTE"
+  },
+  {
+    "character": "Ổ",
+    "codepoint": "U+1ED4",
+    "unicode_name": "LATIN CAPITAL LETTER O WITH CIRCUMFLEX AND HOOK ABOVE"
+  },
+  {
+    "character": "Ỗ",
+    "codepoint": "U+1ED6",
+    "unicode_name": "LATIN CAPITAL LETTER O WITH CIRCUMFLEX AND TILDE"
+  },
+  {
+    "character": "Ộ",
+    "codepoint": "U+1ED8",
+    "unicode_name": "LATIN CAPITAL LETTER O WITH CIRCUMFLEX AND DOT BELOW"
+  },
+  {
+    "character": "Ơ",
+    "codepoint": "U+01A0",
+    "unicode_name": "LATIN CAPITAL LETTER O WITH HORN"
+  },
+  {
+    "character": "Ờ",
+    "codepoint": "U+1EDC",
+    "unicode_name": "LATIN CAPITAL LETTER O WITH HORN AND GRAVE"
+  },
+  {
+    "character": "Ớ",
+    "codepoint": "U+1EDA",
+    "unicode_name": "LATIN CAPITAL LETTER O WITH HORN AND ACUTE"
+  },
+  {
+    "character": "Ở",
+    "codepoint": "U+1EDE",
+    "unicode_name": "LATIN CAPITAL LETTER O WITH HORN AND HOOK ABOVE"
+  },
+  {
+    "character": "Ỡ",
+    "codepoint": "U+1EE0",
+    "unicode_name": "LATIN CAPITAL LETTER O WITH HORN AND TILDE"
+  },
+  {
+    "character": "Ợ",
+    "codepoint": "U+1EE2",
+    "unicode_name": "LATIN CAPITAL LETTER O WITH HORN AND DOT BELOW"
+  },
+  {
+    "character": "Ù",
+    "codepoint": "U+00D9",
+    "unicode_name": "LATIN CAPITAL LETTER U WITH GRAVE"
+  },
+  {
+    "character": "Ú",
+    "codepoint": "U+00DA",
+    "unicode_name": "LATIN CAPITAL LETTER U WITH ACUTE"
+  },
+  {
+    "character": "Ủ",
+    "codepoint": "U+1EE6",
+    "unicode_name": "LATIN CAPITAL LETTER U WITH HOOK ABOVE"
+  },
+  {
+    "character": "Ũ",
+    "codepoint": "U+0168",
+    "unicode_name": "LATIN CAPITAL LETTER U WITH TILDE"
+  },
+  {
+    "character": "Ụ",
+    "codepoint": "U+1EE4",
+    "unicode_name": "LATIN CAPITAL LETTER U WITH DOT BELOW"
+  },
+  {
+    "character": "Ư",
+    "codepoint": "U+01AF",
+    "unicode_name": "LATIN CAPITAL LETTER U WITH HORN"
+  },
+  {
+    "character": "Ừ",
+    "codepoint": "U+1EEA",
+    "unicode_name": "LATIN CAPITAL LETTER U WITH HORN AND GRAVE"
+  },
+  {
+    "character": "Ứ",
+    "codepoint": "U+1EE8",
+    "unicode_name": "LATIN CAPITAL LETTER U WITH HORN AND ACUTE"
+  },
+  {
+    "character": "Ử",
+    "codepoint": "U+1EEC",
+    "unicode_name": "LATIN CAPITAL LETTER U WITH HORN AND HOOK ABOVE"
+  },
+  {
+    "character": "Ữ",
+    "codepoint": "U+1EEE",
+    "unicode_name": "LATIN CAPITAL LETTER U WITH HORN AND TILDE"
+  },
+  {
+    "character": "Ự",
+    "codepoint": "U+1EF0",
+    "unicode_name": "LATIN CAPITAL LETTER U WITH HORN AND DOT BELOW"
+  },
+  {
+    "character": "Ỳ",
+    "codepoint": "U+1EF2",
+    "unicode_name": "LATIN CAPITAL LETTER Y WITH GRAVE"
+  },
+  {
+    "character": "Ý",
+    "codepoint": "U+00DD",
+    "unicode_name": "LATIN CAPITAL LETTER Y WITH ACUTE"
+  },
+  {
+    "character": "Ỷ",
+    "codepoint": "U+1EF6",
+    "unicode_name": "LATIN CAPITAL LETTER Y WITH HOOK ABOVE"
+  },
+  {
+    "character": "Ỹ",
+    "codepoint": "U+1EF8",
+    "unicode_name": "LATIN CAPITAL LETTER Y WITH TILDE"
+  },
+  {
+    "character": "Ỵ",
+    "codepoint": "U+1EF4",
+    "unicode_name": "LATIN CAPITAL LETTER Y WITH DOT BELOW"
+  },
+  {
+    "character": "đ",
+    "codepoint": "U+0111",
+    "unicode_name": "LATIN SMALL LETTER D WITH STROKE"
+  },
+  {
+    "character": "Đ",
+    "codepoint": "U+0110",
+    "unicode_name": "LATIN CAPITAL LETTER D WITH STROKE"
+  }
+]

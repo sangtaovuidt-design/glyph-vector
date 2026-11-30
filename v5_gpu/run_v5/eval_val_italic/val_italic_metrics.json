@@ -1,0 +1,67 @@
+{
+  "split": "val_italic",
+  "export_config": {
+    "tolerance": 0.35,
+    "smoothing": 0.8,
+    "corner_angle": 55
+  },
+  "all_samples": {
+    "count": 1176,
+    "v5_anchors": 23.281462585034014,
+    "v5_iou": 0.9865375607232879,
+    "v5_mean_boundary_distance_px": 0.11686639129730896,
+    "v5_boundary_distance_p99_px": 1.010922110712354,
+    "legacy_fallback_images": 14,
+    "v5_topology_matches": 1165
+  },
+  "by_variant": {
+    "clean_256": {
+      "count": 392,
+      "v5_anchors": 22.732142857142858,
+      "v5_iou": 0.9875841138109008,
+      "v5_mean_boundary_distance_px": 0.10841084386368659,
+      "v5_boundary_distance_p99_px": 1.0176205135735412,
+      "legacy_fallback_images": 4,
+      "v5_topology_matches": 388
+    },
+    "pixelated_64": {
+      "count": 392,
+      "v5_anchors": 24.1734693877551,
+      "v5_iou": 0.9853758397685046,
+      "v5_mean_boundary_distance_px": 0.1256461145574342,
+      "v5_boundary_distance_p99_px": 1.0063550225115896,
+      "legacy_fallback_images": 5,
+      "v5_topology_matches": 389
+    },
+    "smooth_128": {
+      "count": 392,
+      "v5_anchors": 22.93877551020408,
+      "v5_iou": 0.9866527285904587,
+      "v5_mean_boundary_distance_px": 0.11654221547080605,
+      "v5_boundary_distance_p99_px": 1.0087907960519313,
+      "legacy_fallback_images": 5,
+      "v5_topology_matches": 388
+    }
+  },
+  "by_font": {
+    "cambria_italic": {
+      "count": 588,
+      "v5_anchors": 23.663265306122447,
+      "v5_iou": 0.986588838809852,
+      "v5_mean_boundary_distance_px": 0.12584521248178882,
+      "v5_boundary_distance_p99_px": 1.005645571342329,
+      "legacy_fallback_images": 8,
+      "v5_topology_matches": 588
+    },
+    "merriweather_italic": {
+      "count": 588,
+      "v5_anchors": 22.89965986394558,
+      "v5_iou": 0.9864862826367239,
+      "v5_mean_boundary_distance_px": 0.10788757011282907,
+      "v5_boundary_distance_p99_px": 1.0161986500823796,
+      "legacy_fallback_images": 6,
+      "v5_topology_matches": 577
+    }
+  },
+  "seconds": 45.54700000002049
+}

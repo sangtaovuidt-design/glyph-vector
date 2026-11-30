@@ -1,0 +1,32 @@
+{
+  "architecture": {
+    "name": "GlyphBoundaryNet-v4",
+    "image_size": 128,
+    "distance_scale": 8.0,
+    "preprocessing": "antialias-aware signed distance, pixel-center convention",
+    "channels": [
+      16,
+      24,
+      36
+    ]
+  },
+  "param_count": 91613,
+  "revision": "v4-multiscale-unet",
+  "epochs_planned": 12,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "threads": 8,
+  "seed": 43,
+  "loss": "Weighted geometric SDF Smooth L1 + boundary gradient/curvature + zero-crossing BCE + soft-Dice",
+  "selection": "Highest composite score: val_mask_iou - 0.5 * val_geometric_loss (balancing IoU and subpixel SDF accuracy)",
+  "baseline_identity_validation": {
+    "geometric_loss": 0.011164343104367088,
+    "v4_loss": 0.017112226457068277,
+    "mask_iou": 0.9732418959995486
+  },
+  "source_training_images": 4677,
+  "source_validation_images": 1166,
+  "test_used_for_selection": false,
+  "cache_path": "D:\\glyph_vector\\data_cache\\cache",
+  "target_path": "D:\\glyph_vector\\data_cache\\targets"
+}
