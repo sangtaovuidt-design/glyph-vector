@@ -12,9 +12,9 @@
     3508
   ],
   "closed_contours": 53,
-  "anchor_points": 870,
-  "cubic_segments": 571,
-  "line_segments": 299,
+  "anchor_points": 815,
+  "cubic_segments": 523,
+  "line_segments": 292,
   "legacy_fallback_regions": 0,
   "optimizer": {
     "tolerance": 0.25,

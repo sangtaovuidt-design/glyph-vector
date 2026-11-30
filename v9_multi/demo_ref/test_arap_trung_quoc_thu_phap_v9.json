@@ -11,10 +11,10 @@
     2480,
     3508
   ],
-  "closed_contours": 67,
-  "anchor_points": 1398,
-  "cubic_segments": 1104,
-  "line_segments": 294,
+  "closed_contours": 66,
+  "anchor_points": 1244,
+  "cubic_segments": 939,
+  "line_segments": 305,
   "legacy_fallback_regions": 1,
   "optimizer": {
     "tolerance": 0.25,

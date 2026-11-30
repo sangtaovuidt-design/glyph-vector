@@ -1,21 +1,21 @@
 {
   "overall": {
     "count": 1176,
-    "mean_anchors": 29.332482993197278,
-    "mean_iou": 0.9874059314721353,
-    "mean_boundary_distance_px": 0.12193305920785713,
-    "mean_p99_px": 1.0351889589172487,
-    "legacy_fallback_images": 16,
+    "mean_anchors": 27.789115646258505,
+    "mean_iou": 0.9894158648635903,
+    "mean_boundary_distance_px": 0.10171482280060158,
+    "mean_p99_px": 1.0331688983248872,
+    "legacy_fallback_images": 6,
     "topology_matches": 1168
   },
   "by_category": {
     "all": {
       "count": 1176,
-      "mean_anchors": 29.332482993197278,
-      "mean_iou": 0.9874059314721353,
-      "mean_boundary_distance_px": 0.12193305920785713,
-      "mean_p99_px": 1.0351889589172487,
-      "legacy_fallback_images": 16,
+      "mean_anchors": 27.789115646258505,
+      "mean_iou": 0.9894158648635903,
+      "mean_boundary_distance_px": 0.10171482280060158,
+      "mean_p99_px": 1.0331688983248872,
+      "legacy_fallback_images": 6,
       "topology_matches": 1168
     }
   }

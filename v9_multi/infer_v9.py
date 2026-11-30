@@ -18,7 +18,14 @@ from scipy import ndimage
 
 from exporter_v9 import export
 from model_v9 import load_v9_model, predict_tiled_dual
-from prepare_v9_data import signed_distance_256
+
+
+def signed_distance_256(ink):
+    ink = np.asarray(ink, dtype=np.float32)
+    mask = ink >= 0.5
+    distance = ndimage.distance_transform_edt(mask) - ndimage.distance_transform_edt(~mask)
+    distance = distance - np.sign(distance) * 0.5 + ink - mask.astype(np.float32)
+    return np.clip(distance / 12.0, -1.0, 1.0).astype(np.float32)
 
 
 def _scale_and_shift_path_d(d_str, sx, sy, dx, dy):

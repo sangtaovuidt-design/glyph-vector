@@ -185,7 +185,7 @@ def merge_adjacent_segments(segments, work, tolerance):
                     out[-1] = ('C', cand, ps0, s1)
                     continue
         out.append((op, q, s0, s1))
-    return enforce_g1_joins([(op, q) for op, q, _, _ in out])
+    return [(op, q) for op, q, _, _ in out]
 
 
 def fit_line_direction(pts):
@@ -248,10 +248,10 @@ def detect_corners_neural_guided(ring, delta, corner_angle, corner_prob=None, ou
     for c in candidates:
         prob = _sample_prob_near(corner_prob, ring[c, 0], ring[c, 1], out_w, out_h, radius=2) if corner_prob is not None else None
         # Layer 1: Neural CornerProb rejects smooth small fillets (e.g., 0.002 on rounded tips)
-        if prob is not None and prob < 0.15:
+        if prob is not None and prob < 0.08:
             continue
         # High neural confidence at a sharp turn always preserves the vertex (even acute >120 deg needle tips)
-        if prob is not None and prob >= 0.55 and max(ang_fine[c], ang_coarse[c]) >= 42.0:
+        if prob is not None and prob >= 0.40 and max(ang_fine[c], ang_coarse[c]) >= 40.0:
             kept.append(int(c))
             continue
         # Layer 2: Geometric cusp check for medium-confidence candidates prevents splitting smooth circular arcs
@@ -262,16 +262,16 @@ def detect_corners_neural_guided(ring, delta, corner_angle, corner_prob=None, ou
             t_out_fwd, err_out = fit_line_direction(pts_out)
             t_out = -t_out_fwd
             det = t_in[0] * (-t_out[1]) - t_in[1] * (-t_out[0])
-            err_lim = 0.25 if (prob is not None and prob >= 0.35) else 0.19
+            err_lim = 0.25 if (prob is not None and prob >= 0.22) else 0.19
             if abs(det) >= 0.22 and err_in <= err_lim and err_out <= err_lim:
                 a, b = np.linalg.solve(np.column_stack((t_in, -t_out)), pts_out[0] - pts_in[-1])
                 p_star = pts_in[-1] + a * t_in
                 shift = float(np.linalg.norm(p_star - ring[c]))
-                max_allow = 2.8 if (prob is not None and prob >= 0.35) else 1.85
+                max_allow = 2.8 if (prob is not None and prob >= 0.22) else 1.85
                 if a > -0.35 and b > -0.35 and shift <= max_allow:
                     kept.append(int(c))
         else:
-            if prob is None or prob >= 0.35:
+            if prob is None or prob >= 0.25:
                 kept.append(int(c))
     return np.array(kept, dtype=int)
 
@@ -359,8 +359,8 @@ def split_straight_and_fit(piece, tolerance, smoothing, is_corner_bounded):
         return [('L', np.array([piece[0], piece[-1]]))]
 
     chord_len = np.linalg.norm(piece[-1] - piece[0])
-    min_straight = 5.0 if is_corner_bounded else 8.0
-    if is_straight(piece, tolerance, min_length=min_straight, max_turn_deg=4.5 if is_corner_bounded else 3.5):
+    min_straight = 2.5 if is_corner_bounded else 8.0
+    if is_straight(piece, tolerance, min_length=min_straight, max_turn_deg=5.5 if is_corner_bounded else 3.5):
         return [('L', np.array([piece[0], piece[-1]]))]
 
     work = piece.copy()
@@ -449,7 +449,7 @@ def contour_segments(points, tolerance=0.25, smoothing=0.8, corner_angle=55, cor
             result.extend(split_straight_and_fit(piece, tolerance, smoothing, is_corner_bounded=True))
         return result
 
-    if smoothing > 0 and count >= 11:
+    if smoothing > 0 and count >= 11 and total >= 16.0:
         window = min(count - (1 - count % 2), max(5, 2 * int(round(smoothing / delta)) + 1))
         ring = savgol_filter(ring, window, 2, axis=0, mode='wrap')
     extrema = np.unique([ring[:, 0].argmin(), ring[:, 0].argmax(), ring[:, 1].argmin(), ring[:, 1].argmax()])
