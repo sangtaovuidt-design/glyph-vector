@@ -1,4 +1,4 @@
-"""Stdio MCP server exposing Glyph Vector V9 Dual-Head raster-to-vector tools."""
+"""Stdio MCP server exposing Glyph Vector V10 Dual-Head raster-to-vector tools."""
 import argparse
 import hashlib
 import io
@@ -18,16 +18,16 @@ from mcp.server.fastmcp import FastMCP
 from PIL import Image, ImageDraw, ImageOps
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-V9_DIR = REPO_ROOT / 'v9_multi'
-DEFAULT_CHECKPOINT = V9_DIR / 'run_v9' / 'best.pt'
+V10_DIR = REPO_ROOT / 'v10_multi'
+DEFAULT_CHECKPOINT = V10_DIR / 'run_v10' / 'best.pt'
 DEFAULT_CONFIG = REPO_ROOT / 'v6_multi' / 'run_v6' / 'export_config.json'
 
-if str(V9_DIR) not in sys.path:
-    sys.path.insert(0, str(V9_DIR))
+if str(V10_DIR) not in sys.path:
+    sys.path.insert(0, str(V10_DIR))
 
-import infer_v9  # noqa: E402
+import infer_v10  # noqa: E402
 import metrics  # noqa: E402
-from model_v9 import load_v9_model  # noqa: E402
+from model_v10 import load_v10_model  # noqa: E402
 
 mcp = FastMCP('glyph-vector')
 _MODEL_CACHE = {}
@@ -48,7 +48,7 @@ def _get_model(checkpoint_path: Path):
     if key not in _MODEL_CACHE:
         device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
         bundle = torch.load(checkpoint_path, map_location='cpu', weights_only=True)
-        model = load_v9_model(bundle, device=device)
+        model = load_v10_model(bundle, device=device)
         model.eval()
         sha = hashlib.sha256(checkpoint_path.read_bytes()).hexdigest()
         params = sum(p.numel() for p in model.parameters())
@@ -78,7 +78,7 @@ def _compute_page_metrics(page_svg: str, gray_gt: Image.Image) -> dict:
 
 @mcp.tool()
 def get_model_info(checkpoint: str = '', config: str = '') -> dict:
-    """Return loaded GlyphBoundaryNet-v9 Dual-Head checkpoint info, device, parameter count, and export config."""
+    """Return loaded GlyphBoundaryNet-v10 Dual-Head checkpoint info, device, parameter count, and export config."""
     ckpt_p = _resolve_checkpoint(checkpoint)
     cfg_p = _resolve_config(config)
     _, device, bundle, sha, params = _get_model(ckpt_p)
@@ -105,8 +105,8 @@ def inspect_glyph_image(image_path: str) -> dict:
         dpi = im.info.get('dpi') if hasattr(im, 'info') else None
         gray = _flatten_gray(im)
     arr = np.asarray(gray)
-    _, mask, regions = infer_v9.group_page_lines(arr)
-    stroke_px = infer_v9.estimate_stroke_width(arr) if mask.any() else 0.0
+    _, mask, regions = infer_v10.group_page_lines(arr)
+    stroke_px = infer_v10.estimate_stroke_width(arr) if mask.any() else 0.0
     return {
         'image_path': str(src),
         'width_px': int(gray.width),
@@ -127,7 +127,7 @@ def vectorize_image(
     config: str = '',
     already_framed: bool = False,
 ) -> dict:
-    """Vectorize a dark-on-light glyph image with V9 Dual-Head into SVG, Illustrator-ready PDF, PNG preview, and metrics JSON."""
+    """Vectorize a dark-on-light glyph image with V10 Dual-Head into SVG, Illustrator-ready PDF, PNG preview, and metrics JSON."""
     src = Path(image_path).expanduser().resolve()
     if not src.is_file():
         raise FileNotFoundError(f'Image not found: {src}')
@@ -137,7 +137,7 @@ def vectorize_image(
     model, device, bundle, sha, _ = _get_model(ckpt_p)
     cfg = json.loads(cfg_p.read_text(encoding='utf-8'))
 
-    out_svg_p = Path(output_svg).expanduser().resolve() if output_svg else src.with_name(f'{src.stem}_v9.svg')
+    out_svg_p = Path(output_svg).expanduser().resolve() if output_svg else src.with_name(f'{src.stem}_v10.svg')
     out_svg_p.parent.mkdir(parents=True, exist_ok=True)
     page_svg_p = out_svg_p.with_name(out_svg_p.stem + '_page.svg')
     page_pdf_p = out_svg_p.with_name(out_svg_p.stem + '_page.pdf')
@@ -147,7 +147,7 @@ def vectorize_image(
     with Image.open(src) as im:
         orig_dpi = im.info.get('dpi') if hasattr(im, 'info') else None
         gray_gt = _flatten_gray(im)
-        page_svg, crop_svg, info = infer_v9.vectorize_image(
+        page_svg, crop_svg, info = infer_v10.vectorize_image(
             model, device, im, cfg, mode=('already_framed' if already_framed else 'auto')
         )
 

@@ -1,0 +1,49 @@
+{
+  "overall": {
+    "count": 1310,
+    "mean_anchors": 75.93358778625954,
+    "mean_iou": 0.9769691407950006,
+    "mean_boundary_distance_px": 0.11476915601677128,
+    "mean_p99_px": 1.0812917341732118,
+    "legacy_fallback_images": 535,
+    "topology_matches": 1064
+  },
+  "by_category": {
+    "arabic": {
+      "count": 355,
+      "mean_anchors": 64.7943661971831,
+      "mean_iou": 0.9792079601712148,
+      "mean_boundary_distance_px": 0.11512038837837696,
+      "mean_p99_px": 1.0390933316964253,
+      "legacy_fallback_images": 122,
+      "topology_matches": 321
+    },
+    "calligraphy": {
+      "count": 365,
+      "mean_anchors": 78.15068493150685,
+      "mean_iou": 0.9742204515946746,
+      "mean_boundary_distance_px": 0.1281639931886403,
+      "mean_p99_px": 1.1221870270546659,
+      "legacy_fallback_images": 223,
+      "topology_matches": 245
+    },
+    "cjk": {
+      "count": 350,
+      "mean_anchors": 98.13714285714286,
+      "mean_iou": 0.9791211208798295,
+      "mean_boundary_distance_px": 0.10313551168339562,
+      "mean_p99_px": 1.114628561248882,
+      "legacy_fallback_images": 128,
+      "topology_matches": 289
+    },
+    "v6_latin_vi": {
+      "count": 240,
+      "mean_anchors": 56.65833333333333,
+      "mean_iou": 0.9746995476694716,
+      "mean_boundary_distance_px": 0.11084404126918482,
+      "mean_p99_px": 1.032899073760894,
+      "legacy_fallback_images": 62,
+      "topology_matches": 209
+    }
+  }
+}

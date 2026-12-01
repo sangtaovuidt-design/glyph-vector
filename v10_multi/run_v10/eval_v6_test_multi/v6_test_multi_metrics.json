@@ -1,0 +1,22 @@
+{
+  "overall": {
+    "count": 620,
+    "mean_anchors": 54.93225806451613,
+    "mean_iou": 0.9756950685392676,
+    "mean_boundary_distance_px": 0.108868987307522,
+    "mean_p99_px": 1.0413699287617408,
+    "legacy_fallback_images": 152,
+    "topology_matches": 546
+  },
+  "by_category": {
+    "all": {
+      "count": 620,
+      "mean_anchors": 54.93225806451613,
+      "mean_iou": 0.9756950685392676,
+      "mean_boundary_distance_px": 0.108868987307522,
+      "mean_p99_px": 1.0413699287617408,
+      "legacy_fallback_images": 152,
+      "topology_matches": 546
+    }
+  }
+}
