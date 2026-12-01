@@ -1,0 +1,24 @@
+{
+  "neural_model_used": true,
+  "dual_head": true,
+  "revision": "v10-dualhead-normal-eikonal-peak",
+  "epoch": 6,
+  "checkpoint_sha256": "caef3564ef76d17adaad90668116d9768034fd204351ad16a35d3bf8b934b987",
+  "input_sha256": "62889159743d8acc1fa44f3ca06a68fd53f852b6b2e71674144aa43ebfc9ba9a",
+  "source": "media_1796095348811_1cebe1ae.tif",
+  "regions_processed": 48,
+  "original_size": [
+    12253,
+    15830
+  ],
+  "closed_contours": 156,
+  "anchor_points": 2592,
+  "cubic_segments": 1687,
+  "line_segments": 905,
+  "legacy_fallback_regions": 3,
+  "optimizer": {
+    "tolerance": 0.25,
+    "smoothing": 0.8,
+    "corner_angle": 55
+  }
+}

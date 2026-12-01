@@ -16,6 +16,8 @@ import torch
 from PIL import Image, ImageOps
 from scipy import ndimage
 
+Image.MAX_IMAGE_PIXELS = None
+
 from exporter_v9 import export
 from model_v9 import load_v9_model, predict_tiled_dual
 
@@ -70,10 +72,14 @@ def group_page_lines(gray_arr):
 
 
 def vectorize_image(model, device, image, config, target_stroke_px=22.0, mode='auto'):
-    rgba = ImageOps.exif_transpose(image).convert('RGBA')
-    white = Image.new('RGBA', rgba.size, (255, 255, 255, 255))
-    white.alpha_composite(rgba)
-    gray = white.convert('RGB').convert('L')
+    im_t = ImageOps.exif_transpose(image)
+    if 'A' in im_t.getbands():
+        rgba = im_t.convert('RGBA')
+        white = Image.new('RGBA', rgba.size, (255, 255, 255, 255))
+        white.alpha_composite(rgba)
+        gray = white.convert('RGB').convert('L')
+    else:
+        gray = im_t.convert('L')
     orig_w, orig_h = gray.size
     gray_arr = np.asarray(gray)
 
@@ -168,7 +174,8 @@ if __name__ == '__main__':
     args.output.write_text(crop_svg, encoding='utf-8')
     args.output.with_name(args.output.stem + '_page.svg').write_text(page_svg_mm, encoding='utf-8')
     cairosvg.svg2pdf(bytestring=page_svg_mm.encode('utf-8'), write_to=str(args.output.with_name(args.output.stem + '_page.pdf')))
-    cairosvg.svg2png(bytestring=crop_svg.encode(), background_color='white', write_to=str(args.output.with_suffix('.png')))
+    png_scale = min(1.0, 4096.0 / max(1, orig_w, orig_h))
+    cairosvg.svg2png(bytestring=crop_svg.encode(), background_color='white', scale=png_scale, write_to=str(args.output.with_suffix('.png')))
     report = {
         'neural_model_used': True, 'dual_head': True, 'revision': bundle.get('revision'), 'epoch': bundle.get('epoch'),
         'checkpoint_sha256': hashlib.sha256(args.checkpoint.read_bytes()).hexdigest(),

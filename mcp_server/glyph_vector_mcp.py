@@ -17,6 +17,8 @@ import torch
 from mcp.server.fastmcp import FastMCP
 from PIL import Image, ImageDraw, ImageOps
 
+Image.MAX_IMAGE_PIXELS = None
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 V10_DIR = REPO_ROOT / 'v10_multi'
 DEFAULT_CHECKPOINT = V10_DIR / 'run_v10' / 'best.pt'
@@ -57,10 +59,13 @@ def _get_model(checkpoint_path: Path):
 
 
 def _flatten_gray(image: Image.Image) -> Image.Image:
-    rgba = ImageOps.exif_transpose(image).convert('RGBA')
-    white = Image.new('RGBA', rgba.size, (255, 255, 255, 255))
-    white.alpha_composite(rgba)
-    return white.convert('RGB').convert('L')
+    im_t = ImageOps.exif_transpose(image)
+    if 'A' in im_t.getbands():
+        rgba = im_t.convert('RGBA')
+        white = Image.new('RGBA', rgba.size, (255, 255, 255, 255))
+        white.alpha_composite(rgba)
+        return white.convert('RGB').convert('L')
+    return im_t.convert('L')
 
 
 def _compute_page_metrics(page_svg: str, gray_gt: Image.Image) -> dict:
