@@ -1,0 +1,37 @@
+{
+  "neural_model_used": true,
+  "dual_head": true,
+  "revision": "v12-minimal-anchor-straight-run",
+  "checkpoint_used": "D:\\glyph_vector\\v12_multi\\run_v12_cyrpack\\best.pt",
+  "epoch": 3,
+  "checkpoint_sha256": "7a5eba7472d09fb6da0415e5453ac4276f9e7a5f4f415b8d7414ba8ccf6b281f",
+  "input_sha256": "5dcf0e1d4d691357819fc4c6f8c27779c59baf1665ae5ef248dc813914d69e25",
+  "source": "media_1796176854351_0fb7ce03.png",
+  "input_profile": {
+    "profile": "CrispPrint",
+    "halo_ratio": 0.06366356702338181,
+    "laplacian_var": 9036.814453125,
+    "min_stroke_px": 2.0
+  },
+  "regions_processed": 14,
+  "components_processed": 496,
+  "original_size": [
+    713,
+    584
+  ],
+  "closed_contours": 710,
+  "anchor_points": 8762,
+  "cubic_segments": 5132,
+  "line_segments": 3630,
+  "handle_triangle_violations": 81,
+  "extrema_total": 1070,
+  "extrema_hv_aligned": 653,
+  "redundant_collinear_lines": 1,
+  "legacy_fallback_regions": 6,
+  "legacy_fallback_components": 8,
+  "optimizer": {
+    "tolerance": 0.25,
+    "smoothing": 0.8,
+    "corner_angle": 55
+  }
+}

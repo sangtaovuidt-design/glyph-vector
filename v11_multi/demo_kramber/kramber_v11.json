@@ -1,0 +1,36 @@
+{
+  "neural_model_used": true,
+  "dual_head": true,
+  "revision": "v11-foundry-bezier-adaptive-input",
+  "epoch": 6,
+  "checkpoint_sha256": "caef3564ef76d17adaad90668116d9768034fd204351ad16a35d3bf8b934b987",
+  "input_sha256": "d6b5aa12ec518682a634ca698d1824df8b52249f70185ef17a11be92a00335d2",
+  "source": "media_1796107203634_a67375df.jpg",
+  "input_profile": {
+    "profile": "SoftJpeg",
+    "halo_ratio": 0.12911343489272945,
+    "laplacian_var": 3936.81982421875,
+    "min_stroke_px": 2.0
+  },
+  "regions_processed": 25,
+  "components_processed": 1345,
+  "original_size": [
+    1024,
+    839
+  ],
+  "closed_contours": 1838,
+  "anchor_points": 21616,
+  "cubic_segments": 17678,
+  "line_segments": 3938,
+  "handle_triangle_violations": 0,
+  "extrema_total": 2994,
+  "extrema_hv_aligned": 2002,
+  "redundant_collinear_lines": 25,
+  "legacy_fallback_regions": 18,
+  "legacy_fallback_components": 126,
+  "optimizer": {
+    "tolerance": 0.25,
+    "smoothing": 0.8,
+    "corner_angle": 55
+  }
+}

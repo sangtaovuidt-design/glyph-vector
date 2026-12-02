@@ -1,0 +1,32 @@
+{
+  "overall": {
+    "count": 1176,
+    "mean_anchors": 36.476190476190474,
+    "mean_iou": 0.9888235615136705,
+    "mean_boundary_distance_px": 0.10733779398995577,
+    "mean_p99_px": 1.0502740278652432,
+    "legacy_fallback_images": 4,
+    "topology_matches": 1162,
+    "handle_triangle_violations": 0,
+    "redundant_collinear_lines": 18,
+    "extrema_total": 7220,
+    "extrema_hv_aligned": 5600,
+    "extrema_hv_ratio": 0.775623268698061
+  },
+  "by_category": {
+    "all": {
+      "count": 1176,
+      "mean_anchors": 36.476190476190474,
+      "mean_iou": 0.9888235615136705,
+      "mean_boundary_distance_px": 0.10733779398995577,
+      "mean_p99_px": 1.0502740278652432,
+      "legacy_fallback_images": 4,
+      "topology_matches": 1162,
+      "handle_triangle_violations": 0,
+      "redundant_collinear_lines": 18,
+      "extrema_total": 7220,
+      "extrema_hv_aligned": 5600,
+      "extrema_hv_ratio": 0.775623268698061
+    }
+  }
+}

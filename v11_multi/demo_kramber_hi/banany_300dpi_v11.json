@@ -1,0 +1,37 @@
+{
+  "neural_model_used": true,
+  "dual_head": true,
+  "revision": "v11-foundry-bezier-adaptive-input",
+  "checkpoint_used": "D:\\glyph_vector\\v10_multi\\run_v10\\best.pt",
+  "epoch": 6,
+  "checkpoint_sha256": "caef3564ef76d17adaad90668116d9768034fd204351ad16a35d3bf8b934b987",
+  "input_sha256": "c94721df537482365d85d9c94e557c177eb2e3e048153986693c054c8bfacd26",
+  "source": "media_1796118420305_7bd1adab.tif",
+  "input_profile": {
+    "profile": "CrispPrint",
+    "halo_ratio": 0.06999556433150184,
+    "laplacian_var": 2471.6796875,
+    "min_stroke_px": 2.8284271247461903
+  },
+  "regions_processed": 47,
+  "components_processed": 767,
+  "original_size": [
+    1440,
+    2912
+  ],
+  "closed_contours": 1046,
+  "anchor_points": 11832,
+  "cubic_segments": 6348,
+  "line_segments": 5484,
+  "handle_triangle_violations": 0,
+  "extrema_total": 1811,
+  "extrema_hv_aligned": 1385,
+  "redundant_collinear_lines": 10,
+  "legacy_fallback_regions": 4,
+  "legacy_fallback_components": 4,
+  "optimizer": {
+    "tolerance": 0.25,
+    "smoothing": 0.8,
+    "corner_angle": 55
+  }
+}

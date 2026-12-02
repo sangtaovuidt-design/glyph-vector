@@ -1,17 +1,35 @@
-# Glyph Vector (V4 → V10 Dual-Head)
+# Glyph Vector (V4 → V12 + V12-CyrPack Dual-Head)
 
-Neural SDF + Sharp-Corner probability (`GlyphBoundaryNetV10`, `432,058` parameters) raster-to-vector glyph outline recovery system, designed to produce clean Adobe Illustrator-ready Bézier curves (`SVG` & `PDF`) from black-on-white raster typography.
+Neural SDF + Sharp-Corner probability (`GlyphBoundaryNetV10`, `432,058` parameters) raster-to-vector glyph outline recovery system, designed to produce clean Adobe Illustrator-ready Bézier curves (`SVG` & `PDF`) from crisp or soft/AI-upscaled/JPEG raster typography.
 
 Supports:
 - **Latin & Vietnamese** (diacritics, italic shear, touching glyphs, multi-glyph strips) (`V5`, `V6`)
-- **CJK ideographs** (sparse to dense strokes, serif `uroko` tips, teardrops) (`V7`, `V8`, `V9`, `V10`)
-- **Arabic & Persian RTL** (HarfBuzz `uharfbuzz` OpenType contextual shaping, ligatures, `harakat`, `nuqta` dots) (`V7`)
-- **Calligraphy** (Latin script, Chinese brush/running/grass script, Arabic Nastaliq/Ruqaa) (`V7`)
-- **Small rounded fillets vs sharp corners (`V9` → `V10`)**: V10 upgrades V9 with ICCV 2023-inspired **Normal Cosine + Eikonal SDF refinement**, **`Peak Loss` corner sharpening**, **`3×3 Peak NMS`** corner localization, and **Poisson-weighted Dual Contouring** (`lam = 2.5`).
+- **CJK ideographs & Arabic/Persian RTL** (`uharfbuzz` contextual shaping, `uroko` tips, teardrops, `harakat`, `nuqta`) (`V7`, `V8`, `V9`)
+- **Small rounded fillets vs sharp corners (`V9` → `V10`)**: Normal Cosine + Eikonal SDF refinement, `Peak Loss` corner sharpening, `3×3 Peak NMS`, and Poisson-weighted Dual Contouring (`lam = 2.5`).
+- **Blur / AI Soft-Upscale / JPEG / Technical Labels (`V11`)**: Thin-stroke focal SDF loss, adaptive input profiling (`CrispPrint` vs `SoftJpeg`), and Foundry Bezier Cleanup (`split_extrema`, H/V snapping, inflections, magic-triangle handle clamping).
+- **Minimal Anchors on Straight Lines & Barcodes (`V12`)**: Straight-Edge Tangential Curvature Loss + Orthogonal TLS straight-run collapse (`2` anchors per straight edge `'L'`) + corner bevel stub collapse, while keeping smooth `'C'` curves and sharp corners intact.
+- **Geometric Cyrillic (Russian) + Mixed RU/EN Packaging (`V12-CyrPack`)**: Fine-tuned on synthetic multi-line geometric sans-serif packaging blocks (`Montserrat`, `Artifakt Element`, `Century Gothic`, `Swis721`, `Segoe UI`, `Arial`, `Futura BT`, etc.).
+
+> Full V12 + V12-CyrPack architecture, training pipeline, and loss documentation: [`v12_multi/README.md`](v12_multi/README.md).
 
 ---
 
-## 1. Benchmark Summary (V10 Verified SVG Evaluation)
+## 1. Benchmark Summary
+
+### A. Latest V12 & V12-CyrPack Verified SVG Evaluation (`v12_multi/evaluate_v12.py`)
+| Checkpoint | Test Suite | Images | Mean IoU | Boundary Dist | Mean Anchors | Line / Cubic | Fallback | Redundant Collinear `L` |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| **`V12-CyrPack`** (`v12_multi/run_v12_cyrpack/best.pt`, ep 3) | `test_cyrpack` (held-out fonts/layouts) | 492 | **`0.90686`** | **`0.1726 px`** | `323.51` | `100.64 L / 222.86 C` | 348 | `2` |
+| **`V12`** (`v12_multi/run_v12/best.pt`, ep 6) | `test_cyrpack` | 492 | `0.90302` | `0.1806 px` | `324.19` | `97.33 L / 226.87 C` | 354 | `1` |
+| **`V12-CyrPack`** (`v12_multi/run_v12_cyrpack/best.pt`, ep 3) | `test_v12` (barcodes/arcs/corners/fonts) | 898 | **`0.96110`** | **`0.1339 px`** | `85.24` | `34.44 L / 50.81 C` | **192** | **`2`** |
+| **`V12`** (`v12_multi/run_v12/best.pt`, ep 6) | `test_v12` | 898 | `0.96059` | `0.1348 px` | `84.89` | `33.70 L / 51.19 C` | 199 | `5` |
+| **`V12`** (`v12_multi/run_v12/best.pt`, ep 6) | `test_v11_blur` (blur/JPEG/tech) | 1,040 | `0.91426` | `0.5036 px` | **`124.43`** | `42.98 L / 81.45 C` | **361** | **`4`** |
+| *V11 Blur Specialist* (`v11_multi/run_v11_blur/blur_specialist.pt`) | `test_v11_blur` | 1,040 | `0.91481` | `0.5014 px` | `140.14` | — | 378 | `361` |
+| **`V12`** (`v12_multi/run_v12/best.pt`, ep 6) | `test_v9` (sharp/fillet/multi-script) | 740 | `0.98217` | `0.1170 px` | **`44.09`** | `18.19 L / 25.90 C` | **78** | **`1`** |
+
+*(Highlight on `v11_tech_barcode_bars` subset: `V12` reduced mean anchors from `172.64` → **`100.72` (`-41.7%`)**, reduced fallbacks `28/50` → **`11/50`**, and increased IoU `0.94564` → **`0.94681`**.)*
+
+### B. V10 Baseline Verified SVG Evaluation (`v10_multi/evaluate_v10.py`)
 
 Evaluated via `v10_multi/evaluate_v10.py` (`v10_multi/run_v10/all_eval_summary.json`, checkpoint `v10_multi/run_v10/best.pt` epoch 6):
 
@@ -57,8 +75,15 @@ pip install -r requirements-train.txt
 
 ## 3. Usage (CLI & Adobe Illustrator Workflow)
 
-### Basic inference (V10 Dual-Head — Recommended)
+### Basic inference (V12 / V12-CyrPack or V10)
 ```bash
+# V12 Minimal-Anchor (barcodes, straight stems, soft/AI-upscaled inputs + clean curves/corners)
+python v12_multi/infer_v12.py path/to/input.tif --output output/result.svg
+
+# V12-CyrPack (recommended when image contains dense Russian Cyrillic + Latin packaging text)
+python v12_multi/infer_v12.py path/to/input.png --checkpoint v12_multi/run_v12_cyrpack/best.pt --output output/result.svg
+
+# Legacy V10 Dual-Head (pure crisp 300/600 DPI prints)
 python v10_multi/infer_v10.py path/to/input.tif --output output/result.svg
 ```
 
@@ -130,12 +155,30 @@ python mcp_server/glyph_vector_mcp.py --self-test
 
 ---
 
-## 6. Regenerating Fonts & Training Caches (Optional)
+## 6. Training Methodology, Datasets & Reproduction (V11 → V12 → V12-CyrPack)
 
-Multi-gigabyte `.npy` training caches (`data_cache/`), evaluation PNG dumps (`**/predictions/`), and downloaded `.ttf`/`.otf`/`.ttc` font packs (`v7_fonts/`, `v8_fonts/`) are excluded via `.gitignore`. To rebuild V10 from scratch:
+> Full V12/CyrPack data pipeline & training details are also documented in [`v12_multi/README.md`](v12_multi/README.md).
+
+### How New Training Data Is Generated (No Manual Raster Tracing Needed)
+1. **Vector Ground-Truth Generation (`uharfbuzz` + `fontTools` + Shapely):**
+   - **Typography:** Rather than saving tens of thousands of loose `.svg`/`.png` pairs to disk, Python reads exact vector glyphs directly from static `.ttf`/`.otf` font files (`UltraFineGlyphPen` + `rings_to_nonzero_geom`), shapes multi-line packaging layouts (`uharfbuzz`), and constructs clean vector geometry **in memory**.
+   - **Parametric Geometry:** Synthetic straight barcodes (`v12_straight_primitives.py`), straight+arc hybrids, sharp vs micro-filleted corners (`v9_hard_primitives.py`), and technical icons (`technical_label_primitives.py`).
+2. **Exact Label Extraction (`union_sdf_and_corners_v9`):**
+   - Computes continuous signed distance fields (`SDF`) and Gaussian sharp-corner heatmaps (`corner_map`) directly from the **clean undegraded vector polygons**, giving subpixel boundary and vertex truth.
+3. **Realistic Input Degradation (`degrade_v11_blur` / `degrade_v12`):**
+   - Renders clean SVGs via `cairosvg.svg2png`, then generates paired degraded raster inputs (`clean_256`, `ai_soft_upscale` via downscale→Lanczos→GaussianBlur+JPEG, `jpeg_small_upscale` via downscale→low-Q JPEG→bicubic/Lanczos, and `soft_scan`) plus alternating `apply_dehalo` normalization, stored as `.npy` shards (`data_cache/`, `data_cache_cyrpack/`).
+4. **Loss & Continual Learning Strategy (Zero Catastrophic Forgetting):**
+   - **V11 (`v11_multi/train_v11_blur_gpu.py`):** Warm-started from V10 with thin-stroke/narrow-gap focal weighting (`thin_gap_zone`), L2-SP regularization (`250.0`), and Experience Replay from V9/V8.
+   - **V12 (`v12_multi/train_v12_gpu.py`, `23,524` samples/epoch, 6 epochs):** Warm-started from `v11_multi/run_v11_blur/blur_specialist.pt` (`L2-SP = 150.0`), mixing V12 (`10,924`) + V11 (`3,600`) + V9 (`5,200`) + V8 (`3,800`). Adds **Straight-Edge Tangential Curvature Loss** (`curv_t` 2nd derivative along smoothed `7×7` straight boundary normals) + straight-normal alignment while preserving curved normal cosine and corner Peak Loss.
+   - **V12-CyrPack (`v12_multi/train_v12_cyrpack_gpu.py`, `16,410` samples/epoch, 5 epochs):** Warm-started from `v12_multi/run_v12/best.pt` (`L2-SP = 120.0`), mixing `data_cache_cyrpack` (`4,910` samples from 18 Windows Cyrillic/Latin geometric sans font pairs such as `Montserrat`, `Artifakt Element`, `Century Gothic`, `Swis721`, `Segoe UI`, `Arial`, `Futura BT`; held-out weights for val/test) with V12 (`5,500`) + V11 (`2,500`) + V9 (`3,500`) replay, guarded by a **Non-Regression Gate** across all validation splits.
+
+### Rebuild & Retrain Commands
+Multi-gigabyte `.npy` training caches (`data_cache/`, `data_cache_cyrpack/`), evaluation PNG dumps (`**/predictions/`), and downloaded `.ttf`/`.otf`/`.ttc` font packs (`v7_fonts/`, `v8_fonts/`) are excluded via `.gitignore`.
 
 ```bash
 pip install -r requirements-train.txt
+
+# 1. Optional V10 from scratch
 python v7_multi/fetch_v7_fonts.py
 python v7_multi/prepare_fonts_static.py
 python v8_multi/fetch_v8_fonts.py
@@ -144,11 +187,22 @@ python v8_multi/prepare_v8_data.py
 python v9_multi/prepare_v9_data.py
 python v9_multi/train_v9_gpu.py --epochs 12 --lr 0.0015
 python v10_multi/train_v10_gpu.py --epochs 6 --sdf-lr 5e-5 --corner-lr 7e-4
-python v10_multi/evaluate_v10.py
+
+# 2. V11 -> V12 -> V12-CyrPack Continual Training
+python v11_multi/prepare_v11_blur_data.py --workers 12
+python v11_multi/train_v11_blur_gpu.py --epochs 6 --l2sp 250.0
+python v12_multi/prepare_v12_data.py --workers 12
+python v12_multi/train_v12_gpu.py --epochs 6 --batch-size 32 --l2sp 150.0
+python v12_multi/prepare_cyrpack_data.py --workers 12
+python v12_multi/train_v12_cyrpack_gpu.py --epochs 5 --batch-size 32 --l2sp 120.0
+python v12_multi/evaluate_v12.py --checkpoint v12_multi/run_v12_cyrpack/best.pt --splits test_cyrpack test_v12
 ```
 
 ## Available Model Checkpoints
-- **V10 Dual-Head (Recommended):** `v10_multi/run_v10/best.pt` (`1.67 MB`, Normal/Eikonal SDF + Peak-NMS CornerProb)
+- **V12-CyrPack Dual-Head (Latest Cyrillic/Packaging + Straightness):** `v12_multi/run_v12_cyrpack/best.pt` (`1.67 MB`)
+- **V12 Dual-Head (Minimal-Anchor Barcodes/General):** `v12_multi/run_v12/best.pt` (`1.67 MB`)
+- **V11 Blur/JPEG Specialist:** `v11_multi/run_v11_blur/blur_specialist.pt` (`1.67 MB`)
+- **V10 Dual-Head (Crisp Print Specialist):** `v10_multi/run_v10/best.pt` (`1.67 MB`, Normal/Eikonal SDF + Peak-NMS CornerProb)
 - **V9 Dual-Head:** `v9_multi/run_v9/best.pt` (`1.67 MB`, frozen V8 SDF + trained `corner_head`)
 - **V8 SDF-only:** `v8_multi/run_v8/best.pt` (`1.57 MB`)
 - **V7 Multilingual Baseline:** `v7_multi/run_v7/best.pt` (`1.57 MB`)
