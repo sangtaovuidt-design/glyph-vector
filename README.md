@@ -1,4 +1,4 @@
-# Glyph Vector (V4 → V12 + V12-CyrPack Dual-Head)
+# Glyph Vector (V4 → V12 + V12-CyrPack & V12-Embassy Dual-Head)
 
 Neural SDF + Sharp-Corner probability (`GlyphBoundaryNetV10`, `432,058` parameters) raster-to-vector glyph outline recovery system, designed to produce clean Adobe Illustrator-ready Bézier curves (`SVG` & `PDF`) from crisp or soft/AI-upscaled/JPEG raster typography.
 
@@ -7,18 +7,21 @@ Supports:
 - **CJK ideographs & Arabic/Persian RTL** (`uharfbuzz` contextual shaping, `uroko` tips, teardrops, `harakat`, `nuqta`) (`V7`, `V8`, `V9`)
 - **Small rounded fillets vs sharp corners (`V9` → `V10`)**: Normal Cosine + Eikonal SDF refinement, `Peak Loss` corner sharpening, `3×3 Peak NMS`, and Poisson-weighted Dual Contouring (`lam = 2.5`).
 - **Blur / AI Soft-Upscale / JPEG / Technical Labels (`V11`)**: Thin-stroke focal SDF loss, adaptive input profiling (`CrispPrint` vs `SoftJpeg`), and Foundry Bezier Cleanup (`split_extrema`, H/V snapping, inflections, magic-triangle handle clamping).
-- **Minimal Anchors on Straight Lines & Barcodes (`V12`)**: Straight-Edge Tangential Curvature Loss + Orthogonal TLS straight-run collapse (`2` anchors per straight edge `'L'`) + corner bevel stub collapse, while keeping smooth `'C'` curves and sharp corners intact.
+- **Minimal Anchors on Straight Lines & Barcodes (`V12`)**: Straight-Edge Tangential Curvature Loss + Orthogonal TLS straight-run collapse (`2` anchors per straight edge `'L'`) + corner bevel stub collapse + `cKDTree` spatial acceleration on long cursive contours, while keeping smooth `'C'` curves and sharp corners intact.
 - **Geometric Cyrillic (Russian) + Mixed RU/EN Packaging (`V12-CyrPack`)**: Fine-tuned on synthetic multi-line geometric sans-serif packaging blocks (`Montserrat`, `Artifakt Element`, `Century Gothic`, `Swis721`, `Segoe UI`, `Arial`, `Futura BT`, etc.).
+- **Connecting Calligraphy Scripts, High-Contrast Serifs & Slab Display (`V12-Embassy`)**: Continual-learned from `V12-CyrPack` on `Embassy BT`, `Edwardian`, `Scriptina`, `French Vanilla`, `Kaufmann BT`, `Segoe Script`, `Bodoni`, `Clarendon`, `GeoSlab703`, and `Rockwell` (`handle_triangle_violations` reduced `190 → 0` on `SDASDASCX.tif` and `-19.0%` on unseen `embassy_callig` tests).
 
-> Full V12 + V12-CyrPack architecture, training pipeline, and loss documentation: [`v12_multi/README.md`](v12_multi/README.md).
+> Full V12 / V12-CyrPack / V12-Embassy architecture, training pipeline, and loss documentation: [`v12_multi/README.md`](v12_multi/README.md).
 
 ---
 
 ## 1. Benchmark Summary
 
-### A. Latest V12 & V12-CyrPack Verified SVG Evaluation (`v12_multi/evaluate_v12.py`)
+### A. Latest V12, V12-CyrPack & V12-Embassy Verified SVG Evaluation (`v12_multi/evaluate_v12.py`)
 | Checkpoint | Test Suite | Images | Mean IoU | Boundary Dist | Mean Anchors | Line / Cubic | Fallback | Redundant Collinear `L` |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
+| **`V12-Embassy`** (`v12_multi/run_v12_embassy/best.pt`, ep 5) | `test_embassy` (unseen script/serif/slab) | 520 | **`0.93868`** | **`0.1721 px`** | `126.31` | `39.07 L / 87.24 C` | 199 | `0` (`2,002` handle_v; `callig`: `999→809`) |
+| **`V12`** (`v12_multi/run_v12/best.pt`, ep 6) | `test_embassy` | 520 | `0.93648` | `0.1772 px` | `125.37` | `38.50 L / 86.87 C` | 192 | `0` (`2,138` handle_v) |
 | **`V12-CyrPack`** (`v12_multi/run_v12_cyrpack/best.pt`, ep 3) | `test_cyrpack` (held-out fonts/layouts) | 492 | **`0.90686`** | **`0.1726 px`** | `323.51` | `100.64 L / 222.86 C` | 348 | `2` |
 | **`V12`** (`v12_multi/run_v12/best.pt`, ep 6) | `test_cyrpack` | 492 | `0.90302` | `0.1806 px` | `324.19` | `97.33 L / 226.87 C` | 354 | `1` |
 | **`V12-CyrPack`** (`v12_multi/run_v12_cyrpack/best.pt`, ep 3) | `test_v12` (barcodes/arcs/corners/fonts) | 898 | **`0.96110`** | **`0.1339 px`** | `85.24` | `34.44 L / 50.81 C` | **192** | **`2`** |
@@ -82,6 +85,9 @@ python v12_multi/infer_v12.py path/to/input.tif --output output/result.svg
 
 # V12-CyrPack (recommended when image contains dense Russian Cyrillic + Latin packaging text)
 python v12_multi/infer_v12.py path/to/input.png --checkpoint v12_multi/run_v12_cyrpack/best.pt --output output/result.svg
+
+# V12-Embassy (recommended for connecting Embassy BT / calligraphy script + Bodoni/Clarendon display)
+python v12_multi/infer_v12.py path/to/input.tif --checkpoint v12_multi/run_v12_embassy/best.pt --output output/result.svg
 
 # Legacy V10 Dual-Head (pure crisp 300/600 DPI prints)
 python v10_multi/infer_v10.py path/to/input.tif --output output/result.svg
@@ -155,9 +161,9 @@ python mcp_server/glyph_vector_mcp.py --self-test
 
 ---
 
-## 6. Training Methodology, Datasets & Reproduction (V11 → V12 → V12-CyrPack)
+## 6. Training Methodology, Datasets & Reproduction (V11 → V12 → V12-CyrPack → V12-Embassy)
 
-> Full V12/CyrPack data pipeline & training details are also documented in [`v12_multi/README.md`](v12_multi/README.md).
+> Full V12/CyrPack/Embassy data pipeline & training details are also documented in [`v12_multi/README.md`](v12_multi/README.md).
 
 ### How New Training Data Is Generated (No Manual Raster Tracing Needed)
 1. **Vector Ground-Truth Generation (`uharfbuzz` + `fontTools` + Shapely):**
@@ -171,9 +177,10 @@ python mcp_server/glyph_vector_mcp.py --self-test
    - **V11 (`v11_multi/train_v11_blur_gpu.py`):** Warm-started from V10 with thin-stroke/narrow-gap focal weighting (`thin_gap_zone`), L2-SP regularization (`250.0`), and Experience Replay from V9/V8.
    - **V12 (`v12_multi/train_v12_gpu.py`, `23,524` samples/epoch, 6 epochs):** Warm-started from `v11_multi/run_v11_blur/blur_specialist.pt` (`L2-SP = 150.0`), mixing V12 (`10,924`) + V11 (`3,600`) + V9 (`5,200`) + V8 (`3,800`). Adds **Straight-Edge Tangential Curvature Loss** (`curv_t` 2nd derivative along smoothed `7×7` straight boundary normals) + straight-normal alignment while preserving curved normal cosine and corner Peak Loss.
    - **V12-CyrPack (`v12_multi/train_v12_cyrpack_gpu.py`, `16,410` samples/epoch, 5 epochs):** Warm-started from `v12_multi/run_v12/best.pt` (`L2-SP = 120.0`), mixing `data_cache_cyrpack` (`4,910` samples from 18 Windows Cyrillic/Latin geometric sans font pairs such as `Montserrat`, `Artifakt Element`, `Century Gothic`, `Swis721`, `Segoe UI`, `Arial`, `Futura BT`; held-out weights for val/test) with V12 (`5,500`) + V11 (`2,500`) + V9 (`3,500`) replay, guarded by a **Non-Regression Gate** across all validation splits.
+   - **V12-Embassy (`v12_multi/train_v12_embassy_gpu.py`, `15,200` samples/epoch, 5 epochs):** Warm-started from `v12_multi/run_v12_cyrpack/best.pt` (`L2-SP = 120.0`), mixing `data_cache_embassy` (`4,800` samples built from `22` Windows fonts across connecting calligraphy like `Embassy BT`, `Edwardian`, `Scriptina`, `French Vanilla`, `Kaufmann BT`, `Segoe Script`, plus `Bodoni` serifs and `Clarendon`/`Rockwell`/`GeoSlab703` slabs; `6` disjoint val and `6` disjoint test fonts) with V12 (`4,800`) + V12-CyrPack (`2,400`) + V9 (`3,200`) experience replay and non-regression gating (`val_embassy`, `val_v12`, `val_v9`).
 
 ### Rebuild & Retrain Commands
-Multi-gigabyte `.npy` training caches (`data_cache/`, `data_cache_cyrpack/`), evaluation PNG dumps (`**/predictions/`), and downloaded `.ttf`/`.otf`/`.ttc` font packs (`v7_fonts/`, `v8_fonts/`) are excluded via `.gitignore`.
+Multi-gigabyte `.npy` training caches (`data_cache/`, `data_cache_cyrpack/`, `data_cache_embassy/`), evaluation PNG dumps (`**/predictions/`), and downloaded `.ttf`/`.otf`/`.ttc` font packs (`v7_fonts/`, `v8_fonts/`) are excluded via `.gitignore`.
 
 ```bash
 pip install -r requirements-train.txt
@@ -195,11 +202,14 @@ python v12_multi/prepare_v12_data.py --workers 12
 python v12_multi/train_v12_gpu.py --epochs 6 --batch-size 32 --l2sp 150.0
 python v12_multi/prepare_cyrpack_data.py --workers 12
 python v12_multi/train_v12_cyrpack_gpu.py --epochs 5 --batch-size 32 --l2sp 120.0
-python v12_multi/evaluate_v12.py --checkpoint v12_multi/run_v12_cyrpack/best.pt --splits test_cyrpack test_v12
+python v12_multi/prepare_embassy_script_data.py --workers 12
+python v12_multi/train_v12_embassy_gpu.py --epochs 5 --batch-size 32 --l2sp 120.0
+python v12_multi/evaluate_v12.py --checkpoint v12_multi/run_v12_embassy/best.pt --splits test_embassy test_cyrpack test_v12
 ```
 
 ## Available Model Checkpoints
-- **V12-CyrPack Dual-Head (Latest Cyrillic/Packaging + Straightness):** `v12_multi/run_v12_cyrpack/best.pt` (`1.67 MB`)
+- **V12-Embassy Dual-Head (Latest Calligraphy Script + Bodoni/Slab + V12/CyrPack):** `v12_multi/run_v12_embassy/best.pt` (`1.67 MB`)
+- **V12-CyrPack Dual-Head (Cyrillic/Packaging + Straightness):** `v12_multi/run_v12_cyrpack/best.pt` (`1.67 MB`)
 - **V12 Dual-Head (Minimal-Anchor Barcodes/General):** `v12_multi/run_v12/best.pt` (`1.67 MB`)
 - **V11 Blur/JPEG Specialist:** `v11_multi/run_v11_blur/blur_specialist.pt` (`1.67 MB`)
 - **V10 Dual-Head (Crisp Print Specialist):** `v10_multi/run_v10/best.pt` (`1.67 MB`, Normal/Eikonal SDF + Peak-NMS CornerProb)

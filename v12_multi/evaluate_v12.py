@@ -113,6 +113,7 @@ def main(args):
 
     args.out.mkdir(parents=True, exist_ok=True)
     all_specs = {
+        'test_embassy': (Path(__file__).resolve().parent / 'data_cache_embassy', 'test'),
         'test_cyrpack': (Path(__file__).resolve().parent / 'data_cache_cyrpack', 'test'),
         'test_v12': (Path(__file__).resolve().parent / 'data_cache', 'test'),
         'test_v11_blur': (Path(r'D:\glyph_vector\v11_multi\data_cache'), 'test'),

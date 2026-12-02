@@ -1,0 +1,68 @@
+{
+  "overall": {
+    "count": 520,
+    "mean_anchors": 126.3076923076923,
+    "mean_cubics": 87.23846153846154,
+    "mean_lines": 39.06923076923077,
+    "mean_iou": 0.9386809638222915,
+    "mean_boundary_distance_px": 0.1720770246796081,
+    "mean_p99_px": 1.3222780292992293,
+    "legacy_fallback_images": 199,
+    "topology_matches": 256,
+    "handle_triangle_violations": 2002,
+    "redundant_collinear_lines": 0,
+    "extrema_total": 8179,
+    "extrema_hv_aligned": 4293,
+    "extrema_hv_ratio": 0.524880792272894
+  },
+  "by_category": {
+    "embassy_callig": {
+      "count": 176,
+      "mean_anchors": 125.35795454545455,
+      "mean_cubics": 97.96022727272727,
+      "mean_lines": 27.397727272727273,
+      "mean_iou": 0.9524926315787795,
+      "mean_boundary_distance_px": 0.2162514027935822,
+      "mean_p99_px": 1.8071158875248456,
+      "legacy_fallback_images": 56,
+      "topology_matches": 30,
+      "handle_triangle_violations": 809,
+      "redundant_collinear_lines": 0,
+      "extrema_total": 2126,
+      "extrema_hv_aligned": 1032,
+      "extrema_hv_ratio": 0.4854186265286924
+    },
+    "embassy_modern_serif": {
+      "count": 172,
+      "mean_anchors": 148.44767441860466,
+      "mean_cubics": 113.80232558139535,
+      "mean_lines": 34.645348837209305,
+      "mean_iou": 0.9236400614680055,
+      "mean_boundary_distance_px": 0.16087063013775083,
+      "mean_p99_px": 1.1294319111012898,
+      "legacy_fallback_images": 113,
+      "topology_matches": 67,
+      "handle_triangle_violations": 974,
+      "redundant_collinear_lines": 0,
+      "extrema_total": 4774,
+      "extrema_hv_aligned": 2392,
+      "extrema_hv_ratio": 0.5010473397570172
+    },
+    "embassy_slab_display": {
+      "count": 172,
+      "mean_anchors": 105.13953488372093,
+      "mean_cubics": 49.70348837209303,
+      "mean_lines": 55.43604651162791,
+      "mean_iou": 0.9395889968443574,
+      "mean_boundary_distance_px": 0.1380817299885616,
+      "mean_p99_px": 1.0190109902430493,
+      "legacy_fallback_images": 30,
+      "topology_matches": 159,
+      "handle_triangle_violations": 219,
+      "redundant_collinear_lines": 0,
+      "extrema_total": 1279,
+      "extrema_hv_aligned": 869,
+      "extrema_hv_ratio": 0.6794370602032838
+    }
+  }
+}

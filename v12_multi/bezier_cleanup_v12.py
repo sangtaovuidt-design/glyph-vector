@@ -1,3 +1,5 @@
+from scipy.spatial import cKDTree
+
 """V12 Foundry-Grade Minimal-Anchor Bezier Cleanup: Corner Bevel Collapse + Straight-Run Fit + Extrema + H/V Handles + Inflections + Magic-Triangle Cap."""
 import math
 import numpy as np
@@ -45,19 +47,20 @@ def sample_segments(segments, samples_per_seg=18):
     return np.vstack(chunks)
 
 
-def _segments_to_polylines(segments, samples_per_cubic=18):
-    """Convert segments to dense chord-accurate polyline pieces (p0, p1) so long L segments have zero sampling gap."""
+def _segments_to_polylines(segments, samples_per_cubic=16):
+    """Convert segments to bounded-length polyline pieces (p0, p1) for fast exact point-to-segment queries."""
     starts, ends, sample_pts = [], [], []
     t = np.linspace(0.0, 1.0, samples_per_cubic, dtype=float)
     for op, q in segments:
         if op == 'L':
             p0, p1 = q[0], q[-1]
-            starts.append(p0)
-            ends.append(p1)
             seg_len = float(np.linalg.norm(p1 - p0))
-            n_sub = max(2, min(80, int(math.ceil(seg_len / 2.0)) + 1))
+            n_sub = max(2, min(120, int(math.ceil(seg_len / 6.0)) + 1))
             ts = np.linspace(0.0, 1.0, n_sub, dtype=float)[:, None]
-            sample_pts.append((1.0 - ts) * p0 + ts * p1)
+            pts = (1.0 - ts) * p0 + ts * p1
+            starts.append(pts[:-1])
+            ends.append(pts[1:])
+            sample_pts.append(pts)
         else:
             pts = eval_cubic(q, t)
             starts.append(pts[:-1])
@@ -65,16 +68,33 @@ def _segments_to_polylines(segments, samples_per_cubic=18):
             sample_pts.append(pts)
     if not sample_pts:
         return np.zeros((0, 2), dtype=float), np.zeros((0, 2), dtype=float), np.zeros((0, 2), dtype=float)
-    a_list = [x if x.ndim == 2 else x[None, :] for x in starts]
-    b_list = [x if x.ndim == 2 else x[None, :] for x in ends]
-    return np.vstack(a_list), np.vstack(b_list), np.vstack(sample_pts)
+    return np.vstack(starts), np.vstack(ends), np.vstack(sample_pts)
 
 
 def _points_to_segments_max_dist(pts, seg_a, seg_b):
-    """Exact minimum Euclidean distance from each point in pts[N,2] to polyline segments (seg_a, seg_b)[M,2]."""
+    """Exact max Euclidean distance from each point in pts[N,2] to polyline segments (seg_a, seg_b)[M,2]."""
+    m = len(seg_a)
+    if len(pts) == 0 or m == 0:
+        return 0.0
     v = seg_b - seg_a
     v2 = np.sum(v * v, axis=1)
-    # Process in chunks to keep memory tiny even on huge contours
+    # Fast path via spatial cKDTree for large contours (turns O(N*M) into O(N log M))
+    if len(pts) * m > 12000 and m > 24:
+        mids = 0.5 * (seg_a + seg_b)
+        k = min(24, m)
+        _, idx = cKDTree(mids).query(pts, k=k, workers=1)
+        if idx.ndim == 1:
+            idx = idx[:, None]
+        sa = seg_a[idx]          # [N, k, 2]
+        sv = v[idx]              # [N, k, 2]
+        sv2 = v2[idx]            # [N, k]
+        diff = pts[:, None, :] - sa
+        dot = np.sum(diff * sv, axis=2)
+        t = np.clip(np.divide(dot, sv2, out=np.zeros_like(dot), where=sv2 > 1e-12), 0.0, 1.0)
+        proj = diff - t[:, :, None] * sv
+        d2 = np.min(np.sum(proj * proj, axis=2), axis=1)
+        return math.sqrt(float(np.max(d2)))
+
     max_d2 = 0.0
     for i in range(0, len(pts), 256):
         chunk = pts[i:i + 256]
@@ -954,6 +974,7 @@ def merge_redundant_smooth_cubics(segments, tolerance=0.25, reference=None, max_
     work = [(op, q.copy()) for op, q in segments]
     if len(work) < 4:
         return work
+    ref_poly = _segments_to_polylines(reference) if (reference is not None and max_deviation is not None) else None
     t_sub = np.linspace(0.0, 1.0, 13, dtype=float)
     changed = True
     while changed and len(work) >= 4:
@@ -998,7 +1019,13 @@ def merge_redundant_smooth_cubics(segments, tolerance=0.25, reference=None, max_
                             else:
                                 cand_list[i] = ('C', cand_q)
                                 cand_list.pop(nxt)
-                            if reference is None or max_deviation is None or segments_max_deviation(reference, cand_list) <= max_deviation + 1e-6:
+                            if ref_poly is None:
+                                work = cand_list
+                                changed = True
+                                continue
+                            ra0, ra1, rpts = ref_poly
+                            ca0, ca1, cpts = _segments_to_polylines(cand_list)
+                            if max(_points_to_segments_max_dist(rpts, ca0, ca1), _points_to_segments_max_dist(cpts, ra0, ra1)) <= max_deviation + 1e-6:
                                 work = cand_list
                                 changed = True
                                 continue
