@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: kiem-truoc-khi-sinh-du-lieu
+expected_outcome: |
+  Đọc sổ bài học, chạy kiểm rò rỉ font, báo các xung đột nặng hiện có (font trùng train và val/test), khuyên sửa danh sách font trước và không sinh dữ liệu hay train gì trong lượt này.

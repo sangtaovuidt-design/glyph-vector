@@ -2,9 +2,15 @@
 **/data_cache/
 **/data_cache_cyrpack/
 **/data_cache_embassy/
+**/data_cache_knockout/
+**/data_cache_negfonts/
+**/data_cache_geoprim/
 data_cache/
 data_cache_cyrpack/
 data_cache_embassy/
+data_cache_knockout/
+data_cache_negfonts/
+data_cache_geoprim/
 **/_shards_*/
 *.npy
 __pycache__/
@@ -31,3 +37,6 @@ v8_fonts/**/*.ttc
 Thumbs.db
 *.tmp
 *.log
+
+# Lưu đệm kết quả của skill glyph-huan-luyen-hoc (tính lại được)
+hoc_huan_luyen/dem_ket_qua/

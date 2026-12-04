@@ -1,0 +1,36 @@
+{
+  "status": "proposal_not_a_completed_training_run",
+  "base_checkpoint": "v12_multi/run_v12_embassy/best.pt",
+  "primary_goal": "Preserve intended sharp corners, G1 rounded joins, and straight edges independently",
+  "user_FR_image_role": "locked_manual_regression_case_only_not_training_ground_truth",
+  "dataset": {
+    "new_training_targets_proposed": 8000,
+    "input_views_per_target": 2,
+    "font_family_disjoint_validation": true,
+    "hold_out_primitive_parameters": true,
+    "paired_positive_and_reverse_typography": true,
+    "small_glyph_heights_px": [24, 32, 40, 52, 64, 96, 144],
+    "fillet_radius_px": [0, 0.5, 0.75, 1, 1.5, 2, 3, 4, 6, 8, 12],
+    "mixed_corner_types_in_same_path": true,
+    "native_tangent_labels_before_tessellation": true,
+    "explicit_curve_and_line_bands": true,
+    "paired_renderers_and_subpixel_offsets": true,
+    "legacy_replay_fraction": 0.5
+  },
+  "stages": [
+    "A: corner head only, native true-corner targets plus smooth-curve hard negatives; preserve SDF and use replay",
+    "B: only if raw SDF still loses geometry, adapt SDF with low learning rate, native line/curve normal supervision and replay",
+    "C: validate full SVG export, then constrain tangent joins on predicted-smooth spans and protect small fillets from line/corner collapse"
+  ],
+  "provisional_acceptance_gates": {
+    "smooth_join_tangent_jump_deg_max": 5,
+    "sharp_corner_recall_drop_absolute_max": 0.01,
+    "straight_span_normal_deviation_px_max": 0.15,
+    "rounded_span_boundary_p99_px_max": 0.35,
+    "legacy_iou_drop_absolute_max": 0.0015,
+    "topology_change_on_locked_cases": 0,
+    "manual_FR_and_bin_lid_QC_required": true,
+    "radius_below_1_input_px": "report as undersampled; never claim exact recovered radius"
+  },
+  "note": "Thresholds are proposed engineering gates, to calibrate against clean vector ground truth. They are not measured current model performance."
+}

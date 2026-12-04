@@ -1,0 +1,61 @@
+{
+  "ghi_chu": "Cấu hình cho skill glyph-huan-luyen-hoc. Sửa file này khi thêm bộ dữ liệu, script sinh dữ liệu hay đổi mốc so sánh. Mọi đường dẫn tương đối tính từ thư mục gốc dự án.",
+  "python_gpu": "C:/Users/Admin/anaconda3/envs/invsr_gpu/python.exe",
+  "thu_muc_font": ["C:/Windows/Fonts"],
+
+  "nguon_font": [
+    {"ten": "manifest_v8", "loai": "manifest", "file": "v8_fonts/font_manifest_v8.json", "muc": "chinh",
+     "dung_cho": "cache v8, v9, v11, v12 (toàn bộ manifest v8)"},
+    {"ten": "manifest_v7_4ho", "loai": "manifest", "file": "v7_fonts/font_manifest_expanded.json", "muc": "chinh",
+     "loc_ho": ["notoseriftc", "notoserifsc", "amiri", "reemkufi"],
+     "dung_cho": "cache v8, v9, v11, v12 (chỉ 4 họ CJK/Ả Rập này)"},
+    {"ten": "manifest_v7_day_du", "loai": "manifest", "file": "v7_fonts/font_manifest_expanded.json", "muc": "to_tien",
+     "dung_cho": "chỉ cache v7; ảnh hưởng tới model hiện tại qua checkpoint tổ tiên"},
+    {"ten": "negfonts", "loai": "script", "file": "v12_multi/prepare_negative_fonts_data.py", "muc": "chinh",
+     "bien": {"train": ["TRAIN_FONT_SPECS"], "val": ["VAL_FONT_SPECS"], "test": ["TEST_FONT_SPECS"]}},
+    {"ten": "knockout", "loai": "script", "file": "v12_multi/prepare_knockout_badge_data.py", "muc": "chinh",
+     "bien": {"train": ["KNOCKOUT_TRAIN_FONTS"], "val": ["KNOCKOUT_VAL_FONTS"], "test": ["KNOCKOUT_TEST_FONTS"]}},
+    {"ten": "embassy", "loai": "script", "file": "v12_multi/prepare_embassy_script_data.py", "muc": "chinh",
+     "bien": {"train": ["SCRIPT_TRAIN_FONTS", "MODERN_SERIF_TRAIN_FONTS", "SLAB_DISPLAY_TRAIN_FONTS"],
+              "val": ["SCRIPT_VAL_FONTS"], "test": ["SCRIPT_TEST_FONTS"]}},
+    {"ten": "cyrpack", "loai": "script", "file": "v12_multi/prepare_cyrpack_data.py", "muc": "chinh",
+     "bien": {"train": ["FONT_PAIRS_TRAIN"], "val": ["FONT_PAIRS_VAL"], "test": ["FONT_PAIRS_TEST"]}},
+    {"ten": "v13_corner_pilot", "loai": "script", "file": "v13_research/smooth_data.py", "muc": "thu_nghiem",
+     "bien": {"train": ["FONT_SPLITS.train"], "val": ["FONT_SPLITS.val"], "test": ["FONT_SPLITS.test"]}}
+  ],
+
+  "nhom_thiet_ke": {
+    "ghi_chu": "Gộp các họ font cùng thiết kế nhưng khác tên (bản sao của hãng khác). Mỗi nhóm là danh sách tên họ (đọc từ bảng name) hoặc tên file. Người dùng duyệt tay.",
+    "trang_thai": "ĐỀ XUẤT ngày 05/12/2026, chờ người dùng duyệt",
+    "nhom": [
+      ["Bodoni Bk BT", "Bodoni Bd BT"],
+      ["Futura Bk BT", "Futura Md BT"],
+      ["Century751 BT", "Century751 No2 BT"],
+      ["Swis721 Cn BT", "UTM Swiss Condensed"],
+      ["Swis721 WGL4 BT", "UTM Helve"]
+    ]
+  },
+
+  "moc_so_sanh": {
+    "checkpoint": "v12_multi/run_v12/best.pt",
+    "ly_do": "Bản cuối trước khi bắt đầu quên ảnh mờ và trước khi font rò rỉ lọt vào train (đo ngày 05/12/2026)."
+  },
+
+  "bo_kiem_hoi_quy": [
+    {"ten": "v8",       "cache": "v8_multi/data_cache",              "split": "val"},
+    {"ten": "v9",       "cache": "v9_multi/data_cache",              "split": "val"},
+    {"ten": "v11_blur", "cache": "v11_multi/data_cache",             "split": "val"},
+    {"ten": "v12",      "cache": "v12_multi/data_cache",             "split": "val"},
+    {"ten": "cyrpack",  "cache": "v12_multi/data_cache_cyrpack",     "split": "val"},
+    {"ten": "embassy",  "cache": "v12_multi/data_cache_embassy",     "split": "val"},
+    {"ten": "knockout", "cache": "v12_multi/data_cache_knockout",    "split": "val"},
+    {"ten": "negfonts", "cache": "v12_multi/data_cache_negfonts",    "split": "val"}
+  ],
+
+  "nguong": {
+    "ghi_chu": "San = mức giảm nhỏ nhất coi là đáng kể. Chỉ kết luận 'giảm thật' khi vừa vượt sàn vừa có khoảng tin cậy 95% nằm hẳn dưới 0.",
+    "san": {"mask_iou": 0.0015, "thin_gap_iou": 0.003, "corner_peak_nms_f1": 0.01},
+    "san_theo_nhom": {"mask_iou": 0.004},
+    "so_lan_bootstrap": 1000
+  }
+}

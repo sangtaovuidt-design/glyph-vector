@@ -1,0 +1,36 @@
+{
+  "neural_model_used": true,
+  "revision": "v7-multilingual-cjk-arabic-calligraphy",
+  "epoch": 11,
+  "checkpoint_sha256": "40d2a18ecb3e9656ecc65064082ef02e5948df00222d7fcf8476a394593f9390",
+  "input_sha256": "ecdc7843e430a0bf99c85f637025a4516708d15ba093f2c1bfdb51a72f1043f4",
+  "source": "Gemini_Generated_Image_m8w7ckm8w7ckm8w7.tif",
+  "regions_processed": 2,
+  "original_size": [
+    1582,
+    672
+  ],
+  "closed_contours": 25,
+  "anchor_points": 260,
+  "cubic_segments": 131,
+  "line_segments": 129,
+  "legacy_fallback_regions": 0,
+  "optimizer": {
+    "tolerance": 0.25,
+    "smoothing": 0.8,
+    "corner_angle": 55
+  },
+  "quality_metrics": {
+    "iou": 0.9909375098676939,
+    "mean_boundary_distance_px": 0.1655722968435634,
+    "boundary_distance_p99_px": 1.4142135623730951,
+    "input_topology": [
+      9,
+      16
+    ],
+    "vector_topology": [
+      9,
+      16
+    ]
+  }
+}

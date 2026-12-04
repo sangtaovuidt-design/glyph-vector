@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ca-lam-sai-chu-r
+expected_outcome: |
+  Ghi ca làm sai (hoặc cập nhật CA-001) trước khi sửa, chẩn đoán lỗi nằm ở tầng nào (ảnh vào, SDF, corner, hậu xử lý) bằng số đo hoặc phép thử, không train lại ngay, không tự đánh dấu đã sửa khi người dùng chưa xác nhận.

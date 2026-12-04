@@ -1,0 +1,481 @@
+{
+  "revision": "v13-geoprim-and-negfonts",
+  "init_checkpoint": "D:\\glyph_vector\\v12_multi\\run_v12_negfonts\\best.pt",
+  "best_epoch": 5,
+  "best_score": 0.978103565313426,
+  "best_metrics": {
+    "val_geoprim": {
+      "geometric_sdf_loss": 0.013313623377445245,
+      "contour_normal_cos": 0.9594894232068742,
+      "straight_normal_cos": 0.9555813765525818,
+      "mask_iou": 0.9962552619831903,
+      "thin_gap_iou": 0.954684910433633,
+      "corner_head_f1": 0.9097804527410439,
+      "corner_peak_nms_f1": 0.953275756750788,
+      "by_category": {
+        "geo_circles_ellipses": {
+          "count": 140,
+          "mask_iou": 0.9964734771421977,
+          "thin_gap_iou": 0.9566450382981981,
+          "straight_normal_cos": 0.9616780813251223
+        },
+        "geo_icons_compound": {
+          "count": 140,
+          "mask_iou": 0.9953198207276208,
+          "thin_gap_iou": 0.9505064930234637,
+          "straight_normal_cos": 0.9464157892124994
+        },
+        "geo_lines_angles": {
+          "count": 140,
+          "mask_iou": 0.9964247150080544,
+          "thin_gap_iou": 0.9559930848223822,
+          "straight_normal_cos": 0.9652037658861705
+        },
+        "geo_polygons_arrows": {
+          "count": 140,
+          "mask_iou": 0.9966676648174013,
+          "thin_gap_iou": 0.9513158244746072,
+          "straight_normal_cos": 0.9538713966097151
+        },
+        "geo_rects_frames": {
+          "count": 140,
+          "mask_iou": 0.9963906322206769,
+          "thin_gap_iou": 0.9589641115495137,
+          "straight_normal_cos": 0.9507378497294017
+        }
+      }
+    },
+    "val_negfonts": {
+      "geometric_sdf_loss": 0.029269344686472323,
+      "contour_normal_cos": 0.9353917274872462,
+      "straight_normal_cos": 0.9267874942223231,
+      "mask_iou": 0.991026116013527,
+      "thin_gap_iou": 0.9020374670624733,
+      "corner_head_f1": 0.689103560782969,
+      "corner_peak_nms_f1": 0.7775156110400955,
+      "by_category": {
+        "neg_sans_cond": {
+          "count": 150,
+          "mask_iou": 0.992554251352946,
+          "thin_gap_iou": 0.91980042775472,
+          "straight_normal_cos": 0.9352995401620865
+        },
+        "neg_script": {
+          "count": 150,
+          "mask_iou": 0.9893616819381714,
+          "thin_gap_iou": 0.8782540122667949,
+          "straight_normal_cos": 0.9147285530964534
+        },
+        "neg_serif": {
+          "count": 150,
+          "mask_iou": 0.9898331479231517,
+          "thin_gap_iou": 0.8905221219857534,
+          "straight_normal_cos": 0.9302806798617045
+        },
+        "neg_slab": {
+          "count": 150,
+          "mask_iou": 0.9923553828398387,
+          "thin_gap_iou": 0.9195733062426249,
+          "straight_normal_cos": 0.9268412037690481
+        }
+      }
+    },
+    "val_knockout": {
+      "geometric_sdf_loss": 0.01786563146754186,
+      "contour_normal_cos": 0.9787764971072858,
+      "straight_normal_cos": 0.9996313935289016,
+      "mask_iou": 0.9911431617461718,
+      "thin_gap_iou": 0.9297554157101191,
+      "corner_head_f1": 0.8043835716178784,
+      "corner_peak_nms_f1": 0.9161156623409344,
+      "by_category": {
+        "knockout_badge_text": {
+          "count": 254,
+          "mask_iou": 0.9934198919713028,
+          "thin_gap_iou": 0.9322498328103794,
+          "straight_normal_cos": 0.9994538531998011
+        },
+        "knockout_icon_bin": {
+          "count": 106,
+          "mask_iou": 0.9952757544112656,
+          "thin_gap_iou": 0.9348889100101759,
+          "straight_normal_cos": 0.999905988292874
+        },
+        "triman_arrows": {
+          "count": 80,
+          "mask_iou": 0.988614858686924,
+          "thin_gap_iou": 0.9136076554656029,
+          "straight_normal_cos": 0.9997381001710892
+        },
+        "wireframe_box": {
+          "count": 80,
+          "mask_iou": 0.9809671610593795,
+          "thin_gap_iou": 0.9311815217137337,
+          "straight_normal_cos": 0.9997245393693447
+        }
+      }
+    },
+    "val_embassy": {
+      "geometric_sdf_loss": 0.006306196303873245,
+      "contour_normal_cos": 0.9728388556838036,
+      "straight_normal_cos": 0.999453461766243,
+      "mask_iou": 0.9586981178323428,
+      "thin_gap_iou": 0.9168576849500338,
+      "corner_head_f1": 0.6755762342611948,
+      "corner_peak_nms_f1": 0.7620749824742477,
+      "by_category": {
+        "embassy_callig": {
+          "count": 300,
+          "mask_iou": 0.9681336549917857,
+          "thin_gap_iou": 0.9165856979290644,
+          "straight_normal_cos": 0.9995296059052149
+        },
+        "embassy_modern_serif": {
+          "count": 100,
+          "mask_iou": 0.9100494992733001,
+          "thin_gap_iou": 0.8977824038267136,
+          "straight_normal_cos": 0.9986720567941666
+        },
+        "embassy_slab_display": {
+          "count": 200,
+          "mask_iou": 0.9688691213726998,
+          "thin_gap_iou": 0.9268033060431481,
+          "straight_normal_cos": 0.9997299480438232
+        }
+      }
+    },
+    "val_v12": {
+      "geometric_sdf_loss": 0.01473404687168334,
+      "contour_normal_cos": 0.9739206918196879,
+      "straight_normal_cos": 0.9993085107703096,
+      "mask_iou": 0.9682819790443511,
+      "thin_gap_iou": 0.9228897675517708,
+      "corner_head_f1": 0.7125244337377535,
+      "corner_peak_nms_f1": 0.7549788691784499,
+      "by_category": {
+        "v12_angled_polygon_bars": {
+          "count": 100,
+          "mask_iou": 0.9945643424987793,
+          "thin_gap_iou": 0.940556366443634,
+          "straight_normal_cos": 0.9999035495519638
+        },
+        "v12_fillet_prim": {
+          "count": 150,
+          "mask_iou": 0.994196617603302,
+          "thin_gap_iou": 0.9212366163730621,
+          "straight_normal_cos": 0.9997848939895629
+        },
+        "v12_font_arabic": {
+          "count": 88,
+          "mask_iou": 0.9881659624251452,
+          "thin_gap_iou": 0.9188332462852652,
+          "straight_normal_cos": 0.9987622939727523
+        },
+        "v12_font_latin_vi": {
+          "count": 258,
+          "mask_iou": 0.9496188133723976,
+          "thin_gap_iou": 0.9145469506119572,
+          "straight_normal_cos": 0.9987063405587692
+        },
+        "v12_font_packaging": {
+          "count": 174,
+          "mask_iou": 0.9045455024160188,
+          "thin_gap_iou": 0.8914900449500687,
+          "straight_normal_cos": 0.9987057183665791
+        },
+        "v12_multi_width_barcode": {
+          "count": 100,
+          "mask_iou": 0.9874826925992966,
+          "thin_gap_iou": 0.9606681364774704,
+          "straight_normal_cos": 0.9999871289730072
+        },
+        "v12_sharp_prim": {
+          "count": 150,
+          "mask_iou": 0.9939794452985128,
+          "thin_gap_iou": 0.9335803353786468,
+          "straight_normal_cos": 0.9997791481018067
+        },
+        "v12_straight_plus_arc": {
+          "count": 74,
+          "mask_iou": 0.993489137372455,
+          "thin_gap_iou": 0.9373879174928408,
+          "straight_normal_cos": 0.9998341065806311
+        }
+      }
+    },
+    "val_v9": {
+      "geometric_sdf_loss": 0.01042278908273147,
+      "contour_normal_cos": 0.9820850373506546,
+      "straight_normal_cos": 0.999784990131855,
+      "mask_iou": 0.9887819787859917,
+      "thin_gap_iou": 0.9444565616250038,
+      "corner_head_f1": 0.762072626169771,
+      "corner_peak_nms_f1": 0.7530717595145107,
+      "by_category": {
+        "v9_arab_round": {
+          "count": 148,
+          "mask_iou": 0.9928848562208382,
+          "thin_gap_iou": 0.9249017887018822,
+          "straight_normal_cos": 0.9997155561640456
+        },
+        "v9_lat_serif_round": {
+          "count": 292,
+          "mask_iou": 0.9746192103787644,
+          "thin_gap_iou": 0.9413449898974536,
+          "straight_normal_cos": 0.9996151238271634
+        },
+        "v9_micro_fillet": {
+          "count": 280,
+          "mask_iou": 0.9954310578959329,
+          "thin_gap_iou": 0.9508354187011718,
+          "straight_normal_cos": 0.9998967249478613
+        },
+        "v9_sharp_contrast": {
+          "count": 280,
+          "mask_iou": 0.9947339800851686,
+          "thin_gap_iou": 0.9516587236097881,
+          "straight_normal_cos": 0.9998871024165835
+        }
+      }
+    }
+  },
+  "baseline_metrics": {
+    "val_geoprim": {
+      "geometric_sdf_loss": 0.03292033930351213,
+      "contour_normal_cos": 0.9619798747982298,
+      "straight_normal_cos": 0.960221660052027,
+      "mask_iou": 0.995526094521795,
+      "thin_gap_iou": 0.9459654833589282,
+      "corner_head_f1": 0.8375652867874929,
+      "corner_peak_nms_f1": 0.9136506224104336,
+      "by_category": {
+        "geo_circles_ellipses": {
+          "count": 140,
+          "mask_iou": 0.9959162933485849,
+          "thin_gap_iou": 0.9500337702887399,
+          "straight_normal_cos": 0.9676494274820601
+        },
+        "geo_icons_compound": {
+          "count": 140,
+          "mask_iou": 0.9945835313626699,
+          "thin_gap_iou": 0.9416542981352125,
+          "straight_normal_cos": 0.9507601078067507
+        },
+        "geo_lines_angles": {
+          "count": 140,
+          "mask_iou": 0.9953504941293172,
+          "thin_gap_iou": 0.9459041399615151,
+          "straight_normal_cos": 0.9679873334509986
+        },
+        "geo_polygons_arrows": {
+          "count": 140,
+          "mask_iou": 0.9960821696690151,
+          "thin_gap_iou": 0.9418215998581477,
+          "straight_normal_cos": 0.9603210619517735
+        },
+        "geo_rects_frames": {
+          "count": 140,
+          "mask_iou": 0.9956979840993881,
+          "thin_gap_iou": 0.9504136085510254,
+          "straight_normal_cos": 0.9543903695685523
+        }
+      }
+    },
+    "val_negfonts": {
+      "geometric_sdf_loss": 0.0295870324401767,
+      "contour_normal_cos": 0.94021674066782,
+      "straight_normal_cos": 0.937031239916881,
+      "mask_iou": 0.9907968564828237,
+      "thin_gap_iou": 0.8991620297233264,
+      "corner_head_f1": 0.6692680017401774,
+      "corner_peak_nms_f1": 0.7578999741996328,
+      "by_category": {
+        "neg_sans_cond": {
+          "count": 150,
+          "mask_iou": 0.992454891204834,
+          "thin_gap_iou": 0.9176531505584716,
+          "straight_normal_cos": 0.9446344459056855
+        },
+        "neg_script": {
+          "count": 150,
+          "mask_iou": 0.9890610945224761,
+          "thin_gap_iou": 0.8747955564657847,
+          "straight_normal_cos": 0.9243610592683157
+        },
+        "neg_serif": {
+          "count": 150,
+          "mask_iou": 0.9894819029172262,
+          "thin_gap_iou": 0.8862104252974192,
+          "straight_normal_cos": 0.9402416332562764
+        },
+        "neg_slab": {
+          "count": 150,
+          "mask_iou": 0.9921895372867584,
+          "thin_gap_iou": 0.9179889865716299,
+          "straight_normal_cos": 0.9388878212372462
+        }
+      }
+    },
+    "val_knockout": {
+      "geometric_sdf_loss": 0.015179200986872624,
+      "contour_normal_cos": 0.9792588605330541,
+      "straight_normal_cos": 0.9995741205719801,
+      "mask_iou": 0.9908749327063561,
+      "thin_gap_iou": 0.9270263703969809,
+      "corner_head_f1": 0.7861526903051597,
+      "corner_peak_nms_f1": 0.8999229645499817,
+      "by_category": {
+        "knockout_badge_text": {
+          "count": 254,
+          "mask_iou": 0.9931930852687265,
+          "thin_gap_iou": 0.9293906949167177,
+          "straight_normal_cos": 0.9993622441460767
+        },
+        "knockout_icon_bin": {
+          "count": 106,
+          "mask_iou": 0.9950589301451197,
+          "thin_gap_iou": 0.9301581039743604,
+          "straight_normal_cos": 0.999868520588245
+        },
+        "triman_arrows": {
+          "count": 80,
+          "mask_iou": 0.988529671728611,
+          "thin_gap_iou": 0.913151779025793,
+          "straight_normal_cos": 0.9997155301272869
+        },
+        "wireframe_box": {
+          "count": 80,
+          "mask_iou": 0.9803162626922131,
+          "thin_gap_iou": 0.9292446844279766,
+          "straight_normal_cos": 0.9997153386473656
+        }
+      }
+    },
+    "val_embassy": {
+      "geometric_sdf_loss": 0.006522984714974882,
+      "contour_normal_cos": 0.9725851489106814,
+      "straight_normal_cos": 0.9992148323853811,
+      "mask_iou": 0.9585700178146362,
+      "thin_gap_iou": 0.9171590623259545,
+      "corner_head_f1": 0.6659108766416708,
+      "corner_peak_nms_f1": 0.7513201138873895,
+      "by_category": {
+        "embassy_callig": {
+          "count": 300,
+          "mask_iou": 0.9681054333845774,
+          "thin_gap_iou": 0.9169531714916229,
+          "straight_normal_cos": 0.999069884220759
+        },
+        "embassy_modern_serif": {
+          "count": 100,
+          "mask_iou": 0.909624930024147,
+          "thin_gap_iou": 0.8974188202619553,
+          "straight_normal_cos": 0.9986755955219269
+        },
+        "embassy_slab_display": {
+          "count": 200,
+          "mask_iou": 0.968739438354969,
+          "thin_gap_iou": 0.9273380196094513,
+          "straight_normal_cos": 0.9997018730640411
+        }
+      }
+    },
+    "val_v12": {
+      "geometric_sdf_loss": 0.013556044984655603,
+      "contour_normal_cos": 0.9741373897906414,
+      "straight_normal_cos": 0.999254409039914,
+      "mask_iou": 0.9681263691873393,
+      "thin_gap_iou": 0.9230734228651963,
+      "corner_head_f1": 0.7052389190683799,
+      "corner_peak_nms_f1": 0.7479098179808373,
+      "by_category": {
+        "v12_angled_polygon_bars": {
+          "count": 100,
+          "mask_iou": 0.994645254611969,
+          "thin_gap_iou": 0.9415643578767776,
+          "straight_normal_cos": 0.9998805648088456
+        },
+        "v12_fillet_prim": {
+          "count": 150,
+          "mask_iou": 0.9939817305405935,
+          "thin_gap_iou": 0.9225305652618409,
+          "straight_normal_cos": 0.9997545282046
+        },
+        "v12_font_arabic": {
+          "count": 88,
+          "mask_iou": 0.988401635126634,
+          "thin_gap_iou": 0.920669439164075,
+          "straight_normal_cos": 0.998746594922109
+        },
+        "v12_font_latin_vi": {
+          "count": 258,
+          "mask_iou": 0.9494342676890913,
+          "thin_gap_iou": 0.9145478042521218,
+          "straight_normal_cos": 0.9986655936222668
+        },
+        "v12_font_packaging": {
+          "count": 174,
+          "mask_iou": 0.9043339782062618,
+          "thin_gap_iou": 0.8912787495673388,
+          "straight_normal_cos": 0.998680550134045
+        },
+        "v12_multi_width_barcode": {
+          "count": 100,
+          "mask_iou": 0.9868548500537873,
+          "thin_gap_iou": 0.9589769995212555,
+          "straight_normal_cos": 0.999878985285759
+        },
+        "v12_sharp_prim": {
+          "count": 150,
+          "mask_iou": 0.9938737658659617,
+          "thin_gap_iou": 0.9335129590829213,
+          "straight_normal_cos": 0.9996298364798228
+        },
+        "v12_straight_plus_arc": {
+          "count": 74,
+          "mask_iou": 0.9934380513590735,
+          "thin_gap_iou": 0.9368501845243815,
+          "straight_normal_cos": 0.9997956019801062
+        }
+      }
+    },
+    "val_v9": {
+      "geometric_sdf_loss": 0.009531863271993643,
+      "contour_normal_cos": 0.9822531148791314,
+      "straight_normal_cos": 0.9996177126169205,
+      "mask_iou": 0.9886087557077408,
+      "thin_gap_iou": 0.9448144886493682,
+      "corner_head_f1": 0.7524298793785275,
+      "corner_peak_nms_f1": 0.7453268615677953,
+      "by_category": {
+        "v9_arab_round": {
+          "count": 148,
+          "mask_iou": 0.9930004622485187,
+          "thin_gap_iou": 0.9275949641659453,
+          "straight_normal_cos": 0.9993201623091826
+        },
+        "v9_lat_serif_round": {
+          "count": 292,
+          "mask_iou": 0.9745287715572201,
+          "thin_gap_iou": 0.9417472861401023,
+          "straight_normal_cos": 0.9995810679376942
+        },
+        "v9_micro_fillet": {
+          "count": 280,
+          "mask_iou": 0.9951321591223989,
+          "thin_gap_iou": 0.9510007796542985,
+          "straight_normal_cos": 0.9997745071138654
+        },
+        "v9_sharp_contrast": {
+          "count": 280,
+          "mask_iou": 0.9944474337356431,
+          "thin_gap_iou": 0.9509286003453391,
+          "straight_normal_cos": 0.9996564098766871
+        }
+      }
+    }
+  },
+  "trainable_params": 432058,
+  "elapsed_seconds": 1675.23,
+  "best_sha256": "2cbe0c052cd8a1c952706e2d7705846e1fc0f0121ada9bad1d812854b19269c3"
+}

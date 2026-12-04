@@ -113,6 +113,8 @@ def main(args):
 
     args.out.mkdir(parents=True, exist_ok=True)
     all_specs = {
+        'test_negfonts': (Path(__file__).resolve().parent / 'data_cache_negfonts', 'test'),
+        'test_knockout': (Path(__file__).resolve().parent / 'data_cache_knockout', 'test'),
         'test_embassy': (Path(__file__).resolve().parent / 'data_cache_embassy', 'test'),
         'test_cyrpack': (Path(__file__).resolve().parent / 'data_cache_cyrpack', 'test'),
         'test_v12': (Path(__file__).resolve().parent / 'data_cache', 'test'),

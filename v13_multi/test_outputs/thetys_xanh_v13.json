@@ -1,0 +1,38 @@
+{
+  "neural_model_used": true,
+  "dual_head": true,
+  "revision": "v13-phase1-monochrome-ellipse-acute-rescue",
+  "checkpoint_used": "D:\\glyph_vector\\v13_multi\\run_v13_geoprim\\best.pt",
+  "epoch": 5,
+  "checkpoint_sha256": "2cbe0c052cd8a1c952706e2d7705846e1fc0f0121ada9bad1d812854b19269c3",
+  "input_sha256": "4e808ccfcbe575f8c401bb99eb1ea0af741fdeef0bd1d1ff5105e41c0509d165",
+  "source": "media_1796307345855_e138d7ef.tif",
+  "input_profile": {
+    "profile": "CrispPrint",
+    "halo_ratio": 0.006276241963105396,
+    "laplacian_var": 257.81036376953125,
+    "min_stroke_px": 10.0
+  },
+  "regions_processed": 3,
+  "components_processed": 19,
+  "original_size": [
+    2512,
+    1696
+  ],
+  "closed_contours": 28,
+  "anchor_points": 416,
+  "cubic_segments": 297,
+  "line_segments": 119,
+  "ellipses_fitted_4c": 2,
+  "handle_triangle_violations": 0,
+  "extrema_total": 62,
+  "extrema_hv_aligned": 48,
+  "redundant_collinear_lines": 0,
+  "legacy_fallback_regions": 0,
+  "legacy_fallback_components": 0,
+  "optimizer": {
+    "tolerance": 0.25,
+    "smoothing": 0.8,
+    "corner_angle": 55
+  }
+}

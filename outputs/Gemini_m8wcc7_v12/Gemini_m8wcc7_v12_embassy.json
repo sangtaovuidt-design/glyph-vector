@@ -1,0 +1,52 @@
+{
+  "neural_model_used": true,
+  "dual_head": true,
+  "revision": "v12-minimal-anchor-straight-run",
+  "checkpoint_used": "D:\\glyph_vector\\v12_multi\\run_v12_embassy\\best.pt",
+  "epoch": 5,
+  "checkpoint_sha256": "a978a77f991188bdfd64549cf9d23021f8ce92c9012ee7cae14de44d647c60d6",
+  "input_sha256": "8b315ec0c268f856ea1fd198f04d4df6a7d63d6d285f0ca7b00593c5e546d315",
+  "source": "Gemini_Generated_Image_m8w7ckm8w7ckm8wcc7.tif",
+  "input_profile": {
+    "profile": "CrispPrint",
+    "halo_ratio": 0.011956497200650172,
+    "laplacian_var": 1209.4580078125,
+    "min_stroke_px": 10.0
+  },
+  "regions_processed": 4,
+  "components_processed": 9,
+  "original_size": [
+    1582,
+    672
+  ],
+  "closed_contours": 25,
+  "anchor_points": 255,
+  "cubic_segments": 105,
+  "line_segments": 150,
+  "handle_triangle_violations": 0,
+  "extrema_total": 16,
+  "extrema_hv_aligned": 14,
+  "redundant_collinear_lines": 0,
+  "legacy_fallback_regions": 0,
+  "legacy_fallback_components": 0,
+  "optimizer": {
+    "tolerance": 0.25,
+    "smoothing": 0.8,
+    "corner_angle": 55
+  },
+  "quality_metrics": {
+    "iou": 0.9913178061963779,
+    "mean_boundary_distance_px": 0.15642794367075719,
+    "boundary_distance_p99_px": 1.4142135623730951
+  },
+  "source_dpi": [
+    300.0,
+    300.0
+  ],
+  "page_size_mm": [
+    133.94266666666664,
+    56.896
+  ],
+  "same_vector_paths_as_previous": true,
+  "local_qc": "Same FR and bin-lid corner/rounding defects as previous V12 export; not corrected by DPI metadata change."
+}

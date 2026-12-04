@@ -1,0 +1,1049 @@
+{
+ "xung_dot": [
+  {
+   "nhom": "artifaktelement",
+   "cap": "train-vs-danhgia",
+   "nghiem_trong": "nang",
+   "muc_do": "cung_file",
+   "ho": [
+    "Artifakt Element"
+   ],
+   "nguon_lien_quan": [
+    "cyrpack"
+   ],
+   "cac_muc": [
+    [
+     "test",
+     "cyrpack",
+     "Artifakt Element Bold Italic.ttf"
+    ],
+    [
+     "test",
+     "cyrpack",
+     "Artifakt Element Book.ttf"
+    ],
+    [
+     "train",
+     "cyrpack",
+     "Artifakt Element Bold.ttf"
+    ],
+    [
+     "train",
+     "cyrpack",
+     "Artifakt Element Heavy.ttf"
+    ],
+    [
+     "train",
+     "cyrpack",
+     "Artifakt Element Light.ttf"
+    ],
+    [
+     "train",
+     "cyrpack",
+     "Artifakt Element Regular.ttf"
+    ],
+    [
+     "val",
+     "cyrpack",
+     "Artifakt Element Medium.ttf"
+    ],
+    [
+     "val",
+     "cyrpack",
+     "Artifakt Element Regular.ttf"
+    ]
+   ]
+  },
+  {
+   "nhom": "calibri",
+   "cap": "train-vs-danhgia",
+   "nghiem_trong": "nang",
+   "muc_do": "cung_file",
+   "ho": [
+    "Calibri"
+   ],
+   "nguon_lien_quan": [
+    "cyrpack",
+    "negfonts",
+    "v13_corner_pilot"
+   ],
+   "cac_muc": [
+    [
+     "test",
+     "negfonts",
+     "calibri.ttf"
+    ],
+    [
+     "test",
+     "negfonts",
+     "calibrib.ttf"
+    ],
+    [
+     "test",
+     "v13_corner_pilot",
+     "calibri.ttf"
+    ],
+    [
+     "test",
+     "v13_corner_pilot",
+     "calibrib.ttf"
+    ],
+    [
+     "train",
+     "cyrpack",
+     "calibri.ttf"
+    ],
+    [
+     "train",
+     "cyrpack",
+     "calibrib.ttf"
+    ]
+   ]
+  },
+  {
+   "nhom": "centurygothic",
+   "cap": "train-vs-danhgia",
+   "nghiem_trong": "nang",
+   "muc_do": "cung_file",
+   "ho": [
+    "Century Gothic"
+   ],
+   "nguon_lien_quan": [
+    "cyrpack",
+    "knockout",
+    "negfonts"
+   ],
+   "cac_muc": [
+    [
+     "test",
+     "cyrpack",
+     "GOTHICB.TTF"
+    ],
+    [
+     "test",
+     "cyrpack",
+     "GOTHICI.TTF"
+    ],
+    [
+     "test",
+     "knockout",
+     "GOTHICB.TTF"
+    ],
+    [
+     "train",
+     "cyrpack",
+     "GOTHIC.TTF"
+    ],
+    [
+     "train",
+     "cyrpack",
+     "GOTHICB.TTF"
+    ],
+    [
+     "train",
+     "negfonts",
+     "GOTHIC.TTF"
+    ],
+    [
+     "train",
+     "negfonts",
+     "GOTHICB.TTF"
+    ]
+   ]
+  },
+  {
+   "nhom": "georgia",
+   "cap": "train-vs-danhgia",
+   "nghiem_trong": "nang",
+   "muc_do": "cung_file",
+   "ho": [
+    "Georgia"
+   ],
+   "nguon_lien_quan": [
+    "manifest_v8",
+    "negfonts"
+   ],
+   "cac_muc": [
+    [
+     "test",
+     "manifest_v8",
+     "georgia.ttf"
+    ],
+    [
+     "train",
+     "negfonts",
+     "georgia.ttf"
+    ],
+    [
+     "train",
+     "negfonts",
+     "georgiab.ttf"
+    ],
+    [
+     "val",
+     "negfonts",
+     "georgiai.ttf"
+    ]
+   ]
+  },
+  {
+   "nhom": "montserrat",
+   "cap": "train-vs-danhgia",
+   "nghiem_trong": "nang",
+   "muc_do": "cung_file",
+   "ho": [
+    "Montserrat"
+   ],
+   "nguon_lien_quan": [
+    "cyrpack",
+    "knockout",
+    "negfonts"
+   ],
+   "cac_muc": [
+    [
+     "test",
+     "cyrpack",
+     "Montserrat-MediumItalic.ttf"
+    ],
+    [
+     "test",
+     "cyrpack",
+     "Montserrat-SemiBoldItalic.ttf"
+    ],
+    [
+     "train",
+     "cyrpack",
+     "Montserrat-Black.ttf"
+    ],
+    [
+     "train",
+     "cyrpack",
+     "Montserrat-Bold.ttf"
+    ],
+    [
+     "train",
+     "cyrpack",
+     "Montserrat-BoldItalic.ttf"
+    ],
+    [
+     "train",
+     "cyrpack",
+     "Montserrat-ExtraBold.ttf"
+    ],
+    [
+     "train",
+     "cyrpack",
+     "Montserrat-Italic.ttf"
+    ],
+    [
+     "train",
+     "cyrpack",
+     "Montserrat-Light.ttf"
+    ],
+    [
+     "train",
+     "cyrpack",
+     "Montserrat-Regular.ttf"
+    ],
+    [
+     "train",
+     "knockout",
+     "Montserrat-Bold.ttf"
+    ],
+    [
+     "train",
+     "knockout",
+     "Montserrat-SemiBold.ttf"
+    ],
+    [
+     "train",
+     "negfonts",
+     "Montserrat-Bold.ttf"
+    ],
+    [
+     "train",
+     "negfonts",
+     "Montserrat-Regular.ttf"
+    ],
+    [
+     "train",
+     "negfonts",
+     "Montserrat-SemiBold.ttf"
+    ],
+    [
+     "val",
+     "cyrpack",
+     "Montserrat-Medium.ttf"
+    ],
+    [
+     "val",
+     "cyrpack",
+     "Montserrat-SemiBold.ttf"
+    ],
+    [
+     "val",
+     "knockout",
+     "Montserrat-Medium.ttf"
+    ],
+    [
+     "val",
+     "negfonts",
+     "Montserrat-Medium.ttf"
+    ]
+   ]
+  },
+  {
+   "nhom": "nhom#0:Bodoni Bk BT",
+   "cap": "train-vs-danhgia",
+   "nghiem_trong": "nang",
+   "muc_do": "cung_file",
+   "ho": [
+    "Bodoni Bd BT",
+    "Bodoni Bk BT"
+   ],
+   "nguon_lien_quan": [
+    "embassy",
+    "manifest_v8",
+    "negfonts"
+   ],
+   "cac_muc": [
+    [
+     "test",
+     "embassy",
+     "Bodoni Bd BT Bold Italic.ttf"
+    ],
+    [
+     "test",
+     "negfonts",
+     "Bodoni Bd BT Bold Italic.ttf"
+    ],
+    [
+     "train",
+     "embassy",
+     "Bodoni Bd BT Bold.ttf"
+    ],
+    [
+     "train",
+     "embassy",
+     "Bodoni Bk BT Book.ttf"
+    ],
+    [
+     "train",
+     "negfonts",
+     "Bodoni Bd BT Bold.ttf"
+    ],
+    [
+     "train",
+     "negfonts",
+     "Bodoni Bk BT Book.ttf"
+    ],
+    [
+     "val",
+     "embassy",
+     "Bodoni Bk BT Book Italic.ttf"
+    ],
+    [
+     "val",
+     "manifest_v8",
+     "Bodoni Bk BT Book.ttf"
+    ],
+    [
+     "val",
+     "negfonts",
+     "Bodoni Bk BT Book Italic.ttf"
+    ]
+   ]
+  },
+  {
+   "nhom": "nhom#1:Futura Bk BT",
+   "cap": "train-vs-danhgia",
+   "nghiem_trong": "nang",
+   "muc_do": "cung_file",
+   "ho": [
+    "Futura Bk BT",
+    "Futura Md BT"
+   ],
+   "nguon_lien_quan": [
+    "cyrpack",
+    "knockout",
+    "negfonts"
+   ],
+   "cac_muc": [
+    [
+     "test",
+     "cyrpack",
+     "Futura Bk BT Book Italic.ttf"
+    ],
+    [
+     "test",
+     "cyrpack",
+     "Futura Md BT Medium.ttf"
+    ],
+    [
+     "train",
+     "cyrpack",
+     "Futura Bk BT Book.ttf"
+    ],
+    [
+     "train",
+     "cyrpack",
+     "Futura Md BT Bold.ttf"
+    ],
+    [
+     "train",
+     "knockout",
+     "Futura Md BT Medium.ttf"
+    ],
+    [
+     "train",
+     "negfonts",
+     "Futura Bk BT Book.ttf"
+    ],
+    [
+     "train",
+     "negfonts",
+     "Futura Md BT Medium.ttf"
+    ]
+   ]
+  },
+  {
+   "nhom": "segoeui",
+   "cap": "train-vs-danhgia",
+   "nghiem_trong": "nang",
+   "muc_do": "cung_file",
+   "ho": [
+    "Segoe UI"
+   ],
+   "nguon_lien_quan": [
+    "cyrpack",
+    "knockout",
+    "negfonts",
+    "v13_corner_pilot"
+   ],
+   "cac_muc": [
+    [
+     "train",
+     "cyrpack",
+     "segoeui.ttf"
+    ],
+    [
+     "train",
+     "cyrpack",
+     "segoeuib.ttf"
+    ],
+    [
+     "train",
+     "cyrpack",
+     "segoeuil.ttf"
+    ],
+    [
+     "train",
+     "cyrpack",
+     "seguibl.ttf"
+    ],
+    [
+     "train",
+     "knockout",
+     "segoeuib.ttf"
+    ],
+    [
+     "train",
+     "negfonts",
+     "segoeui.ttf"
+    ],
+    [
+     "train",
+     "negfonts",
+     "segoeuib.ttf"
+    ],
+    [
+     "val",
+     "cyrpack",
+     "segoeui.ttf"
+    ],
+    [
+     "val",
+     "cyrpack",
+     "seguisb.ttf"
+    ],
+    [
+     "val",
+     "v13_corner_pilot",
+     "segoeui.ttf"
+    ],
+    [
+     "val",
+     "v13_corner_pilot",
+     "segoeuib.ttf"
+    ]
+   ]
+  },
+  {
+   "nhom": "utmcentur",
+   "cap": "train-vs-danhgia",
+   "nghiem_trong": "nang",
+   "muc_do": "cung_file",
+   "ho": [
+    "UTM Centur"
+   ],
+   "nguon_lien_quan": [
+    "embassy",
+    "manifest_v8",
+    "negfonts"
+   ],
+   "cac_muc": [
+    [
+     "train",
+     "embassy",
+     "UTM Centur.ttf"
+    ],
+    [
+     "train",
+     "embassy",
+     "UTM CenturBold.ttf"
+    ],
+    [
+     "train",
+     "negfonts",
+     "UTM Centur.ttf"
+    ],
+    [
+     "val",
+     "manifest_v8",
+     "UTM Centur.ttf"
+    ],
+    [
+     "val",
+     "negfonts",
+     "UTM CenturBold.ttf"
+    ]
+   ]
+  },
+  {
+   "nhom": "clarendonbt",
+   "cap": "train-vs-danhgia",
+   "nghiem_trong": "nang",
+   "muc_do": "cung_ho",
+   "ho": [
+    "Clarendon BT"
+   ],
+   "nguon_lien_quan": [
+    "embassy",
+    "negfonts"
+   ],
+   "cac_muc": [
+    [
+     "train",
+     "embassy",
+     "Clarendon BT Bold.ttf"
+    ],
+    [
+     "train",
+     "negfonts",
+     "Clarendon BT Bold.ttf"
+    ],
+    [
+     "val",
+     "embassy",
+     "Clarendon BT Roman.ttf"
+    ],
+    [
+     "val",
+     "negfonts",
+     "Clarendon BT Roman.ttf"
+    ]
+   ]
+  },
+  {
+   "nhom": "geoslab703mdbt",
+   "cap": "train-vs-danhgia",
+   "nghiem_trong": "nang",
+   "muc_do": "cung_ho",
+   "ho": [
+    "GeoSlab703 Md BT"
+   ],
+   "nguon_lien_quan": [
+    "embassy",
+    "negfonts"
+   ],
+   "cac_muc": [
+    [
+     "train",
+     "embassy",
+     "GeoSlab703 Md BT Bold.ttf"
+    ],
+    [
+     "train",
+     "negfonts",
+     "GeoSlab703 Md BT Bold.ttf"
+    ],
+    [
+     "val",
+     "embassy",
+     "GeoSlab703 Md BT Medium.ttf"
+    ],
+    [
+     "val",
+     "negfonts",
+     "GeoSlab703 Md BT Medium.ttf"
+    ]
+   ]
+  },
+  {
+   "nhom": "nhom#3:Swis721 Cn BT",
+   "cap": "train-vs-danhgia",
+   "nghiem_trong": "nang",
+   "muc_do": "cung_ho",
+   "ho": [
+    "Swis721 Cn BT",
+    "UTM Swiss Condensed"
+   ],
+   "nguon_lien_quan": [
+    "knockout",
+    "negfonts"
+   ],
+   "cac_muc": [
+    [
+     "train",
+     "knockout",
+     "Swis721 Cn BT Bold.ttf"
+    ],
+    [
+     "train",
+     "knockout",
+     "Swis721 Cn BT Roman.ttf"
+    ],
+    [
+     "train",
+     "knockout",
+     "UTM Swiss Condensed.ttf"
+    ],
+    [
+     "train",
+     "knockout",
+     "UTM Swiss CondensedBold.ttf"
+    ],
+    [
+     "train",
+     "negfonts",
+     "Swis721 Cn BT Bold.ttf"
+    ],
+    [
+     "train",
+     "negfonts",
+     "Swis721 Cn BT Roman.ttf"
+    ],
+    [
+     "train",
+     "negfonts",
+     "UTM Swiss Condensed.ttf"
+    ],
+    [
+     "train",
+     "negfonts",
+     "UTM Swiss CondensedBold.ttf"
+    ],
+    [
+     "val",
+     "knockout",
+     "swissc.ttf"
+    ],
+    [
+     "val",
+     "knockout",
+     "swisscb.ttf"
+    ],
+    [
+     "val",
+     "negfonts",
+     "swissc.ttf"
+    ],
+    [
+     "val",
+     "negfonts",
+     "swisscb.ttf"
+    ]
+   ]
+  },
+  {
+   "nhom": "nhom#4:Swis721 WGL4 BT",
+   "cap": "train-vs-danhgia",
+   "nghiem_trong": "nang",
+   "muc_do": "cung_ho",
+   "ho": [
+    "Swis721 WGL4 BT",
+    "UTM Helve"
+   ],
+   "nguon_lien_quan": [
+    "cyrpack",
+    "knockout",
+    "negfonts"
+   ],
+   "cac_muc": [
+    [
+     "test",
+     "cyrpack",
+     "Swis721 WGL4 BT Bold Italic.ttf"
+    ],
+    [
+     "test",
+     "cyrpack",
+     "Swis721 WGL4 BT Italic.ttf"
+    ],
+    [
+     "train",
+     "cyrpack",
+     "Swis721 WGL4 BT Bold.ttf"
+    ],
+    [
+     "train",
+     "cyrpack",
+     "Swis721 WGL4 BT Roman.ttf"
+    ],
+    [
+     "val",
+     "knockout",
+     "UTM HelveBold.ttf"
+    ],
+    [
+     "val",
+     "negfonts",
+     "UTM HelveBold.ttf"
+    ]
+   ]
+  },
+  {
+   "nhom": "robotoslab",
+   "cap": "train-vs-danhgia",
+   "nghiem_trong": "nang",
+   "muc_do": "cung_ho",
+   "ho": [
+    "Roboto Slab"
+   ],
+   "nguon_lien_quan": [
+    "embassy",
+    "negfonts"
+   ],
+   "cac_muc": [
+    [
+     "test",
+     "negfonts",
+     "RobotoSlab-SemiBold.ttf"
+    ],
+    [
+     "train",
+     "embassy",
+     "RobotoSlab-Black.ttf"
+    ],
+    [
+     "train",
+     "negfonts",
+     "RobotoSlab-Bold.ttf"
+    ],
+    [
+     "train",
+     "negfonts",
+     "RobotoSlab-Regular.ttf"
+    ],
+    [
+     "val",
+     "negfonts",
+     "RobotoSlab-Medium.ttf"
+    ]
+   ]
+  },
+  {
+   "nhom": "segoescript",
+   "cap": "train-vs-danhgia",
+   "nghiem_trong": "nang",
+   "muc_do": "cung_ho",
+   "ho": [
+    "Segoe Script"
+   ],
+   "nguon_lien_quan": [
+    "embassy",
+    "negfonts"
+   ],
+   "cac_muc": [
+    [
+     "train",
+     "embassy",
+     "segoesc.ttf"
+    ],
+    [
+     "train",
+     "negfonts",
+     "segoesc.ttf"
+    ],
+    [
+     "val",
+     "embassy",
+     "segoescb.ttf"
+    ],
+    [
+     "val",
+     "negfonts",
+     "segoescb.ttf"
+    ]
+   ]
+  },
+  {
+   "nhom": "timesnewroman",
+   "cap": "train-vs-danhgia",
+   "nghiem_trong": "nang",
+   "muc_do": "cung_ho",
+   "ho": [
+    "Times New Roman"
+   ],
+   "nguon_lien_quan": [
+    "manifest_v8",
+    "negfonts"
+   ],
+   "cac_muc": [
+    [
+     "test",
+     "negfonts",
+     "timesbi.ttf"
+    ],
+    [
+     "train",
+     "manifest_v8",
+     "times.ttf"
+    ],
+    [
+     "train",
+     "manifest_v8",
+     "timesbd.ttf"
+    ],
+    [
+     "train",
+     "negfonts",
+     "times.ttf"
+    ],
+    [
+     "train",
+     "negfonts",
+     "timesbd.ttf"
+    ],
+    [
+     "train",
+     "negfonts",
+     "timesi.ttf"
+    ]
+   ]
+  },
+  {
+   "nhom": "utmcopperplate",
+   "cap": "train-vs-danhgia",
+   "nghiem_trong": "nang",
+   "muc_do": "cung_ho",
+   "ho": [
+    "UTM Copperplate"
+   ],
+   "nguon_lien_quan": [
+    "embassy",
+    "negfonts"
+   ],
+   "cac_muc": [
+    [
+     "test",
+     "embassy",
+     "UTM Copperplate.ttf"
+    ],
+    [
+     "test",
+     "negfonts",
+     "UTM Copperplate.ttf"
+    ],
+    [
+     "train",
+     "embassy",
+     "UTM CopperplateB.ttf"
+    ],
+    [
+     "train",
+     "negfonts",
+     "UTM CopperplateB.ttf"
+    ]
+   ]
+  },
+  {
+   "nhom": "utmedwardian",
+   "cap": "train-vs-danhgia",
+   "nghiem_trong": "nang",
+   "muc_do": "cung_ho",
+   "ho": [
+    "UTM Edwardian"
+   ],
+   "nguon_lien_quan": [
+    "embassy",
+    "negfonts"
+   ],
+   "cac_muc": [
+    [
+     "train",
+     "embassy",
+     "UTM EdwardianKT.ttf"
+    ],
+    [
+     "train",
+     "negfonts",
+     "UTM EdwardianKT.ttf"
+    ],
+    [
+     "val",
+     "embassy",
+     "UTM EdwardianB.ttf"
+    ],
+    [
+     "val",
+     "negfonts",
+     "UTM EdwardianB.ttf"
+    ]
+   ]
+  },
+  {
+   "nhom": "nhom#2:Century751 BT",
+   "cap": "train-vs-danhgia",
+   "nghiem_trong": "nang",
+   "muc_do": "cung_nhom_thiet_ke",
+   "ho": [
+    "Century751 BT",
+    "Century751 No2 BT"
+   ],
+   "nguon_lien_quan": [
+    "embassy",
+    "negfonts"
+   ],
+   "cac_muc": [
+    [
+     "test",
+     "embassy",
+     "Century751 BT Roman.ttf"
+    ],
+    [
+     "test",
+     "negfonts",
+     "Century751 BT Roman.ttf"
+    ],
+    [
+     "train",
+     "embassy",
+     "Century751 No2 BT Bold.ttf"
+    ],
+    [
+     "train",
+     "negfonts",
+     "Century751 No2 BT Bold.ttf"
+    ]
+   ]
+  },
+  {
+   "nhom": "alexbrush",
+   "cap": "train-vs-danhgia",
+   "nghiem_trong": "nhe",
+   "muc_do": "cung_file",
+   "ho": [
+    "Alex Brush"
+   ],
+   "nguon_lien_quan": [
+    "manifest_v7_day_du",
+    "negfonts"
+   ],
+   "cac_muc": [
+    [
+     "train",
+     "negfonts",
+     "AlexBrush-Regular.ttf"
+    ],
+    [
+     "val",
+     "manifest_v7_day_du",
+     "AlexBrush-Regular.ttf"
+    ]
+   ]
+  },
+  {
+   "nhom": "allura",
+   "cap": "train-vs-danhgia",
+   "nghiem_trong": "nhe",
+   "muc_do": "cung_file",
+   "ho": [
+    "Allura"
+   ],
+   "nguon_lien_quan": [
+    "manifest_v7_day_du",
+    "negfonts"
+   ],
+   "cac_muc": [
+    [
+     "train",
+     "negfonts",
+     "Allura-Regular.ttf"
+    ],
+    [
+     "val",
+     "manifest_v7_day_du",
+     "Allura-Regular.ttf"
+    ]
+   ]
+  },
+  {
+   "nhom": "parisienne",
+   "cap": "train-vs-danhgia",
+   "nghiem_trong": "nhe",
+   "muc_do": "cung_file",
+   "ho": [
+    "Parisienne"
+   ],
+   "nguon_lien_quan": [
+    "manifest_v7_day_du",
+    "negfonts"
+   ],
+   "cac_muc": [
+    [
+     "train",
+     "manifest_v7_day_du",
+     "Parisienne-Regular.ttf"
+    ],
+    [
+     "val",
+     "negfonts",
+     "Parisienne-Regular.ttf"
+    ]
+   ]
+  },
+  {
+   "nhom": "tangerine",
+   "cap": "train-vs-danhgia",
+   "nghiem_trong": "nhe",
+   "muc_do": "cung_file",
+   "ho": [
+    "Tangerine"
+   ],
+   "nguon_lien_quan": [
+    "manifest_v7_day_du",
+    "negfonts"
+   ],
+   "cac_muc": [
+    [
+     "test",
+     "negfonts",
+     "Tangerine-Bold.ttf"
+    ],
+    [
+     "train",
+     "manifest_v7_day_du",
+     "Tangerine-Bold.ttf"
+    ],
+    [
+     "train",
+     "manifest_v7_day_du",
+     "Tangerine-Regular.ttf"
+    ]
+   ]
+  }
+ ],
+ "font_thieu": [],
+ "loi_nguon": []
+}

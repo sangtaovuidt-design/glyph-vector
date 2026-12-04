@@ -1,0 +1,57 @@
+{
+  "neural_model_used": true,
+  "dual_head": true,
+  "revision": "v10-dualhead-normal-eikonal-peak",
+  "epoch": 6,
+  "checkpoint_sha256": "caef3564ef76d17adaad90668116d9768034fd204351ad16a35d3bf8b934b987",
+  "input_sha256": "ecdc7843e430a0bf99c85f637025a4516708d15ba093f2c1bfdb51a72f1043f4",
+  "source": "Gemini_Generated_Image_m8w7ckm8w7ckm8w7.tif",
+  "regions_processed": 2,
+  "original_size": [
+    1582,
+    672
+  ],
+  "closed_contours": 25,
+  "anchor_points": 287,
+  "cubic_segments": 153,
+  "line_segments": 134,
+  "legacy_fallback_regions": 0,
+  "optimizer": {
+    "tolerance": 0.25,
+    "smoothing": 0.8,
+    "corner_angle": 55
+  },
+  "quality_metrics": {
+    "iou": 0.9928375025679114,
+    "mean_boundary_distance_px": 0.13314556625842905,
+    "boundary_distance_p99_px": 1.0,
+    "input_topology": [
+      9,
+      16
+    ],
+    "vector_topology": [
+      9,
+      16
+    ]
+  },
+  "fr_comparison": {
+    "V12": {
+      "iou": 0.9896151496640195,
+      "mean_boundary_distance_px": 0.0494418349295431,
+      "boundary_distance_p99_px": 1.0
+    },
+    "V10": {
+      "iou": 0.9923383389518847,
+      "mean_boundary_distance_px": 0.03703492353343986,
+      "boundary_distance_p99_px": 1.0
+    }
+  },
+  "source_dpi": [
+    72,
+    72
+  ],
+  "page_size_mm": [
+    558.0944444444444,
+    237.06666666666666
+  ]
+}

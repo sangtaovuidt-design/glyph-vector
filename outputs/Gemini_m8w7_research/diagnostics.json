@@ -1,0 +1,177 @@
+{
+  "device": "cpu",
+  "checkpoint": "D:\\glyph_vector\\v12_multi\\run_v12_embassy\\best.pt",
+  "crop_xyxy": [
+    676,
+    90,
+    752,
+    158
+  ],
+  "production": {
+    "regions": [
+      {
+        "region_bbox": [
+          643,
+          67,
+          1442,
+          571
+        ],
+        "field_wh": [
+          599,
+          378
+        ],
+        "source_to_model_scale_xy": [
+          0.7496871088861077,
+          0.75
+        ]
+      }
+    ],
+    "production_info": {
+      "input_profile": {
+        "profile": "CrispPrint",
+        "halo_ratio": 0.011956497200650172,
+        "laplacian_var": 1209.4580078125,
+        "min_stroke_px": 10.0
+      },
+      "regions_processed": 4,
+      "components_processed": 9,
+      "original_size": [
+        1582,
+        672
+      ],
+      "closed_contours": 25,
+      "anchor_points": 255,
+      "cubic_segments": 105,
+      "line_segments": 150,
+      "handle_triangle_violations": 0,
+      "extrema_total": 16,
+      "extrema_hv_aligned": 14,
+      "redundant_collinear_lines": 0,
+      "legacy_fallback_regions": 0,
+      "legacy_fallback_components": 0,
+      "optimizer": {
+        "tolerance": 0.25,
+        "smoothing": 0.8,
+        "corner_angle": 55
+      }
+    }
+  },
+  "records": [
+    {
+      "case": "native_white_on_black_1x",
+      "variant": "predicted_corner_full",
+      "counter_false_sharp_nodes": [],
+      "anchors": 31
+    },
+    {
+      "case": "native_white_on_black_1x",
+      "variant": "zero_corner_full",
+      "counter_false_sharp_nodes": [],
+      "anchors": 42
+    },
+    {
+      "case": "native_white_on_black_1x",
+      "variant": "zero_corner_no_cleanup",
+      "counter_false_sharp_nodes": [],
+      "anchors": 42
+    },
+    {
+      "case": "native_white_on_black_2x",
+      "variant": "predicted_corner_full",
+      "counter_false_sharp_nodes": [
+        {
+          "xy_source": [
+            732.827706,
+            109.0551825
+          ],
+          "tangent_jump_deg": 17.478315975363717
+        }
+      ],
+      "anchors": 34
+    },
+    {
+      "case": "native_white_on_black_2x",
+      "variant": "zero_corner_full",
+      "counter_false_sharp_nodes": [],
+      "anchors": 53
+    },
+    {
+      "case": "native_white_on_black_2x",
+      "variant": "zero_corner_no_cleanup",
+      "counter_false_sharp_nodes": [],
+      "anchors": 45
+    },
+    {
+      "case": "native_white_on_black_4x",
+      "variant": "predicted_corner_full",
+      "counter_false_sharp_nodes": [],
+      "anchors": 51
+    },
+    {
+      "case": "native_white_on_black_4x",
+      "variant": "zero_corner_full",
+      "counter_false_sharp_nodes": [],
+      "anchors": 64
+    },
+    {
+      "case": "native_white_on_black_4x",
+      "variant": "zero_corner_no_cleanup",
+      "counter_false_sharp_nodes": [],
+      "anchors": 62
+    },
+    {
+      "case": "inverted_black_on_white_1x",
+      "variant": "predicted_corner_full",
+      "counter_false_sharp_nodes": [],
+      "anchors": 26
+    },
+    {
+      "case": "inverted_black_on_white_1x",
+      "variant": "zero_corner_full",
+      "counter_false_sharp_nodes": [],
+      "anchors": 37
+    },
+    {
+      "case": "inverted_black_on_white_1x",
+      "variant": "zero_corner_no_cleanup",
+      "counter_false_sharp_nodes": [],
+      "anchors": 30
+    },
+    {
+      "case": "inverted_black_on_white_2x",
+      "variant": "predicted_corner_full",
+      "counter_false_sharp_nodes": [],
+      "anchors": 29
+    },
+    {
+      "case": "inverted_black_on_white_2x",
+      "variant": "zero_corner_full",
+      "counter_false_sharp_nodes": [],
+      "anchors": 46
+    },
+    {
+      "case": "inverted_black_on_white_2x",
+      "variant": "zero_corner_no_cleanup",
+      "counter_false_sharp_nodes": [],
+      "anchors": 42
+    },
+    {
+      "case": "inverted_black_on_white_4x",
+      "variant": "predicted_corner_full",
+      "counter_false_sharp_nodes": [],
+      "anchors": 48
+    },
+    {
+      "case": "inverted_black_on_white_4x",
+      "variant": "zero_corner_full",
+      "counter_false_sharp_nodes": [],
+      "anchors": 62
+    },
+    {
+      "case": "inverted_black_on_white_4x",
+      "variant": "zero_corner_no_cleanup",
+      "counter_false_sharp_nodes": [],
+      "anchors": 55
+    }
+  ]
+}

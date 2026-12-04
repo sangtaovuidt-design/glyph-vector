@@ -1,0 +1,45 @@
+{
+  "neural_model_used": true,
+  "dual_head": true,
+  "revision": "v10-dualhead-normal-eikonal-peak",
+  "epoch": 6,
+  "checkpoint_sha256": "caef3564ef76d17adaad90668116d9768034fd204351ad16a35d3bf8b934b987",
+  "input_sha256": "a2d3006f606a5eac351a9c60ab706a2034c2b49b7b3b0119f9c48e8bce4ac564",
+  "source": "Thetys_Vang.tif",
+  "regions_processed": 4,
+  "original_size": [
+    2512,
+    1696
+  ],
+  "closed_contours": 918,
+  "anchor_points": 5651,
+  "cubic_segments": 5458,
+  "line_segments": 193,
+  "legacy_fallback_regions": 1,
+  "optimizer": {
+    "tolerance": 0.25,
+    "smoothing": 0.8,
+    "corner_angle": 55
+  },
+  "quality_metrics": {
+    "iou": 0.9872189942732935,
+    "mean_boundary_distance_px": 0.14283889586511794,
+    "boundary_distance_p99_px": 1.0,
+    "input_topology": [
+      350,
+      565
+    ],
+    "vector_topology": [
+      352,
+      563
+    ],
+    "dpi": [
+      300,
+      300
+    ],
+    "page_size_mm": [
+      212.68266666666665,
+      143.59466666666665
+    ]
+  }
+}

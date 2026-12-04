@@ -46,11 +46,28 @@ def _scale_and_shift_path_d(d_str, sx, sy, dx, dy):
 
 
 def estimate_stroke_width(gray_arr):
+    """Estimate thinnest dominant dark or interior-knockout stroke width in pixels."""
     mask = gray_arr < 180
     if not mask.any():
         return 24.0
     edt = ndimage.distance_transform_edt(mask)
-    return float(max(1.5, 2.0 * np.percentile(edt[mask], 80)))
+    fg_px = float(max(1.5, 2.0 * np.percentile(edt[mask], 80)))
+
+    # Guard against thick solid panels hiding thin reverse-knockout details (e.g. white text/icons inside black badges)
+    holes = ndimage.binary_fill_holes(mask) & (~mask)
+    if int(holes.sum()) >= 20:
+        hlbl, hn = ndimage.label(holes)
+        hole_strokes = []
+        for k in range(1, hn + 1):
+            hm = hlbl == k
+            if int(hm.sum()) < 20:
+                continue
+            vals = ndimage.distance_transform_edt(hm)[hm]
+            if int((vals >= 1.2).sum()) >= 16:
+                hole_strokes.append(float(max(1.5, 2.0 * np.percentile(vals, 85))))
+        if hole_strokes:
+            fg_px = min(fg_px, min(hole_strokes))
+    return fg_px
 
 
 def preprocess_arbitrary(gray_img):

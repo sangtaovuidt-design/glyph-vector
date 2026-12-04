@@ -1,0 +1,551 @@
+{
+  "records": [
+    {
+      "case": "positive_r0_GT_SDF_GT_CP",
+      "radius": 0,
+      "inverse": false,
+      "variant": "GT_SDF_GT_CP",
+      "detected_sharp_joins": 4,
+      "tangent_jumps_deg": [
+        90.00253473312233,
+        89.99774498033548,
+        89.98422377269885,
+        90.01549651384335
+      ],
+      "anchors": 4
+    },
+    {
+      "case": "positive_r0_GT_SDF_PRED_CP",
+      "radius": 0,
+      "inverse": false,
+      "variant": "GT_SDF_PRED_CP",
+      "detected_sharp_joins": 4,
+      "tangent_jumps_deg": [
+        90.00253473312233,
+        89.99774498033548,
+        89.98422377269885,
+        90.01549651384335
+      ],
+      "anchors": 4
+    },
+    {
+      "case": "positive_r0_PRED_SDF_GT_CP",
+      "radius": 0,
+      "inverse": false,
+      "variant": "PRED_SDF_GT_CP",
+      "detected_sharp_joins": 4,
+      "tangent_jumps_deg": [
+        90.00653038560144,
+        89.9763009851998,
+        90.00367485925202,
+        90.01349376994678
+      ],
+      "anchors": 4
+    },
+    {
+      "case": "positive_r0_PRED_SDF_PRED_CP",
+      "radius": 0,
+      "inverse": false,
+      "variant": "PRED_SDF_PRED_CP",
+      "detected_sharp_joins": 4,
+      "tangent_jumps_deg": [
+        90.00653038560144,
+        89.9763009851998,
+        90.00367485925202,
+        90.01349376994678
+      ],
+      "anchors": 4
+    },
+    {
+      "case": "positive_r0.75_GT_SDF_GT_CP",
+      "radius": 0.75,
+      "inverse": false,
+      "variant": "GT_SDF_GT_CP",
+      "false_sharp_joins": 1,
+      "tangent_jumps_deg": [
+        89.91078399730144
+      ],
+      "anchors": 7
+    },
+    {
+      "case": "positive_r0.75_GT_SDF_PRED_CP",
+      "radius": 0.75,
+      "inverse": false,
+      "variant": "GT_SDF_PRED_CP",
+      "false_sharp_joins": 4,
+      "tangent_jumps_deg": [
+        90.00357872737823,
+        89.98679675653324,
+        89.98537919483401,
+        90.02424532125455
+      ],
+      "anchors": 4
+    },
+    {
+      "case": "positive_r0.75_PRED_SDF_GT_CP",
+      "radius": 0.75,
+      "inverse": false,
+      "variant": "PRED_SDF_GT_CP",
+      "false_sharp_joins": 1,
+      "tangent_jumps_deg": [
+        89.66580641098139
+      ],
+      "anchors": 7
+    },
+    {
+      "case": "positive_r0.75_PRED_SDF_PRED_CP",
+      "radius": 0.75,
+      "inverse": false,
+      "variant": "PRED_SDF_PRED_CP",
+      "false_sharp_joins": 4,
+      "tangent_jumps_deg": [
+        90.02444764217944,
+        89.97033088557941,
+        89.999222352056,
+        90.00599912018517
+      ],
+      "anchors": 4
+    },
+    {
+      "case": "positive_r1.5_GT_SDF_GT_CP",
+      "radius": 1.5,
+      "inverse": false,
+      "variant": "GT_SDF_GT_CP",
+      "false_sharp_joins": 0,
+      "tangent_jumps_deg": [],
+      "anchors": 8
+    },
+    {
+      "case": "positive_r1.5_GT_SDF_PRED_CP",
+      "radius": 1.5,
+      "inverse": false,
+      "variant": "GT_SDF_PRED_CP",
+      "false_sharp_joins": 4,
+      "tangent_jumps_deg": [
+        89.97832396648715,
+        89.98885174366914,
+        90.00283552037054,
+        90.02998876947319
+      ],
+      "anchors": 4
+    },
+    {
+      "case": "positive_r1.5_PRED_SDF_GT_CP",
+      "radius": 1.5,
+      "inverse": false,
+      "variant": "PRED_SDF_GT_CP",
+      "false_sharp_joins": 2,
+      "tangent_jumps_deg": [
+        89.90251677579077,
+        90.0567329344242
+      ],
+      "anchors": 6
+    },
+    {
+      "case": "positive_r1.5_PRED_SDF_PRED_CP",
+      "radius": 1.5,
+      "inverse": false,
+      "variant": "PRED_SDF_PRED_CP",
+      "false_sharp_joins": 4,
+      "tangent_jumps_deg": [
+        90.02799554235237,
+        89.96833230616183,
+        89.9775113744277,
+        90.0261607770581
+      ],
+      "anchors": 4
+    },
+    {
+      "case": "positive_r3_GT_SDF_GT_CP",
+      "radius": 3,
+      "inverse": false,
+      "variant": "GT_SDF_GT_CP",
+      "false_sharp_joins": 0,
+      "tangent_jumps_deg": [],
+      "anchors": 8
+    },
+    {
+      "case": "positive_r3_GT_SDF_PRED_CP",
+      "radius": 3,
+      "inverse": false,
+      "variant": "GT_SDF_PRED_CP",
+      "false_sharp_joins": 2,
+      "tangent_jumps_deg": [
+        81.05331082558153,
+        79.7191611899508
+      ],
+      "anchors": 8
+    },
+    {
+      "case": "positive_r3_PRED_SDF_GT_CP",
+      "radius": 3,
+      "inverse": false,
+      "variant": "PRED_SDF_GT_CP",
+      "false_sharp_joins": 0,
+      "tangent_jumps_deg": [],
+      "anchors": 8
+    },
+    {
+      "case": "positive_r3_PRED_SDF_PRED_CP",
+      "radius": 3,
+      "inverse": false,
+      "variant": "PRED_SDF_PRED_CP",
+      "false_sharp_joins": 2,
+      "tangent_jumps_deg": [
+        84.46246836712707,
+        80.7285788562355
+      ],
+      "anchors": 8
+    },
+    {
+      "case": "positive_r6_GT_SDF_GT_CP",
+      "radius": 6,
+      "inverse": false,
+      "variant": "GT_SDF_GT_CP",
+      "false_sharp_joins": 0,
+      "tangent_jumps_deg": [],
+      "anchors": 8
+    },
+    {
+      "case": "positive_r6_GT_SDF_PRED_CP",
+      "radius": 6,
+      "inverse": false,
+      "variant": "GT_SDF_PRED_CP",
+      "false_sharp_joins": 0,
+      "tangent_jumps_deg": [],
+      "anchors": 8
+    },
+    {
+      "case": "positive_r6_PRED_SDF_GT_CP",
+      "radius": 6,
+      "inverse": false,
+      "variant": "PRED_SDF_GT_CP",
+      "false_sharp_joins": 1,
+      "tangent_jumps_deg": [
+        22.08018461174209
+      ],
+      "anchors": 9
+    },
+    {
+      "case": "positive_r6_PRED_SDF_PRED_CP",
+      "radius": 6,
+      "inverse": false,
+      "variant": "PRED_SDF_PRED_CP",
+      "false_sharp_joins": 1,
+      "tangent_jumps_deg": [
+        22.08018461174209
+      ],
+      "anchors": 9
+    },
+    {
+      "case": "positive_r12_GT_SDF_GT_CP",
+      "radius": 12,
+      "inverse": false,
+      "variant": "GT_SDF_GT_CP",
+      "false_sharp_joins": 0,
+      "tangent_jumps_deg": [],
+      "anchors": 8
+    },
+    {
+      "case": "positive_r12_GT_SDF_PRED_CP",
+      "radius": 12,
+      "inverse": false,
+      "variant": "GT_SDF_PRED_CP",
+      "false_sharp_joins": 0,
+      "tangent_jumps_deg": [],
+      "anchors": 8
+    },
+    {
+      "case": "positive_r12_PRED_SDF_GT_CP",
+      "radius": 12,
+      "inverse": false,
+      "variant": "PRED_SDF_GT_CP",
+      "false_sharp_joins": 0,
+      "tangent_jumps_deg": [],
+      "anchors": 10
+    },
+    {
+      "case": "positive_r12_PRED_SDF_PRED_CP",
+      "radius": 12,
+      "inverse": false,
+      "variant": "PRED_SDF_PRED_CP",
+      "false_sharp_joins": 0,
+      "tangent_jumps_deg": [],
+      "anchors": 10
+    },
+    {
+      "case": "inverse_r0_GT_SDF_GT_CP",
+      "radius": 0,
+      "inverse": true,
+      "variant": "GT_SDF_GT_CP",
+      "detected_sharp_joins": 4,
+      "tangent_jumps_deg": [
+        90.00260865000992,
+        89.99771278075563,
+        89.98592892066902,
+        90.01374964856545
+      ],
+      "anchors": 12
+    },
+    {
+      "case": "inverse_r0_GT_SDF_PRED_CP",
+      "radius": 0,
+      "inverse": true,
+      "variant": "GT_SDF_PRED_CP",
+      "detected_sharp_joins": 4,
+      "tangent_jumps_deg": [
+        90.00260865000992,
+        89.99771278075563,
+        89.98592892066902,
+        90.01374964856545
+      ],
+      "anchors": 12
+    },
+    {
+      "case": "inverse_r0_PRED_SDF_GT_CP",
+      "radius": 0,
+      "inverse": true,
+      "variant": "PRED_SDF_GT_CP",
+      "detected_sharp_joins": 4,
+      "tangent_jumps_deg": [
+        90.02244452155226,
+        89.92378633891603,
+        90.12563475796189,
+        89.92813438156983
+      ],
+      "anchors": 12
+    },
+    {
+      "case": "inverse_r0_PRED_SDF_PRED_CP",
+      "radius": 0,
+      "inverse": true,
+      "variant": "PRED_SDF_PRED_CP",
+      "detected_sharp_joins": 4,
+      "tangent_jumps_deg": [
+        90.02244452155226,
+        89.92378633891603,
+        90.12563475796189,
+        89.92813438156983
+      ],
+      "anchors": 12
+    },
+    {
+      "case": "inverse_r0.75_GT_SDF_GT_CP",
+      "radius": 0.75,
+      "inverse": true,
+      "variant": "GT_SDF_GT_CP",
+      "false_sharp_joins": 1,
+      "tangent_jumps_deg": [
+        89.92098563237846
+      ],
+      "anchors": 15
+    },
+    {
+      "case": "inverse_r0.75_GT_SDF_PRED_CP",
+      "radius": 0.75,
+      "inverse": true,
+      "variant": "GT_SDF_PRED_CP",
+      "false_sharp_joins": 4,
+      "tangent_jumps_deg": [
+        90.00360192052321,
+        89.9860407098606,
+        89.9884153512002,
+        90.02194201841598
+      ],
+      "anchors": 12
+    },
+    {
+      "case": "inverse_r0.75_PRED_SDF_GT_CP",
+      "radius": 0.75,
+      "inverse": true,
+      "variant": "PRED_SDF_GT_CP",
+      "false_sharp_joins": 2,
+      "tangent_jumps_deg": [
+        89.57581580504329,
+        54.03859592102044
+      ],
+      "anchors": 15
+    },
+    {
+      "case": "inverse_r0.75_PRED_SDF_PRED_CP",
+      "radius": 0.75,
+      "inverse": true,
+      "variant": "PRED_SDF_PRED_CP",
+      "false_sharp_joins": 4,
+      "tangent_jumps_deg": [
+        90.04345697752233,
+        89.92761924630588,
+        90.09553592865959,
+        89.93338784751222
+      ],
+      "anchors": 12
+    },
+    {
+      "case": "inverse_r1.5_GT_SDF_GT_CP",
+      "radius": 1.5,
+      "inverse": true,
+      "variant": "GT_SDF_GT_CP",
+      "false_sharp_joins": 0,
+      "tangent_jumps_deg": [],
+      "anchors": 16
+    },
+    {
+      "case": "inverse_r1.5_GT_SDF_PRED_CP",
+      "radius": 1.5,
+      "inverse": true,
+      "variant": "GT_SDF_PRED_CP",
+      "false_sharp_joins": 4,
+      "tangent_jumps_deg": [
+        89.98006131308139,
+        89.98899018509053,
+        90.00228002467284,
+        90.02866847715526
+      ],
+      "anchors": 12
+    },
+    {
+      "case": "inverse_r1.5_PRED_SDF_GT_CP",
+      "radius": 1.5,
+      "inverse": true,
+      "variant": "PRED_SDF_GT_CP",
+      "false_sharp_joins": 1,
+      "tangent_jumps_deg": [
+        28.326098712899988
+      ],
+      "anchors": 16
+    },
+    {
+      "case": "inverse_r1.5_PRED_SDF_PRED_CP",
+      "radius": 1.5,
+      "inverse": true,
+      "variant": "PRED_SDF_PRED_CP",
+      "false_sharp_joins": 4,
+      "tangent_jumps_deg": [
+        90.05882139859698,
+        89.90262370142118,
+        90.09636641496115,
+        89.9421884850207
+      ],
+      "anchors": 12
+    },
+    {
+      "case": "inverse_r3_GT_SDF_GT_CP",
+      "radius": 3,
+      "inverse": true,
+      "variant": "GT_SDF_GT_CP",
+      "false_sharp_joins": 0,
+      "tangent_jumps_deg": [],
+      "anchors": 16
+    },
+    {
+      "case": "inverse_r3_GT_SDF_PRED_CP",
+      "radius": 3,
+      "inverse": true,
+      "variant": "GT_SDF_PRED_CP",
+      "false_sharp_joins": 4,
+      "tangent_jumps_deg": [
+        89.88084668123162,
+        76.42005363996502,
+        81.57531405453524,
+        89.78576438241377
+      ],
+      "anchors": 14
+    },
+    {
+      "case": "inverse_r3_PRED_SDF_GT_CP",
+      "radius": 3,
+      "inverse": true,
+      "variant": "PRED_SDF_GT_CP",
+      "false_sharp_joins": 0,
+      "tangent_jumps_deg": [],
+      "anchors": 16
+    },
+    {
+      "case": "inverse_r3_PRED_SDF_PRED_CP",
+      "radius": 3,
+      "inverse": true,
+      "variant": "PRED_SDF_PRED_CP",
+      "false_sharp_joins": 4,
+      "tangent_jumps_deg": [
+        84.12156479545148,
+        81.69356953264494,
+        82.49492390627381,
+        75.83786052863304
+      ],
+      "anchors": 17
+    },
+    {
+      "case": "inverse_r6_GT_SDF_GT_CP",
+      "radius": 6,
+      "inverse": true,
+      "variant": "GT_SDF_GT_CP",
+      "false_sharp_joins": 0,
+      "tangent_jumps_deg": [],
+      "anchors": 16
+    },
+    {
+      "case": "inverse_r6_GT_SDF_PRED_CP",
+      "radius": 6,
+      "inverse": true,
+      "variant": "GT_SDF_PRED_CP",
+      "false_sharp_joins": 0,
+      "tangent_jumps_deg": [],
+      "anchors": 16
+    },
+    {
+      "case": "inverse_r6_PRED_SDF_GT_CP",
+      "radius": 6,
+      "inverse": true,
+      "variant": "PRED_SDF_GT_CP",
+      "false_sharp_joins": 0,
+      "tangent_jumps_deg": [],
+      "anchors": 16
+    },
+    {
+      "case": "inverse_r6_PRED_SDF_PRED_CP",
+      "radius": 6,
+      "inverse": true,
+      "variant": "PRED_SDF_PRED_CP",
+      "false_sharp_joins": 0,
+      "tangent_jumps_deg": [],
+      "anchors": 16
+    },
+    {
+      "case": "inverse_r12_GT_SDF_GT_CP",
+      "radius": 12,
+      "inverse": true,
+      "variant": "GT_SDF_GT_CP",
+      "false_sharp_joins": 0,
+      "tangent_jumps_deg": [],
+      "anchors": 16
+    },
+    {
+      "case": "inverse_r12_GT_SDF_PRED_CP",
+      "radius": 12,
+      "inverse": true,
+      "variant": "GT_SDF_PRED_CP",
+      "false_sharp_joins": 0,
+      "tangent_jumps_deg": [],
+      "anchors": 16
+    },
+    {
+      "case": "inverse_r12_PRED_SDF_GT_CP",
+      "radius": 12,
+      "inverse": true,
+      "variant": "PRED_SDF_GT_CP",
+      "false_sharp_joins": 0,
+      "tangent_jumps_deg": [],
+      "anchors": 16
+    },
+    {
+      "case": "inverse_r12_PRED_SDF_PRED_CP",
+      "radius": 12,
+      "inverse": true,
+      "variant": "PRED_SDF_PRED_CP",
+      "false_sharp_joins": 0,
+      "tangent_jumps_deg": [],
+      "anchors": 16
+    }
+  ],
+  "note": "Direct compact-curve fitter; production fallback is intentionally bypassed to expose errors."
+}

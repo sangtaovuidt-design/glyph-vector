@@ -1,0 +1,51 @@
+KET QUA QC LAI: CHUA DAT, CA V10 VA V12-EMBASSY
+
+Nguon: Gemini_Generated_Image_m8w7ckm8w7ckm8w7.tif (1582 x 672 px, 72 DPI).
+Phuong phap: render truc tiep SVG o muc phong lon; doi chieu anh goc;
+do do lech tiep tuyen tai diem noi tu toa do va tay nam Bezier.
+Khong thay doi model, tham so corner gating, hay file vector da giao.
+
+1. LONG CHU R - VUNG CAN CONG MUOT
+V10: diem noi phia duoi ben phai gay 54.4 do.
+V12: diem noi phia tren ben phai gay 46.1 do, phia duoi ben phai 49.3 do.
+V12: vai cong ben trong noi xuong chan R gay 50.8 do.
+Day la do doi huong tiep tuyen, khong phai goc trong cua ky tu.
+Vung nguon cho thay chuyen cong; cac nut nhon nay lam sai hinh dang.
+Anh: 01_FR_corners.png, 07_R_counter_closeup.png.
+
+2. CHU F - CANH THANG VA CAC GOC VUONG
+Nhung goc vuong chinh van con. Loi khong phai mat tat ca goc nhon.
+V10: canh ngang giua bi uon cong, chan chu co song va nut du.
+V12: canh duoi net ngang giua bi chia thanh hai L, gay 6.4 do;
+mot so canh ngang bi nghieng so voi anh goc.
+Anh: 01_FR_corners.png.
+
+3. NAP THUNG - GOC BO BI LAM NHON
+Ca V10 va V12 lam mat bo nho nhin thay o goc trong duoi-trai.
+Anh nguon la raster 72 DPI: khong ket luan ban kinh bo chinh xac duoi pixel.
+Tuy vay, bo nguon va dinh nhon o vector co khac biet nhin thay khi phong lon.
+Anh: 04_bin_lid.png, 08_lid_inner_rounding.png.
+
+4. CAC VUNG DA DOI CHIEU KHAC
+Dau mui ten: van nhon o ca hai ban.
+Dau nguoi hinh tron: ca hai ban khong co gay tiep tuyen tai 4 diem noi cubic.
+Goc lon cua khung FR: van bo; canh tren V12 co gon song.
+Goc hop: van nhon; V12 them cac diem gay 4.1/5.9 do tren canh thang.
+Anh: 02_arrow_tips.png, 03_rounded_tab.png, 05_box_corners.png, 06_round_head.png.
+
+5. VI SAO QC TRUOC CHUA DU
+IoU toan anh cao khong phan biet goc nhon dung voi goc bo dung.
+Giu so thanh phan/lo khong chung minh hinh hoc cuc bo dung.
+V12 khong vi pham rang buoc tam giac tay nam van co nut gay sai.
+Thong ke co cau: V10 co 24 vi pham tam giac tay nam theo bo audit V12;
+V12 co 0. Day la canh bao hinh hoc, khong phai so goc bo sai.
+
+6. TIEU CHI CHO LAN XUAT TIEP THEO
+Lap danh sach vi tri can nhon / can bo / can thang truoc khi chap nhan.
+Kiem tung chuyen cong bang tiep tuyen hai phia; khong tu dong lam muot
+tat ca nut vi se lam mat goc nhon dung.
+Giu bo nho o nap thung; khong collapse thanh dinh chi de giam diem neo.
+Kiem canh F va canh hop co that su thang, khong chi dem lenh L.
+Chi danh dau DAT sau khi doi chieu lai cac crop tren anh nguon.
+
+Can sua hinh hoc cuc bo truoc khi coi ban nay la vector da QC.

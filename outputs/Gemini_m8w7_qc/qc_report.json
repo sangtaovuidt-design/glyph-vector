@@ -1,0 +1,576 @@
+{
+  "V10": {
+    "structure": {
+      "M": 25,
+      "L": 134,
+      "C": 153,
+      "Z": 25,
+      "tri_v": 24,
+      "red_l": 3,
+      "ext_tot": 18,
+      "ext_hv": 3
+    },
+    "fr": [
+      {
+        "contour": 1,
+        "bbox_control_points": [
+          686.082388,
+          98.827865,
+          708.607244,
+          150.783575
+        ],
+        "junctions": [
+          {
+            "segment": 0,
+            "xy": [
+              692.645229,
+              149.671381
+            ],
+            "tangent_jump_deg": 80.52541386337707
+          },
+          {
+            "segment": 1,
+            "xy": [
+              692.572588,
+              126.276644
+            ],
+            "tangent_jump_deg": 93.09403280396869
+          },
+          {
+            "segment": 2,
+            "xy": [
+              708.056015,
+              126.26516
+            ],
+            "tangent_jump_deg": 85.99993177762677
+          },
+          {
+            "segment": 3,
+            "xy": [
+              707.656665,
+              120.368339
+            ],
+            "tangent_jump_deg": 79.81300180982478
+          },
+          {
+            "segment": 4,
+            "xy": [
+              692.692031,
+              120.283823
+            ],
+            "tangent_jump_deg": 91.722495325575
+          },
+          {
+            "segment": 5,
+            "xy": [
+              692.695536,
+              105.288608
+            ],
+            "tangent_jump_deg": 90.01461068627745
+          },
+          {
+            "segment": 6,
+            "xy": [
+              708.196435,
+              105.296184
+            ],
+            "tangent_jump_deg": 84.14176579717379
+          },
+          {
+            "segment": 7,
+            "xy": [
+              708.501701,
+              99.174135
+            ],
+            "tangent_jump_deg": 86.33375961829216
+          },
+          {
+            "segment": 8,
+            "xy": [
+              686.103529,
+              98.827865
+            ],
+            "tangent_jump_deg": 90.86192990257297
+          },
+          {
+            "segment": 9,
+            "xy": [
+              686.082388,
+              149.770328
+            ],
+            "tangent_jump_deg": 93.33162660394322
+          },
+          {
+            "segment": 10,
+            "xy": [
+              692.032524,
+              149.476967
+            ],
+            "tangent_jump_deg": 27.13548908461917
+          }
+        ]
+      },
+      {
+        "contour": 2,
+        "bbox_control_points": [
+          713.730036,
+          98.908737,
+          743.33337,
+          150.855304
+        ],
+        "junctions": [
+          {
+            "segment": 0,
+            "xy": [
+              740.591711,
+              149.846237
+            ],
+            "tangent_jump_deg": 93.47931619131538
+          },
+          {
+            "segment": 1,
+            "xy": [
+              740.330659,
+              147.983617
+            ],
+            "tangent_jump_deg": 3.334092671967124e-05
+          },
+          {
+            "segment": 2,
+            "xy": [
+              735.622005,
+              125.520025
+            ],
+            "tangent_jump_deg": 4.215601940843493e-05
+          },
+          {
+            "segment": 3,
+            "xy": [
+              734.65337,
+              124.298128
+            ],
+            "tangent_jump_deg": 98.93220126123808
+          },
+          {
+            "segment": 4,
+            "xy": [
+              730.163832,
+              98.942196
+            ],
+            "tangent_jump_deg": 1.2074182697257333e-06
+          },
+          {
+            "segment": 5,
+            "xy": [
+              714.060906,
+              98.908737
+            ],
+            "tangent_jump_deg": 88.40127156673441
+          },
+          {
+            "segment": 6,
+            "xy": [
+              713.730036,
+              109.941459
+            ],
+            "tangent_jump_deg": 1.9633202085260948
+          },
+          {
+            "segment": 7,
+            "xy": [
+              713.902612,
+              150.210877
+            ],
+            "tangent_jump_deg": 97.51702370852911
+          },
+          {
+            "segment": 8,
+            "xy": [
+              719.981297,
+              149.482516
+            ],
+            "tangent_jump_deg": 23.91211397465648
+          },
+          {
+            "segment": 9,
+            "xy": [
+              720.523625,
+              149.601623
+            ],
+            "tangent_jump_deg": 72.51502628372538
+          },
+          {
+            "segment": 10,
+            "xy": [
+              720.712418,
+              146.353839
+            ],
+            "tangent_jump_deg": 1.2074182697257333e-06
+          },
+          {
+            "segment": 11,
+            "xy": [
+              720.71163,
+              126.970919
+            ],
+            "tangent_jump_deg": 89.75493663229516
+          },
+          {
+            "segment": 12,
+            "xy": [
+              724.669688,
+              127.286795
+            ],
+            "tangent_jump_deg": 1.6221699278780337e-05
+          },
+          {
+            "segment": 13,
+            "xy": [
+              733.790993,
+              148.271293
+            ],
+            "tangent_jump_deg": 9.33467863089634e-05
+          },
+          {
+            "segment": 14,
+            "xy": [
+              734.06759,
+              149.577241
+            ],
+            "tangent_jump_deg": 77.94279962548401
+          },
+          {
+            "segment": 15,
+            "xy": [
+              740.108263,
+              149.505612
+            ],
+            "tangent_jump_deg": 31.298573712186865
+          }
+        ]
+      },
+      {
+        "contour": 7,
+        "bbox_control_points": [
+          720.667063,
+          102.733931,
+          736.340159,
+          121.622004
+        ],
+        "junctions": [
+          {
+            "segment": 0,
+            "xy": [
+              720.667063,
+              121.622004
+            ],
+            "tangent_jump_deg": 94.61766639700792
+          },
+          {
+            "segment": 1,
+            "xy": [
+              720.99766,
+              104.727308
+            ],
+            "tangent_jump_deg": 79.59068375351832
+          },
+          {
+            "segment": 2,
+            "xy": [
+              730.57606,
+              121.016527
+            ],
+            "tangent_jump_deg": 54.407734803280384
+          }
+        ]
+      }
+    ]
+  },
+  "V12": {
+    "structure": {
+      "M": 25,
+      "L": 150,
+      "C": 105,
+      "Z": 25,
+      "tri_v": 0,
+      "red_l": 1,
+      "ext_tot": 16,
+      "ext_hv": 14
+    },
+    "fr": [
+      {
+        "contour": 1,
+        "bbox_control_points": [
+          685.944092,
+          98.674115,
+          708.693576,
+          150.119944
+        ],
+        "junctions": [
+          {
+            "segment": 0,
+            "xy": [
+              692.519226,
+              126.218768
+            ],
+            "tangent_jump_deg": 92.35956096217322
+          },
+          {
+            "segment": 1,
+            "xy": [
+              703.929127,
+              126.622005
+            ],
+            "tangent_jump_deg": 6.382019733658751
+          },
+          {
+            "segment": 2,
+            "xy": [
+              708.089333,
+              126.304964
+            ],
+            "tangent_jump_deg": 88.38855202295805
+          },
+          {
+            "segment": 3,
+            "xy": [
+              707.801844,
+              120.312197
+            ],
+            "tangent_jump_deg": 86.93348096382591
+          },
+          {
+            "segment": 4,
+            "xy": [
+              692.549555,
+              120.227013
+            ],
+            "tangent_jump_deg": 89.8390173197154
+          },
+          {
+            "segment": 5,
+            "xy": [
+              692.591266,
+              105.197479
+            ],
+            "tangent_jump_deg": 90.7179978178831
+          },
+          {
+            "segment": 6,
+            "xy": [
+              708.071917,
+              105.434455
+            ],
+            "tangent_jump_deg": 79.2689425798032
+          },
+          {
+            "segment": 7,
+            "xy": [
+              708.538697,
+              99.138959
+            ],
+            "tangent_jump_deg": 84.64532647989954
+          },
+          {
+            "segment": 8,
+            "xy": [
+              685.944092,
+              98.674115
+            ],
+            "tangent_jump_deg": 91.34840368850897
+          },
+          {
+            "segment": 9,
+            "xy": [
+              686.095607,
+              149.796593
+            ],
+            "tangent_jump_deg": 87.00982664605726
+          },
+          {
+            "segment": 10,
+            "xy": [
+              692.659189,
+              150.119944
+            ],
+            "tangent_jump_deg": 93.15587740570112
+          }
+        ]
+      },
+      {
+        "contour": 2,
+        "bbox_control_points": [
+          713.837282,
+          98.854175,
+          740.809766,
+          150.160872
+        ],
+        "junctions": [
+          {
+            "segment": 0,
+            "xy": [
+              740.809766,
+              150.160872
+            ],
+            "tangent_jump_deg": 116.286309020111
+          },
+          {
+            "segment": 1,
+            "xy": [
+              739.564486,
+              140.352645
+            ],
+            "tangent_jump_deg": 0.0
+          },
+          {
+            "segment": 2,
+            "xy": [
+              734.28265,
+              124.403945
+            ],
+            "tangent_jump_deg": 113.72081747302168
+          },
+          {
+            "segment": 3,
+            "xy": [
+              740.25834,
+              111.719153
+            ],
+            "tangent_jump_deg": 0.0
+          },
+          {
+            "segment": 4,
+            "xy": [
+              730.296985,
+              98.974765
+            ],
+            "tangent_jump_deg": 0.4235024985604035
+          },
+          {
+            "segment": 5,
+            "xy": [
+              713.982625,
+              98.854175
+            ],
+            "tangent_jump_deg": 90.26104279268513
+          },
+          {
+            "segment": 6,
+            "xy": [
+              713.837282,
+              150.113151
+            ],
+            "tangent_jump_deg": 91.76560528903582
+          },
+          {
+            "segment": 7,
+            "xy": [
+              720.497083,
+              149.92676
+            ],
+            "tangent_jump_deg": 88.35989431865723
+          },
+          {
+            "segment": 8,
+            "xy": [
+              720.511941,
+              126.893797
+            ],
+            "tangent_jump_deg": 95.26846766823881
+          },
+          {
+            "segment": 9,
+            "xy": [
+              725.821387,
+              127.373691
+            ],
+            "tangent_jump_deg": 3.213865297598577e-05
+          },
+          {
+            "segment": 10,
+            "xy": [
+              731.007329,
+              128.449937
+            ],
+            "tangent_jump_deg": 50.84036048629153
+          },
+          {
+            "segment": 11,
+            "xy": [
+              733.923352,
+              149.581491
+            ],
+            "tangent_jump_deg": 67.59077083916672
+          }
+        ]
+      },
+      {
+        "contour": 7,
+        "bbox_control_points": [
+          720.504499,
+          104.668109,
+          733.226241,
+          121.683785
+        ],
+        "junctions": [
+          {
+            "segment": 0,
+            "xy": [
+              720.504499,
+              121.683785
+            ],
+            "tangent_jump_deg": 94.71877503223156
+          },
+          {
+            "segment": 1,
+            "xy": [
+              720.733185,
+              104.793623
+            ],
+            "tangent_jump_deg": 87.233332362754
+          },
+          {
+            "segment": 2,
+            "xy": [
+              731.462096,
+              105.733248
+            ],
+            "tangent_jump_deg": 46.14282452542316
+          },
+          {
+            "segment": 3,
+            "xy": [
+              733.226241,
+              112.937432
+            ],
+            "tangent_jump_deg": 0.0
+          },
+          {
+            "segment": 4,
+            "xy": [
+              730.648991,
+              120.984543
+            ],
+            "tangent_jump_deg": 49.30177652335706
+          }
+        ]
+      }
+    ]
+  },
+  "interpretation": {
+    "status": "FAIL: both exports need local geometric correction",
+    "source_limit": "72 DPI raster; subpixel fillet radii cannot be certified",
+    "findings": [
+      "V10 R counter lower-right has a 54.4 degree tangent discontinuity.",
+      "V12 R counter upper-right/lower-right have 46.1/49.3 degree tangent discontinuities.",
+      "V12 R inner shoulder has a 50.8 degree discontinuity on the curved transition.",
+      "V10 F crossbar uses bowed cubic segments and its foot has extra wavy curves.",
+      "V12 F crossbar lower edge has an extra 6.4 degree polyline kink.",
+      "Structural handle checks do not prove correct sharp-versus-rounded geometry.",
+      "Both versions sharpen the visibly rounded inside lower-left corner of the bin lid.",
+      "Arrow tips remain sharp in both versions; circular head joins have zero tangent jump in both.",
+      "Broad tab corners remain rounded; V12 introduces visible waviness in the tab top edge.",
+      "Box corners remain sharp, but V12 adds small 4.1/5.9 degree kinks along straight edges."
+    ]
+  }
+}
