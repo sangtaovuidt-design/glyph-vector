@@ -1,6 +1,24 @@
-# Glyph Vector (V4 → V12 + V12-CyrPack & V12-Embassy Dual-Head)
+# Glyph Vector (V4 → V13 GeoPrim)
 
 Neural SDF + Sharp-Corner probability (`GlyphBoundaryNetV10`, `432,058` parameters) raster-to-vector glyph outline recovery system, designed to produce clean Adobe Illustrator-ready Bézier curves (`SVG` & `PDF`) from crisp or soft/AI-upscaled/JPEG raster typography.
+
+## Latest: V13 GeoPrim (2026-12-05)
+
+The current V13 CLI uses `v13_multi/run_v13_geoprim/best.pt` with monochrome input cleanup, compact ellipse fitting, acute-tip/corner preservation, straight-span cleanup, and micro-topology rescue. The trained checkpoint is included.
+
+```bash
+python v13_multi/infer_v13.py path/to/input.tif --checkpoint v13_multi/run_v13_geoprim/best.pt --output out/result.svg
+```
+
+The CLI writes a crop SVG, full-page `_page.svg`, PNG preview, and JSON report. The CLI itself does not write a PDF. The [latest logo example](outputs/logo_v13/) also includes a vector PDF exported at the source image's 300 DPI, plus zoomed comparisons for corner and curve inspection.
+
+- Example: `logo.tif`, 5600 × 3325 px; **809 anchors**, **0 fallback regions**, IoU **0.99500**. Source and rendered vector have the same component/hole counts (21 / 3). This example is not a general benchmark or a claim that every corner is correct.
+- Geometry checks: `python v13_multi/test_v13_geometry.py`.
+- Training and evaluation discipline: [glyph-huan-luyen-hoc skill](.agents/skills/glyph-huan-luyen-hoc/SKILL.md), [lessons ledger](hoc_huan_luyen/so_bai_hoc.jsonl), and [locked failure cases](hoc_huan_luyen/ca_lam_sai.jsonl).
+- The audit records font overlap across training stages and regression on some older data. Interpret historical validation/test results below together with those audit reports. High IoU and zero handle violations do not certify that sharp and rounded corners match the source.
+- `v13_research/` contains experimental diagnostics and a rejected corner-head pilot; those pilot checkpoints are not the V13 GeoPrim model.
+
+---
 
 Supports:
 - **Latin & Vietnamese** (diacritics, italic shear, touching glyphs, multi-glyph strips) (`V5`, `V6`)

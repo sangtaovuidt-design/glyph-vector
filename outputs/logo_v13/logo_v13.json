@@ -1,0 +1,71 @@
+{
+  "neural_model_used": true,
+  "dual_head": true,
+  "revision": "v13-phase1-monochrome-ellipse-acute-rescue",
+  "checkpoint_used": "D:\\glyph_vector\\v13_multi\\run_v13_geoprim\\best.pt",
+  "epoch": 5,
+  "checkpoint_sha256": "2cbe0c052cd8a1c952706e2d7705846e1fc0f0121ada9bad1d812854b19269c3",
+  "input_sha256": "770c3400c50e69d697e4ab77092d14baf7a61eacf1fbc12552ad34c7d1ecb044",
+  "source": "logo.tif",
+  "input_profile": {
+    "profile": "CrispPrint",
+    "halo_ratio": 0.006733780880773362,
+    "laplacian_var": 56.58203125,
+    "min_stroke_px": 23.323807579381203
+  },
+  "regions_processed": 17,
+  "components_processed": 21,
+  "original_size": [
+    5600,
+    3325
+  ],
+  "closed_contours": 24,
+  "anchor_points": 809,
+  "cubic_segments": 645,
+  "line_segments": 164,
+  "ellipses_fitted_4c": 0,
+  "handle_triangle_violations": 0,
+  "extrema_total": 58,
+  "extrema_hv_aligned": 29,
+  "redundant_collinear_lines": 0,
+  "legacy_fallback_regions": 0,
+  "legacy_fallback_components": 0,
+  "optimizer": {
+    "tolerance": 0.25,
+    "smoothing": 0.8,
+    "corner_angle": 55
+  },
+  "quality_metrics": {
+    "iou": 0.9950005828282156,
+    "mean_boundary_distance_px": 0.2337616451378728,
+    "boundary_distance_p99_px": 1.0,
+    "input_topology": [
+      21,
+      3
+    ],
+    "vector_topology": [
+      21,
+      3
+    ]
+  },
+  "source_dpi": [
+    300.0,
+    300.0
+  ],
+  "page_size_mm": [
+    474.1333333333333,
+    281.51666666666665
+  ],
+  "device": "cuda",
+  "outputs": {
+    "page_svg": "D:\\glyph_vector\\outputs\\logo_v13\\logo_v13_page.svg",
+    "page_pdf": "D:\\glyph_vector\\outputs\\logo_v13\\logo_v13_page.pdf"
+  },
+  "inference_source_sha256": {
+    "infer_v13.py": "e5ab0429c6c157421db701c97465f8d5b4cbe6ac410e7094b56783e6c5712f29",
+    "exporter_v13.py": "e2e97bf758c0c6acdd80d78d35b9ded3fad17f2db9ec576c5b74924cbdf94239",
+    "compact_curves_v13.py": "2b5b17c1b21456c0a49e536f3010e542316fdf29e53288a2e7f72b301d166192",
+    "bezier_cleanup_v13.py": "d0cbaab9238e7071aabd9ddcdd0aa2542abb9df38223220e808c83f66ff14fb5",
+    "input_clean_v13.py": "5d637097ce914b85cd510cc01f917f39ceab6e99cf745477e28b03b2b90685bf"
+  }
+}
