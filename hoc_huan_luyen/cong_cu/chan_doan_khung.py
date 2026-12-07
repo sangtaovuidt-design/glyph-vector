@@ -11,7 +11,7 @@ Rồi đổi tọa độ về trang (dời/thu như exporter_v13 và infer_v13) 
 kèm kiểu nối (L-C, C-L, C-C, L-L).
 Dùng (env invsr_gpu):
   python hoc_huan_luyen/cong_cu/chan_doan_khung.py gemini_m8w7 moc=v12_multi/run_v12/best.pt
-  python hoc_huan_luyen/cong_cu/chan_doan_khung.py sdasdascx moc=v12_multi/run_v12/best.pt --cau-hinh-xuat v13_multi/export_config_noi_tron.json --json ra.json
+  python hoc_huan_luyen/cong_cu/chan_doan_khung.py sdasdascx moc=v12_multi/run_v12/best.pt --cau-hinh-xuat v6_multi/run_v6/export_config.json --json ra.json   (hậu xử lý cũ, không làm trơn)
 Ghi chú 07/12/2026: trên mốc v12, mọi điểm khựng FR (33) và SDASDASCX (105) đều thuộc tu_khop/tu_don, không cái nào ở
 điểm góc đã bắt; xem hoc_huan_luyen/bao_cao/noi_tron_2026-12-07.md.
 """
@@ -160,7 +160,8 @@ def main():
     ap.add_argument('ca')
     ap.add_argument('ckpt')
     ap.add_argument('--json', type=Path)
-    ap.add_argument('--cau-hinh-xuat', type=Path, help='file cấu hình xuất (mặc định v6_multi/run_v6/export_config.json)')
+    ap.add_argument('--cau-hinh-xuat', type=Path,
+                    help='file cấu hình xuất (mặc định như chay_ca_khoa: v13_multi/export_config_noi_tron.json)')
     a = ap.parse_args()
     import torch
     from PIL import Image

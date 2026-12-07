@@ -40,7 +40,8 @@ from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 Image.MAX_IMAGE_PIXELS = None
 NS = '{http://www.w3.org/2000/svg}'
 DEM = GOC / 'hoc_huan_luyen' / 'dem_ket_qua' / 'ca_khoa'
-CAU_HINH_XUAT = GOC / 'v6_multi' / 'run_v6' / 'export_config.json'  # đổi bằng --cau-hinh-xuat
+# mặc định = hậu xử lý đang dùng, như infer_v13.py (từ 07/12/2026: v6 + làm trơn điểm nối); đổi bằng --cau-hinh-xuat
+CAU_HINH_XUAT = GOC / 'v13_multi' / 'export_config_noi_tron.json'
 ANH_CHEP = GOC / 'hoc_huan_luyen' / 'ca_khoa_anh'  # bản chép ảnh nguồn (gitignore), phòng khi Downloads bị dọn
 
 for _s in (sys.stdout, sys.stderr):
@@ -251,7 +252,9 @@ def main():
     ap.add_argument('--ca', nargs='*', help='chỉ chạy các ca này (id trong ca_khoa.json)')
     ap.add_argument('--ra', type=Path, default=DEM / 'anh', help='thư mục ảnh so sánh')
     ap.add_argument('--json', type=Path)
-    ap.add_argument('--cau-hinh-xuat', type=Path, help='file cấu hình xuất thay cho v6_multi/run_v6/export_config.json')
+    ap.add_argument('--cau-hinh-xuat', type=Path,
+                    help='file cấu hình xuất (mặc định v13_multi/export_config_noi_tron.json; hậu xử lý cũ: '
+                         'v6_multi/run_v6/export_config.json)')
     a = ap.parse_args()
 
     cfg = json.loads((GOC / 'hoc_huan_luyen' / 'ca_khoa.json').read_text(encoding='utf-8'))

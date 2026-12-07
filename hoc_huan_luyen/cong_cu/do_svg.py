@@ -32,7 +32,9 @@ GOC = Path(__file__).resolve().parents[2]
 for _p in (GOC / '.claude' / 'skills' / 'glyph-huan-luyen-hoc' / 'scripts', GOC / 'v12_multi', GOC / 'v13_multi'):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
-CAU_HINH_XUAT = GOC / 'v6_multi' / 'run_v6' / 'export_config.json'  # như evaluate_v13.py
+# cấu hình xuất mặc định = hậu xử lý đang dùng, như infer_v13.py / evaluate_v13.py (từ 07/12/2026: v6 + làm trơn
+# điểm nối). Hậu xử lý cũ: --cau-hinh-xuat v6_multi/run_v6/export_config.json
+CAU_HINH_XUAT = GOC / 'v13_multi' / 'export_config_noi_tron.json'
 PHIEN_BAN_DO = 1  # tăng khi đổi cách đo từng mẫu trong _xu_ly (nằm trong khóa lưu đệm)
 TAP_MAC_DINH = ('v8', 'v9', 'v11_blur', 'v12', 'cyrpack_r2', 'embassy_r2', 'knockout_r2', 'negfonts_r2')
 LIEN_TUC = (('iou', +1), ('tb_px', -1), ('p99_px', -1))  # (chỉ số, chiều tốt: +1 cao là tốt, -1 thấp là tốt)
@@ -190,7 +192,8 @@ def main():
     ap.add_argument('--lam-moi', action='store_true')
     ap.add_argument('--json', type=Path)
     ap.add_argument('--cau-hinh-xuat', type=Path, default=CAU_HINH_XUAT,
-                    help='file cấu hình xuất cho các checkpoint (vd v13_multi/export_config_noi_tron.json)')
+                    help='file cấu hình xuất cho các checkpoint (mặc định v13_multi/export_config_noi_tron.json; '
+                         'hậu xử lý cũ: v6_multi/run_v6/export_config.json)')
     ap.add_argument('--cau-hinh-xuat-moc', type=Path,
                     help='file cấu hình xuất cho MỐC (mặc định như --cau-hinh-xuat). Đặt khác để so hai bộ hậu xử lý '
                          'trên cùng checkpoint, theo cặp nhãn')

@@ -110,7 +110,8 @@ def main(args):
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     bundle = torch.load(args.checkpoint, weights_only=True, map_location='cpu')
     model = load_v10_model(bundle, device=device)
-    config = json.loads(Path(r'D:\glyph_vector\v6_multi\run_v6\export_config.json').read_text(encoding='utf-8'))
+    config = json.loads(args.config.read_text(encoding='utf-8'))
+    print(f'V13 EVAL: cấu hình xuất {args.config}', flush=True)
 
     v12_root = Path(__file__).resolve().parent.parent / 'v12_multi'
     args.out.mkdir(parents=True, exist_ok=True)
@@ -128,6 +129,7 @@ def main(args):
     for tag in chosen:
         cache_p, split_name = all_specs[tag]
         report[tag] = eval_split(model, device, args.out, cache_p, config, split_name, args.workers, tag=tag)
+        report.setdefault('export_config', {})[tag] = str(args.config)
         summary_path.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
     print('ALL V13 EVAL DONE!', flush=True)
 
@@ -140,4 +142,6 @@ if __name__ == '__main__':
     parser.add_argument('--out', type=Path, default=root / 'run_v13_eval')
     parser.add_argument('--workers', type=int, default=6)
     parser.add_argument('--splits', nargs='*', default=None)
+    # cùng mặc định với infer_v13.py (v6 + làm trơn điểm nối, từ 07/12/2026); số cũ trong run_v13_eval đo bằng v6
+    parser.add_argument('--config', type=Path, default=root / 'export_config_noi_tron.json')
     main(parser.parse_args())

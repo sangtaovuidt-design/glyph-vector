@@ -127,7 +127,9 @@ if __name__ == '__main__':
     v12_root = root.parent / 'v12_multi'
     parser.add_argument('image', type=Path)
     parser.add_argument('--checkpoint', type=Path, default=root / 'run_v13_geoprim' / 'best.pt')
-    parser.add_argument('--config', type=Path, default=Path(r'D:\glyph_vector\v6_multi\run_v6\export_config.json'))
+    # Mặc định từ 07/12/2026: cấu hình v6 + làm trơn điểm nối (noi_tron_v13). Muốn hậu xử lý cũ:
+    # --config v6_multi/run_v6/export_config.json
+    parser.add_argument('--config', type=Path, default=root / 'export_config_noi_tron.json')
     parser.add_argument('--output', type=Path, default=Path('v13_prediction.svg'))
     parser.add_argument('--already-framed', action='store_true')
     args = parser.parse_args()
