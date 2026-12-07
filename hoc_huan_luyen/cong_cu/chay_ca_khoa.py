@@ -40,6 +40,7 @@ from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 Image.MAX_IMAGE_PIXELS = None
 NS = '{http://www.w3.org/2000/svg}'
 DEM = GOC / 'hoc_huan_luyen' / 'dem_ket_qua' / 'ca_khoa'
+CAU_HINH_XUAT = GOC / 'v6_multi' / 'run_v6' / 'export_config.json'  # đổi bằng --cau-hinh-xuat
 ANH_CHEP = GOC / 'hoc_huan_luyen' / 'ca_khoa_anh'  # bản chép ảnh nguồn (gitignore), phòng khi Downloads bị dọn
 
 for _s in (sys.stdout, sys.stderr):
@@ -70,7 +71,7 @@ def anh_nguon(ca):
     raise SystemExit(f"{ca['id']}: không tìm thấy ảnh đúng sha256 ({goc} hoặc {chep}).")
 
 
-def van_tay_hau_xu_ly():
+def van_tay_hau_xu_ly(cau_hinh=None):
     import infer_v13  # noqa: F401
     tep = set()
     for m in list(sys.modules.values()):
@@ -82,13 +83,13 @@ def van_tay_hau_xu_ly():
                 and 'cong_cu' not in p.parts:
             tep.add(p)
     h = hashlib.sha256()
-    for p in sorted(tep) + [GOC / 'v6_multi' / 'run_v6' / 'export_config.json']:
+    for p in sorted(tep) + [Path(cau_hinh or CAU_HINH_XUAT)]:
         h.update(p.name.encode())
         h.update(p.read_bytes())
     return h.hexdigest()[:12]
 
 
-def svg_tu_checkpoint(ten, ckpt, ca, anh, vt_hxl, cache_model):
+def svg_tu_checkpoint(ten, ckpt, ca, anh, vt_hxl, cache_model, cau_hinh=None):
     """Chạy infer_v13 (có đệm). Trả về (đường dẫn svg trang, info)."""
     sha_ck = _sha(ckpt)[:16]
     d = DEM / f'{sha_ck}_hxl{vt_hxl}'
@@ -101,7 +102,7 @@ def svg_tu_checkpoint(ten, ckpt, ca, anh, vt_hxl, cache_model):
     dev = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     if ckpt not in cache_model:
         cache_model[ckpt] = load_v10_model(torch.load(ckpt, weights_only=True, map_location='cpu'), device=dev)
-    config = json.loads((GOC / 'v6_multi' / 'run_v6' / 'export_config.json').read_text(encoding='utf-8'))
+    config = json.loads(Path(cau_hinh or CAU_HINH_XUAT).read_text(encoding='utf-8'))
     with Image.open(anh) as im:
         page_svg, _, info = vectorize_image_v13(cache_model[ckpt], dev, im, config)
     d.mkdir(parents=True, exist_ok=True)
@@ -244,17 +245,28 @@ def anh_so_sanh(ca, anh, ban, kq, ra):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--checkpoint', action='append', default=[], help='ten=duong_dan (lặp lại được)')
+    ap.add_argument('--checkpoint', action='append', default=[],
+                    help='ten=duong_dan hoặc ten=duong_dan@cau_hinh_xuat.json (lặp lại được)')
     ap.add_argument('--svg', action='append', default=[], help='ten=ca_id:duong_dan_svg_trang (SVG có sẵn, để đối chứng)')
     ap.add_argument('--ca', nargs='*', help='chỉ chạy các ca này (id trong ca_khoa.json)')
     ap.add_argument('--ra', type=Path, default=DEM / 'anh', help='thư mục ảnh so sánh')
     ap.add_argument('--json', type=Path)
+    ap.add_argument('--cau-hinh-xuat', type=Path, help='file cấu hình xuất thay cho v6_multi/run_v6/export_config.json')
     a = ap.parse_args()
 
     cfg = json.loads((GOC / 'hoc_huan_luyen' / 'ca_khoa.json').read_text(encoding='utf-8'))
     ng = cfg['nguong']
     ds_ca = [c for c in cfg['ca'] if not a.ca or c['id'] in a.ca]
-    vt_hxl = van_tay_hau_xu_ly() if a.checkpoint else None
+    ch_chung = CAU_HINH_XUAT
+    if a.cau_hinh_xuat:
+        ch_chung = a.cau_hinh_xuat if a.cau_hinh_xuat.is_absolute() else GOC / a.cau_hinh_xuat
+    ds_ck = []  # (tên, checkpoint, file cấu hình xuất, vân tay hậu xử lý); dạng ten=ckpt hoặc ten=ckpt@cau_hinh.json
+    for spec in a.checkpoint:
+        ten, _, p = spec.partition('=')
+        p, _, chp = p.partition('@')
+        chp = (Path(chp) if Path(chp).is_absolute() else GOC / chp) if chp else ch_chung
+        ds_ck.append((ten, GOC / p, chp, van_tay_hau_xu_ly(chp)))
+    vt_hxl = {t: v for t, _, _, v in ds_ck} or None
     svg_san = {}
     for spec in a.svg:
         ten, _, rest = spec.partition('=')
@@ -266,9 +278,8 @@ def main():
     for ca in ds_ca:
         anh = anh_nguon(ca)
         ban, kq, tong = [], {}, {}
-        for spec in a.checkpoint:
-            ten, _, p = spec.partition('=')
-            svg_p, info = svg_tu_checkpoint(ten, GOC / p, ca, anh, vt_hxl, cache_model)
+        for ten, ck, chp, vt in ds_ck:
+            svg_p, info = svg_tu_checkpoint(ten, ck, ca, anh, vt, cache_model, chp)
             ban.append((ten, svg_p, info))
         for ten, m in svg_san.items():
             if ca['id'] in m:

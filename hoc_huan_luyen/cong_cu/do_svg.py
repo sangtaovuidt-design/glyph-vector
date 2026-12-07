@@ -63,8 +63,8 @@ def _xu_ly(task):
             'diem_neo': int(info['anchor_points'])}
 
 
-def van_tay_hau_xu_ly():
-    """sha256 nội dung mọi file .py trong dự án mà exporter_v13 + metrics nạp, cộng export_config.json."""
+def van_tay_hau_xu_ly(cau_hinh_xuat=CAU_HINH_XUAT):
+    """sha256 nội dung mọi file .py trong dự án mà exporter_v13 + metrics nạp, cộng file cấu hình xuất."""
     import exporter_v13  # noqa: F401
     import metrics  # noqa: F401
     tep = set()
@@ -78,7 +78,7 @@ def van_tay_hau_xu_ly():
             tep.add(p)
     tep = sorted(tep)
     h = hashlib.sha256()
-    for p in tep + [CAU_HINH_XUAT]:
+    for p in tep + [Path(cau_hinh_xuat)]:
         h.update(p.name.encode())
         h.update(p.read_bytes())
     return h.hexdigest()[:12], [str(p.relative_to(GOC)) for p in tep]
@@ -189,6 +189,11 @@ def main():
     ap.add_argument('--luu-svg', action='store_true', help='lưu 24 SVG đầu mỗi tập vào dem_ket_qua/svg_mau để xem')
     ap.add_argument('--lam-moi', action='store_true')
     ap.add_argument('--json', type=Path)
+    ap.add_argument('--cau-hinh-xuat', type=Path, default=CAU_HINH_XUAT,
+                    help='file cấu hình xuất cho các checkpoint (vd v13_multi/export_config_noi_tron.json)')
+    ap.add_argument('--cau-hinh-xuat-moc', type=Path,
+                    help='file cấu hình xuất cho MỐC (mặc định như --cau-hinh-xuat). Đặt khác để so hai bộ hậu xử lý '
+                         'trên cùng checkpoint, theo cặp nhãn')
     a = ap.parse_args()
 
     import torch
@@ -201,12 +206,21 @@ def main():
     moc = GOC / (a.moc or cfg['moc_so_sanh']['checkpoint'])
     if not a.moc and sha256_file(moc) != cfg['moc_so_sanh']['sha256']:
         raise SystemExit(f'Mốc {moc} đã bị thay (BH-003).')
-    config = json.loads(CAU_HINH_XUAT.read_text(encoding='utf-8'))
-    vt_hxl, tep_hxl = van_tay_hau_xu_ly()
+    chx = a.cau_hinh_xuat if a.cau_hinh_xuat.is_absolute() else GOC / a.cau_hinh_xuat
+    chx_moc = a.cau_hinh_xuat_moc or chx
+    chx_moc = chx_moc if chx_moc.is_absolute() else GOC / chx_moc
+    config = json.loads(chx.read_text(encoding='utf-8'))
+    config_moc = json.loads(chx_moc.read_text(encoding='utf-8'))
+    vt_hxl, tep_hxl = van_tay_hau_xu_ly(chx)
+    vt_hxl_moc = van_tay_hau_xu_ly(chx_moc)[0]
+    if chx_moc != chx:
+        print(f'Mốc dùng cấu hình xuất {chx_moc} (hậu xử lý {vt_hxl_moc}); checkpoint dùng {chx}', flush=True)
     print(f'Mốc: {moc} | {device} | hậu xử lý {vt_hxl} ({len(tep_hxl)} file) | {a.so_nhan} nhãn mỗi tập', flush=True)
-    kq_moc = do_co_dem('moc', moc, bo_list, a.so_nhan, a.split, config, vt_hxl, a.workers, device, torch, a.lam_moi,
+    kq_moc = do_co_dem('moc', moc, bo_list, a.so_nhan, a.split, config_moc, vt_hxl_moc, a.workers, device, torch, a.lam_moi,
                        a.luu_svg)
-    bao_cao = {'moc': str(moc), 'hau_xu_ly': {'van_tay': vt_hxl, 'tep': tep_hxl}, 'so_nhan': a.so_nhan,
+    bao_cao = {'moc': str(moc), 'hau_xu_ly': {'van_tay': vt_hxl, 'tep': tep_hxl, 'cau_hinh_xuat': str(chx),
+                                             'van_tay_moc': vt_hxl_moc, 'cau_hinh_xuat_moc': str(chx_moc)},
+               'so_nhan': a.so_nhan,
                'split': a.split or 'theo cấu hình', 'checkpoint': {}}
     for spec in a.checkpoint:
         ten, _, p = spec.partition('=')

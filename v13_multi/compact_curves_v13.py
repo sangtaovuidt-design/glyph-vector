@@ -24,6 +24,7 @@ from compact_curves_v12 import (  # noqa: E402
     unit,
 )
 from smooth_join_fit_v6 import smooth_refit  # noqa: E402
+from noi_tron_v13 import lam_tron_noi  # noqa: E402
 
 
 KAPPA_CIRCLE = 4.0 * (math.sqrt(2.0) - 1.0) / 3.0  # 0.5522847498307936
@@ -377,7 +378,35 @@ def contour_segments_v13(
     cleanup_mode='full',
     cleanup_max_dev=0.24,
     scale_hint=1.0,
+    noi_tron=False,
+    noi_tron_gay_toi_da=30.0,
+    noi_tron_lech_he_so=1.0,
+    thong_ke=None,
 ):
+    """noi_tron: bật bước làm trơn điểm nối không phải góc (noi_tron_v13.lam_tron_noi), mặc định tắt."""
+    segs, diem_goc, is_ellipse = _contour_segments_v13_goc(
+        points, tolerance, smoothing, corner_angle, corner_prob, nms_map, out_w, out_h, cleanup_mode, cleanup_max_dev,
+        scale_hint,
+    )
+    if not noi_tron or is_ellipse or not segs or len(segs) < 2:
+        return segs
+    lech = max(float(tolerance), float(cleanup_max_dev or 0.24)) * float(noi_tron_lech_he_so)
+    xs_tai = None
+    if corner_prob is not None:
+        def xs_tai(x, y):
+            return _sample_prob_and_nms(corner_prob, nms_map, x, y, out_w, out_h, radius=2)[0]
+    segs, tk = lam_tron_noi(segs, diem_goc, lech_toi_da=lech, gay_toi_da=noi_tron_gay_toi_da, xs_tai=xs_tai)
+    if thong_ke is not None:
+        for k, v in tk.items():
+            thong_ke[k] = thong_ke.get(k, 0) + v
+    return segs
+
+
+def _contour_segments_v13_goc(
+    points, tolerance, smoothing, corner_angle, corner_prob, nms_map, out_w, out_h, cleanup_mode, cleanup_max_dev,
+    scale_hint,
+):
+    """Thân cũ của contour_segments_v13 (không đổi gì). Trả (segments, điểm góc đã đặt, is_ellipse)."""
     if np.linalg.norm(points[0] - points[-1]) > 1e-9:
         points = np.vstack((points, points[0]))
     length = np.r_[0, np.cumsum(np.linalg.norm(np.diff(points, axis=0), axis=1))]
@@ -389,8 +418,10 @@ def contour_segments_v13(
 
     corners = detect_corners_v13(ring, delta, corner_angle, corner_prob=corner_prob, nms_map=nms_map, out_w=out_w, out_h=out_h)
     is_ellipse = False
+    diem_goc = []
     if len(corners) > 0:
         pieces_pts = unround_corner_points_poisson_v13(ring, corners, delta)
+        diem_goc = [np.asarray(p[0], dtype=float) for p in pieces_pts if len(p)]
         raw_segs = []
         for piece in pieces_pts:
             raw_segs.extend(split_straight_and_fit(piece, tolerance, smoothing, is_corner_bounded=True))
@@ -428,7 +459,7 @@ def contour_segments_v13(
             raw_segs = smooth_refit(result, ordered, closed=True)
 
     if cleanup_mode == 'off' or not raw_segs:
-        return raw_segs
+        return raw_segs, diem_goc, is_ellipse
     return cleanup_contour_v13(
         raw_segs,
         tolerance=tolerance,
@@ -436,7 +467,7 @@ def contour_segments_v13(
         full=(cleanup_mode == 'full'),
         preserve_ellipse=is_ellipse,
         scale_hint=scale_hint,
-    )
+    ), diem_goc, is_ellipse
 
 
 def field_to_svg_v13(
@@ -450,6 +481,9 @@ def field_to_svg_v13(
     cleanup_mode='full',
     cleanup_max_dev=0.24,
     scale_hint=1.0,
+    noi_tron=False,
+    noi_tron_gay_toi_da=30.0,
+    noi_tron_lech_he_so=1.0,
 ):
     field = np.asarray(field, dtype=float).squeeze()
     if field.ndim != 2 or not np.isfinite(field).all():
@@ -468,6 +502,7 @@ def field_to_svg_v13(
     commands = []
     cubic, lines, anchors, closed, ellipses_fitted = 0, 0, 0, 0, 0
     tri_violations, extrema_total, extrema_hv, redundant_lines = 0, 0, 0, 0
+    thong_ke_noi = {} if noi_tron else None
 
     for contour in contours:
         if len(contour) < 4:
@@ -488,6 +523,10 @@ def field_to_svg_v13(
             cleanup_mode=cleanup_mode,
             cleanup_max_dev=cleanup_max_dev,
             scale_hint=scale_hint,
+            noi_tron=noi_tron,
+            noi_tron_gay_toi_da=noi_tron_gay_toi_da,
+            noi_tron_lech_he_so=noi_tron_lech_he_so,
+            thong_ke=thong_ke_noi,
         )
         if not segments:
             continue
@@ -533,4 +572,5 @@ def field_to_svg_v13(
         'smoothing_arc_pixels': smoothing,
         'corner_angle_degrees': corner_angle,
         'optimizer': f'v13 ellipse-4c + acute-tip poisson + straight-run cleanup ({cleanup_mode})',
+        'noi_tron': thong_ke_noi,
     }

@@ -1,0 +1,8 @@
+{
+  "tolerance": 0.25,
+  "smoothing": 0.8,
+  "corner_angle": 55,
+  "noi_tron": true,
+  "noi_tron_gay_toi_da": 30.0,
+  "noi_tron_lech_he_so": 2.0
+}
