@@ -15,7 +15,7 @@ The CLI writes a crop SVG, full-page `_page.svg`, PNG preview, and JSON report. 
 - Example: `logo.tif`, 5600 × 3325 px; **809 anchors**, **0 fallback regions**, IoU **0.99500**. Source and rendered vector have the same component/hole counts (21 / 3). This example is not a general benchmark or a claim that every corner is correct.
 - Join smoothing (on by default since 2026-12-07; default `--config` is `v13_multi/export_config_noi_tron.json`): curve-to-curve and line-to-curve joins that are not detected corners and break by less than 30° are made tangent-continuous. Anchors are kept and the outline moves by a bounded amount. On three real locked cases this removed 39–67% of the small tangent breaks, including the kinks in the "R" of failure case CA-001. Measured on the same checkpoint across 8 validation sets, IoU changes by at most −0.0009. Small genuine notches of about 25° in script lettering may get rounded. For the previous behaviour, pass `--config v6_multi/run_v6/export_config.json`. Details: [report](hoc_huan_luyen/bao_cao/noi_tron_2026-12-07.md).
 - Geometry checks: `python v13_multi/test_v13_geometry.py` and `python -m pytest v13_multi/test_noi_tron_v13.py`.
-- The MCP server (`mcp_server/glyph_vector_mcp.py`) still runs the V10 pipeline (`infer_v10`, `v10_multi/run_v10/best.pt`) and does not include V13 post-processing or join smoothing.
+- Since 2026-12-07 the MCP server (`mcp_server/glyph_vector_mcp.py`) runs the same V13 pipeline as this CLI: GeoPrim checkpoint, V13 post-processing and join smoothing. The previous V10 pipeline is still available as `python v10_multi/infer_v10.py`.
 - Training and evaluation discipline: [glyph-huan-luyen-hoc skill](.agents/skills/glyph-huan-luyen-hoc/SKILL.md), [lessons ledger](hoc_huan_luyen/so_bai_hoc.jsonl), and [locked failure cases](hoc_huan_luyen/ca_lam_sai.jsonl).
 - The audit records font overlap across training stages and regression on some older data. Interpret historical validation/test results below together with those audit reports. High IoU and zero handle violations do not certify that sharp and rounded corners match the source.
 - `v13_research/` contains experimental diagnostics and a rejected corner-head pilot; those pilot checkpoints are not the V13 GeoPrim model.
@@ -152,11 +152,11 @@ A lightweight stdio **Model Context Protocol (MCP)** server is included at [`mcp
 
 ### Available MCP Tools
 1. **`vectorize_image(image_path, output_svg="", checkpoint="", config="", already_framed=False)`**
-   Runs cached V10 Dual-Head inference on a raster glyph image, generates `.svg` / `_page.svg` / `_page.pdf` / `.png` / `.json`, and automatically computes **IoU** and **mean boundary distance (px)** against the input raster.
+   Runs the cached V13 pipeline (same as `v13_multi/infer_v13.py`: GeoPrim checkpoint, V13 post-processing, join smoothing) on a raster glyph image, generates `_v13.svg` / `_page.svg` / `_page.pdf` / `.png` / `.json`, and automatically computes **IoU** and **mean boundary distance (px)** against the input raster. Pass `config="D:/glyph_vector/v6_multi/run_v6/export_config.json"` to turn join smoothing off.
 2. **`inspect_glyph_image(image_path)`**
-   Inspects image resolution, DPI metadata, ink coverage, estimated stroke width, and line-segmentation bounding boxes before vectorizing.
+   Inspects image resolution, DPI metadata, input profile, ink coverage, estimated stroke width, and the line regions the V13 pipeline will vectorize.
 3. **`get_model_info()`**
-   Reports loaded V10 checkpoint path, SHA-256, active device (`cuda`/`cpu`), parameter count (`432,058`), and export config.
+   Reports the pipeline (`v13`), loaded checkpoint path (default `v13_multi/run_v13_geoprim/best.pt`), SHA-256, active device (`cuda`/`cpu`), parameter count (`432,058`), and export config.
 
 ### Example MCP Client Config (`mcp_config.json` / `claude_desktop_config.json` / `.cursor/mcp.json`)
 Replace `/path/to/python` and `/path/to/glyph-vector` with your actual paths (on Windows, use forward slashes or escaped backslashes):

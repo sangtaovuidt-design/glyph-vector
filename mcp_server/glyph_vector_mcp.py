@@ -1,4 +1,12 @@
-"""Stdio MCP server exposing Glyph Vector V10 Dual-Head raster-to-vector tools."""
+"""Stdio MCP server exposing Glyph Vector V13 raster-to-vector tools.
+
+Pipeline (same as v13_multi/infer_v13.py, switched from V10 on 2026-12-07): GeoPrim checkpoint
+(v13_multi/run_v13_geoprim/best.pt, GlyphBoundaryNetV10 architecture), monochrome input cleanup, V13 post-processing
+(ellipse fit, acute-tip/corner preservation, straight-span cleanup, micro-topology rescue) and join smoothing
+(v13_multi/noi_tron_v13.py, enabled by v13_multi/export_config_noi_tron.json). Pass
+config="D:/glyph_vector/v6_multi/run_v6/export_config.json" to turn join smoothing off. The old V10 pipeline is still
+available from the command line: python v10_multi/infer_v10.py.
+"""
 import argparse
 import hashlib
 import io
@@ -20,14 +28,19 @@ from PIL import Image, ImageDraw, ImageOps
 Image.MAX_IMAGE_PIXELS = None
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-V10_DIR = REPO_ROOT / 'v10_multi'
-DEFAULT_CHECKPOINT = V10_DIR / 'run_v10' / 'best.pt'
-DEFAULT_CONFIG = REPO_ROOT / 'v6_multi' / 'run_v6' / 'export_config.json'
+V13_DIR = REPO_ROOT / 'v13_multi'
+V12_DIR = REPO_ROOT / 'v12_multi'
+PIPELINE = 'v13'
+DEFAULT_CHECKPOINT = V13_DIR / 'run_v13_geoprim' / 'best.pt'
+DEFAULT_CONFIG = V13_DIR / 'export_config_noi_tron.json'
 
-if str(V10_DIR) not in sys.path:
-    sys.path.insert(0, str(V10_DIR))
+# V13 modules import V12 helpers (metrics, model_v10, infer_v12) by bare name: keep v10_multi off sys.path so the
+# same-named V10 modules are never picked up.
+for _d in (V12_DIR, V13_DIR):
+    if str(_d) not in sys.path:
+        sys.path.insert(0, str(_d))
 
-import infer_v10  # noqa: E402
+import infer_v13  # noqa: E402
 import metrics  # noqa: E402
 from model_v10 import load_v10_model  # noqa: E402
 
@@ -83,12 +96,13 @@ def _compute_page_metrics(page_svg: str, gray_gt: Image.Image) -> dict:
 
 @mcp.tool()
 def get_model_info(checkpoint: str = '', config: str = '') -> dict:
-    """Return loaded GlyphBoundaryNet-v10 Dual-Head checkpoint info, device, parameter count, and export config."""
+    """Return the loaded checkpoint (GeoPrim by default), device, parameter count, pipeline and export config."""
     ckpt_p = _resolve_checkpoint(checkpoint)
     cfg_p = _resolve_config(config)
     _, device, bundle, sha, params = _get_model(ckpt_p)
     cfg = json.loads(cfg_p.read_text(encoding='utf-8'))
     return {
+        'pipeline': PIPELINE,
         'checkpoint': str(ckpt_p),
         'checkpoint_sha256': sha,
         'revision': bundle.get('revision'),
@@ -96,27 +110,32 @@ def get_model_info(checkpoint: str = '', config: str = '') -> dict:
         'parameters': params,
         'device': str(device),
         'cuda_available': bool(torch.cuda.is_available()),
+        'export_config_path': str(cfg_p),
         'export_config': cfg,
     }
 
 
 @mcp.tool()
 def inspect_glyph_image(image_path: str) -> dict:
-    """Inspect raster dimensions, DPI metadata, ink pixel coverage, stroke width estimate, and detected line regions."""
+    """Inspect raster dimensions, DPI metadata, input profile, ink pixel coverage, stroke width estimate, and the line
+    regions the V13 pipeline will vectorize (same cleanup and grouping as vectorize_image)."""
     src = Path(image_path).expanduser().resolve()
     if not src.is_file():
         raise FileNotFoundError(f'Image not found: {src}')
     with Image.open(src) as im:
         dpi = im.info.get('dpi') if hasattr(im, 'info') else None
         gray = _flatten_gray(im)
-    arr = np.asarray(gray)
-    _, mask, regions = infer_v10.group_page_lines(arr)
-    stroke_px = infer_v10.estimate_stroke_width(arr) if mask.any() else 0.0
+    raw_arr = np.asarray(gray)
+    input_meta = infer_v13.classify_input(raw_arr)
+    arr = infer_v13.clean_monochrome_array_v13(raw_arr)
+    _, mask, regions = infer_v13.adaptive_line_grouping(arr, input_meta['profile'])
+    stroke_px = infer_v13.estimate_stroke_width(arr) if mask.any() else 0.0
     return {
         'image_path': str(src),
         'width_px': int(gray.width),
         'height_px': int(gray.height),
         'dpi': [float(dpi[0]), float(dpi[1])] if (isinstance(dpi, tuple) and len(dpi) >= 2) else None,
+        'input_profile': input_meta,
         'dark_pixels_lt_200': int(mask.sum()),
         'estimated_stroke_width_px': round(float(stroke_px), 2),
         'regions_detected': len(regions),
@@ -132,7 +151,8 @@ def vectorize_image(
     config: str = '',
     already_framed: bool = False,
 ) -> dict:
-    """Vectorize a dark-on-light glyph image with V10 Dual-Head into SVG, Illustrator-ready PDF, PNG preview, and metrics JSON."""
+    """Vectorize a dark-on-light glyph image with the V13 pipeline (GeoPrim + V13 post-processing + join smoothing)
+    into SVG, Illustrator-ready PDF, PNG preview, and metrics JSON."""
     src = Path(image_path).expanduser().resolve()
     if not src.is_file():
         raise FileNotFoundError(f'Image not found: {src}')
@@ -142,7 +162,7 @@ def vectorize_image(
     model, device, bundle, sha, _ = _get_model(ckpt_p)
     cfg = json.loads(cfg_p.read_text(encoding='utf-8'))
 
-    out_svg_p = Path(output_svg).expanduser().resolve() if output_svg else src.with_name(f'{src.stem}_v10.svg')
+    out_svg_p = Path(output_svg).expanduser().resolve() if output_svg else src.with_name(f'{src.stem}_v13.svg')
     out_svg_p.parent.mkdir(parents=True, exist_ok=True)
     page_svg_p = out_svg_p.with_name(out_svg_p.stem + '_page.svg')
     page_pdf_p = out_svg_p.with_name(out_svg_p.stem + '_page.pdf')
@@ -152,7 +172,7 @@ def vectorize_image(
     with Image.open(src) as im:
         orig_dpi = im.info.get('dpi') if hasattr(im, 'info') else None
         gray_gt = _flatten_gray(im)
-        page_svg, crop_svg, info = infer_v10.vectorize_image(
+        page_svg, crop_svg, info = infer_v13.vectorize_image_v13(
             model, device, im, cfg, mode=('already_framed' if already_framed else 'auto')
         )
 
@@ -175,6 +195,8 @@ def vectorize_image(
 
     quality = _compute_page_metrics(page_svg, gray_gt)
     report = {
+        'pipeline': PIPELINE,
+        'export_config_path': str(cfg_p),
         'neural_model_used': True,
         'dual_head': True,
         'revision': bundle.get('revision'),
@@ -214,7 +236,7 @@ def _run_self_test():
 
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description='Glyph Vector V9 MCP Server')
+    parser = argparse.ArgumentParser(description='Glyph Vector V13 MCP Server')
     parser.add_argument('--self-test', action='store_true', help='Run offline smoke test and exit')
     args, _ = parser.parse_known_args()
     if args.self_test:
