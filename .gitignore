@@ -40,3 +40,5 @@ Thumbs.db
 
 # Lưu đệm kết quả của skill glyph-huan-luyen-hoc (tính lại được)
 hoc_huan_luyen/dem_ket_qua/
+# Kho font sao chép từ C:/Windows/Fonts (bản quyền, không đưa lên git); danh sách + sha256 nằm ở hoc_huan_luyen/so_font_tep.json
+hoc_huan_luyen/font_kho/

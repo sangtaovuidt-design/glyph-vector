@@ -51,11 +51,25 @@ Sổ nằm trong dự án (`hoc_huan_luyen/so_bai_hoc.jsonl`, `hoc_huan_luyen/ca
    python .claude/skills/glyph-huan-luyen-hoc/scripts/kiem_ro_ri_font.py --json hoc_huan_luyen/bao_cao/ro_ri_font.json
    ```
    - Script nạp mọi manifest và mọi `prepare_*.py` khai báo trong cấu hình. Thư viện vẽ bị thay bằng stub, nên không sinh ảnh nào.
-   - Nó so theo ba mức: cùng file, cùng họ font (đọc bảng name trong file font), cùng nhóm thiết kế (khai báo tay).
+   - Nó so theo ba mức: cùng file, cùng họ font (đọc bảng name trong file font), cùng nhóm thiết kế (lấy từ sổ font chung, rồi tới `nhom_thiet_ke` trong cấu hình).
    - Mức `nang`: cả hai phía đều là nguồn đang dùng hoặc đang thử nghiệm.
    - Mức `nhe`: một phía chỉ là nguồn tổ tiên (cache v7), hoặc chỉ trùng giữa val và test.
-   - Còn xung đột `nang` (mã thoát 1) thì **không sinh dữ liệu và không tin số val/test của bộ đó**. Sửa danh sách font, hoặc đưa vào sổ font chung (xem kế hoạch), rồi chạy lại.
+   - Có sổ font chung thì kiểm thêm ba loại lỗi (BH-013):
+     - `lech_so`: script đặt font vào phần khác với phần của nhóm trong sổ.
+     - `chua_xep`: script dùng font chưa có trong sổ.
+     - `bi_loc`: font có tên trong mã nguồn nhưng bị `_pick_existing` / `_resolve_fonts` lọc âm thầm.
+   - Còn lỗi `nang` hoặc `bi_loc` (mã thoát 1) thì **không sinh dữ liệu và không tin số val/test của bộ đó**. Sửa script cho khớp sổ, rồi chạy lại.
    - Script mới cần thêm vào mục `nguon_font` của cấu hình. Nếu không, nó nằm ngoài tầm kiểm.
+   - **Sổ font chung** gồm hai file:
+     - `hoc_huan_luyen/so_font.json`: người dùng sửa. Mỗi nhóm thiết kế thuộc đúng một phần, gộp cả bản Việt hóa (.Vn, UTM, VNI) và bản sao khác hãng (Bitstream BT).
+     - `hoc_huan_luyen/so_font_tep.json`: tự sinh, chứa từng file kèm sha256.
+
+     Các lệnh của `scripts/so_font.py`:
+     - `cap-nhat`: sinh lại `so_font_tep.json` sau khi sửa sổ.
+     - `dem`: số nhóm theo loại × phần. Val và test cần ít nhất 3 nhóm mỗi loại.
+     - `tra <tên>`: tra một font thuộc nhóm nào, phần nào.
+     - `chep`: chép font vào `hoc_huan_luyen/font_kho` (không đưa lên git).
+   - **Thêm hay xếp loại một nhóm font thì phải xem mặt chữ trước** (BH-014). Chạy `so_font.py mau --moi` hoặc `--ngo` để vẽ bảng mẫu. Tên font Việt hóa hay tên Bitstream thường không nói đúng thiết kế gốc. Ca còn ngờ thì hỏi người dùng.
 3. **Kiểm độ phủ của dữ liệu ôn lại (replay).** Mọi tập trong `bo_kiem_hoi_quy` đều phải còn trong replay của lần train sắp tới, hoặc có lý do rõ ràng để bỏ. Đây là gốc của chuyện quên ảnh mờ (BH-002).
 4. **Kiểm cấu hình train** theo `references/quy_tac_huan_luyen.md`:
    - mốc neo L2-SP cố định;
@@ -125,4 +139,5 @@ Kết luận nào chỉ dựa trên đọc code mà chưa đo thì nói rõ là 
 - `references/quy_tac_huan_luyen.md`: các quy tắc về dữ liệu, replay, mốc neo, cổng, chọn epoch, báo cáo, kèm lý do. Đọc trước khi viết hoặc sửa script train hay sinh dữ liệu.
 - `references/chan_doan_lam_sai.md`: cách tách lỗi SDF, corner và hậu xử lý; các công cụ có sẵn (`v13_research/diagnose_fr.py`, `oracle_probe.py`, `outputs/Gemini_m8w7_qc/qc_corners.py`). Đọc khi xử lý một ca làm sai.
 - `references/ke_hoach_2026-12.md`: kế hoạch sửa chi tiết đã thống nhất cho tuần 07–11/12/2026 (sổ font chung, sinh lại dữ liệu, train lại gộp, nghiệm thu). Đọc khi bắt đầu làm kế hoạch đó, và đánh dấu tiến độ vào đó.
-- `scripts/kiem_ro_ri_font.py`, `scripts/kiem_hoi_quy.py`, `scripts/so_bai_hoc.py`: chạy với `--help` để xem đủ tham số.
+- `scripts/kiem_ro_ri_font.py`, `scripts/so_font.py`, `scripts/kiem_hoi_quy.py`, `scripts/so_bai_hoc.py`: chạy với `--help` để xem đủ tham số.
+- `kiem_hoi_quy.py` dừng nếu sha256 của checkpoint mốc khác giá trị ghi trong `cau_hinh.json` (`moc_so_sanh.sha256`). Đây là cách chặn mốc trôi (BH-003).

@@ -99,6 +99,30 @@ def danh_gia_bo(model, device, cache, split, toi_da_nhan, batch, torch, F):
     return out
 
 
+def _nap_ckpt(path, torch):
+    ck = torch.load(path, weights_only=False, map_location='cpu')
+    sd = ck.get('state_dict') or ck.get('model') or ck if isinstance(ck, dict) else ck
+    return ck, sd
+
+
+def dau_van_tay_trong_so(path, torch):
+    """sha256 của riêng các tensor trọng số (bỏ metadata), để phát hiện hai file khác tên nhưng cùng trọng số."""
+    import hashlib
+    _, sd = _nap_ckpt(path, torch)
+    h = hashlib.sha256()
+    for k in sorted(sd):
+        v = sd[k]
+        if hasattr(v, 'detach'):
+            h.update(k.encode())
+            h.update(v.detach().cpu().contiguous().numpy().tobytes())
+    return h.hexdigest()[:16]
+
+
+def _epoch(path, torch):
+    ck, _ = _nap_ckpt(path, torch)
+    return ck.get('epoch') if isinstance(ck, dict) else None
+
+
 def ket_qua_co_dem(goc, cfg, ten_ckpt, ckpt_path, bo_list, toi_da_nhan, batch, device, torch, F, lam_moi):
     """Trả về {ten_bo: ket_qua}; dùng lại kết quả đã tính nếu checkpoint và cache không đổi."""
     sha = sha256_file(ckpt_path)[:16]
@@ -191,11 +215,31 @@ def main():
         raise SystemExit(f'Thiếu cache cho các tập: {thieu}')
 
     moc_path = goc / (args.moc or cfg['moc_so_sanh']['checkpoint'])
+    sha_ghi = cfg['moc_so_sanh'].get('sha256')
+    if not args.moc and sha_ghi:
+        sha_that = sha256_file(moc_path)
+        if sha_that != sha_ghi:
+            raise SystemExit(f'Mốc {moc_path} đã bị thay: sha256 {sha_that[:16]}… khác giá trị ghi trong '
+                             f'cau_hinh.json ({sha_ghi[:16]}…). Không so với mốc trôi (BH-003). '
+                             'Khôi phục file mốc, hoặc nếu cố ý đổi mốc thì sửa moc_so_sanh và ghi lý do.')
     print(f'Mốc: {moc_path}  | thiết bị: {device} | {len(bo_list)} tập', flush=True)
     ket_qua_moc = ket_qua_co_dem(goc, cfg, 'moc', moc_path, bo_list, args.toi_da_nhan, args.batch,
                                  device, torch, F, args.lam_moi)
 
     bao_cao = {'moc': str(moc_path), 'thiet_bi': str(device), 'toi_da_nhan': args.toi_da_nhan, 'checkpoint': {}}
+    # BH-015: file khác nhau (metadata khác) nhưng trọng số có thể y hệt, vd run_v11_blur/best.pt = v10 ở epoch 0.
+    van_tay = {'mốc': (dau_van_tay_trong_so(moc_path, torch), moc_path)}
+    for spec in args.checkpoint:
+        ten, _, p = spec.partition('=')
+        ckpt = goc / p if p else goc / ten
+        vt, ep = dau_van_tay_trong_so(ckpt, torch), _epoch(ckpt, torch)
+        for ten2, (vt2, p2) in van_tay.items():
+            if vt == vt2:
+                print(f'CẢNH BÁO: {ten} ({ckpt}) có trọng số Y HỆT {ten2} ({p2}). Số đo của hai bản sẽ trùng nhau. '
+                      'Thường do best.pt được lưu ở epoch 0 vì bộ chọn best không chấm trên tập mục tiêu.', flush=True)
+        if ep == 0:
+            print(f'CẢNH BÁO: {ten} được lưu ở epoch 0, có thể chưa học gì so với checkpoint xuất phát.', flush=True)
+        van_tay[ten] = (vt, ckpt)
     co_giam = False
     for spec in args.checkpoint:
         ten, _, p = spec.partition('=')

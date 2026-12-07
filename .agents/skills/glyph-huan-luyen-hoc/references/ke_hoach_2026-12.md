@@ -36,26 +36,30 @@ Một số mức tăng (cyrpack, negfonts, v12) có thể bị thổi phồng v�
 
 ## Thứ 2: mốc ban đầu và sổ font chung
 
-- [ ] **Commit trạng thái hiện tại.** Knockout, negfonts, V13, `v13_research` và skill này đều chưa được commit. Gắn nhãn "trước khi sửa".
-- [ ] **Ghi sha256** của `run_v12/best.pt` và `run_v12_negfonts/best.pt` vào `cau_hinh.json` (mục `moc_so_sanh`).
-- [ ] **Người dùng duyệt `nhom_thiet_ke`** trong `cau_hinh.json` (đang là đề xuất). Xem thêm các trường hợp còn ngờ:
+> **Tiến độ 07/12/2026.** Xong phần máy làm được. Còn chờ người dùng duyệt sổ font và quyết việc tải font OFL. Chi tiết ở `hoc_huan_luyen/bao_cao/so_font_de_xuat_2026-12-07.md`.
+> - GeoPrim so với v12 (`hoi_quy_2026-12-07_geoprim.json`): v11_blur giảm thật ở cả 3 chỉ số (mask −0.0068, thin −0.0192, corner −0.0219); v8 corner −0.0160. **Không đạt cổng.**
+> - Thống kê thiệt hại cả chuỗi (v10 → GeoPrim) để bàn giao: `hoc_huan_luyen/bao_cao/thong_ke_thiet_hai_2026-12-07.md`. Ảnh mờ hỏng từ bước embassy; góc trên v8 giảm thật từ bước knockout.
+
+- [x] **Commit trạng thái hiện tại.** Commit 558c9fa9, nhãn cục bộ `truoc-khi-sua-2026-12`.
+- [x] **Ghi sha256** của mốc v12, geoprim và negfonts vào `cau_hinh.json`. `kiem_hoi_quy.py` giờ dừng nếu mốc bị thay.
+- [ ] **Người dùng duyệt `nhom_thiet_ke`** (nay là các nhóm trong `hoc_huan_luyen/so_font.json`, mục nào có `ngo` là ca còn ngờ). Có bảng mẫu `so_font_mau_chu_2026-12-07.png`. Các trường hợp còn ngờ:
   - Arial với Helvetica/Swiss;
   - Century (Monotype) với UTM Centur với Century751;
   - các font UTM có phải bản Việt hóa của một font gốc khác không.
-- [ ] **Lập sổ font chung**, ví dụ `hoc_huan_luyen/so_font.json`. Mỗi font có: đường dẫn, sha256, họ (bảng name), nhóm thiết kế, phần (train/val/test), hệ chữ hỗ trợ, nguồn, loại. Gom từ:
+- [x] **Lập sổ font chung**: bản đề xuất `hoc_huan_luyen/so_font.json` (116 nhóm: 56 train, 29 val, 30 test, 1 không dùng) và `so_font_tep.json` (677 file kèm sha256). Lệnh: `so_font.py`. Gom từ:
   - manifest v7/v8;
   - 4 script v12 (negfonts, knockout, embassy, cyrpack);
   - `v13_research/smooth_data.py`.
 
   `kiem_ro_ri_font.py --liet-ke-ho` in sẵn họ của từng file.
-- [ ] **Quy tắc gán khi trùng:**
+- [x] **Quy tắc gán khi trùng** (đã áp vào sổ đề xuất; `prepare_geoprim_data.py` không dùng font):
   - Nhóm đang ở val/test của manifest v8 (dữ liệu cache v8/v9/v11/v12) giữ ở val/test: Georgia, Bodoni BT, UTM Centur, và các font val/test khác của v8. Gỡ chúng khỏi train của negfonts và embassy.
   - Các xung đột còn lại phải chọn một phía rồi thay font cho phía kia. Danh sách đầy đủ ở `hoc_huan_luyen/bao_cao/ro_ri_font.json`: Segoe UI, Calibri, Century Gothic, Artifakt Element, Montserrat, Futura BT, Swiss 721 (Cn, WGL4) / UTM Swiss / UTM Helve, Roboto Slab, Times New Roman, Segoe Script, UTM Edwardian, UTM Copperplate, Clarendon BT, GeoSlab703, Century751.
   - AlexBrush, Allura, Parisienne, Tangerine chỉ xung đột với cache v7 (mức nhẹ, qua tổ tiên; xem BH-010). Nên dọn nhưng không gấp.
   - `v13_research` cần val/test mới, vì Segoe UI và Calibri đã được train.
-- [ ] **Đếm font mỗi loại** trong val và test (tối thiểu khoảng 3 mỗi loại). Thiếu thì đề xuất tải font OFL. Hỏi người dùng trước khi tải.
-- [ ] **Chép font từ `C:\Windows\Fonts`** đang dùng vào một thư mục của dự án, kèm sha256. Không đưa lên git vì bản quyền.
-- [ ] **Mở rộng `kiem_ro_ri_font.py`** để đọc sổ font chung, báo lỗi khi script dùng font không có trong sổ.
+- [x] **Đếm font mỗi loại** (`so_font.py dem`). Đã bù từ font có sẵn trên máy. Còn thiếu: serif tương phản (val 2), slab (val 2, test 2). Nếu gộp siêu họ Century thì train serif tương phản chỉ còn Playfair. Chờ người dùng đồng ý tải font OFL.
+- [x] **Chép font** vào `hoc_huan_luyen/font_kho` (662 file, 692 MB, kiểm sha256 đủ 662, đã thêm vào `.gitignore`).
+- [x] **Mở rộng `kiem_ro_ri_font.py`** để đọc sổ: `lech_so`, `chua_xep`, `bi_loc`. Ngày 07/12 nó báo 19 nhóm xung đột nặng, 67 chỗ lệch sổ (danh sách việc của thứ 3) và 8 font negfonts bị lọc âm thầm.
 
 **Xong khi:** 0 xung đột nặng trên cấu hình mới và người dùng đã duyệt sổ font.
 

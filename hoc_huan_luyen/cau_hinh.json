@@ -38,7 +38,15 @@
 
   "moc_so_sanh": {
     "checkpoint": "v12_multi/run_v12/best.pt",
-    "ly_do": "Bản cuối trước khi bắt đầu quên ảnh mờ và trước khi font rò rỉ lọt vào train (đo ngày 05/12/2026)."
+    "sha256": "65317f97ea6931ae3842fb75c512f809e150dcae8f8819d39105d546e2987f79",
+    "ly_do": "Bản cuối trước khi bắt đầu quên ảnh mờ và trước khi font rò rỉ lọt vào train (đo ngày 05/12/2026).",
+    "dang_dung": {
+      "ghi_chu": "Checkpoint mặc định hiện tại của infer_v13/evaluate_v13 và các bản ngay trước nó, ghi lại để biết khi file bị ghi đè. Đo ngày 07/12/2026.",
+      "geoprim": {"checkpoint": "v13_multi/run_v13_geoprim/best.pt",
+                  "sha256": "2cbe0c052cd8a1c952706e2d7705846e1fc0f0121ada9bad1d812854b19269c3"},
+      "negfonts": {"checkpoint": "v12_multi/run_v12_negfonts/best.pt",
+                   "sha256": "3fbf205124d630b922a33adfc4bc54d5fa0ec7ad62c0fce71b886186b818df0b"}
+    }
   },
 
   "bo_kiem_hoi_quy": [
