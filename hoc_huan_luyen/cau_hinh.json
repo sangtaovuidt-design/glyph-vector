@@ -16,8 +16,7 @@
     {"ten": "knockout", "loai": "script", "file": "v12_multi/prepare_knockout_badge_data.py", "muc": "chinh",
      "bien": {"train": ["KNOCKOUT_TRAIN_FONTS"], "val": ["KNOCKOUT_VAL_FONTS"], "test": ["KNOCKOUT_TEST_FONTS"]}},
     {"ten": "embassy", "loai": "script", "file": "v12_multi/prepare_embassy_script_data.py", "muc": "chinh",
-     "bien": {"train": ["SCRIPT_TRAIN_FONTS", "MODERN_SERIF_TRAIN_FONTS", "SLAB_DISPLAY_TRAIN_FONTS"],
-              "val": ["SCRIPT_VAL_FONTS"], "test": ["SCRIPT_TEST_FONTS"]}},
+     "bien": {"train": ["EMBASSY_TRAIN_FONTS"], "val": ["EMBASSY_VAL_FONTS"], "test": ["EMBASSY_TEST_FONTS"]}},
     {"ten": "cyrpack", "loai": "script", "file": "v12_multi/prepare_cyrpack_data.py", "muc": "chinh",
      "bien": {"train": ["FONT_PAIRS_TRAIN"], "val": ["FONT_PAIRS_VAL"], "test": ["FONT_PAIRS_TEST"]}},
     {"ten": "v13_corner_pilot", "loai": "script", "file": "v13_research/smooth_data.py", "muc": "thu_nghiem",
@@ -57,7 +56,11 @@
     {"ten": "cyrpack",  "cache": "v12_multi/data_cache_cyrpack",     "split": "val"},
     {"ten": "embassy",  "cache": "v12_multi/data_cache_embassy",     "split": "val"},
     {"ten": "knockout", "cache": "v12_multi/data_cache_knockout",    "split": "val"},
-    {"ten": "negfonts", "cache": "v12_multi/data_cache_negfonts",    "split": "val"}
+    {"ten": "negfonts", "cache": "v12_multi/data_cache_negfonts",    "split": "val"},
+    {"ten": "cyrpack_r2", "cache": "v12_multi/data_cache_cyrpack_r2",     "split": "val"},
+    {"ten": "embassy_r2", "cache": "v12_multi/data_cache_embassy_r2",     "split": "val"},
+    {"ten": "knockout_r2", "cache": "v12_multi/data_cache_knockout_r2",    "split": "val"},
+    {"ten": "negfonts_r2", "cache": "v12_multi/data_cache_negfonts_r2",    "split": "val"}
   ],
 
   "nguong": {

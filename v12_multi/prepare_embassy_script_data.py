@@ -9,6 +9,7 @@ import argparse
 import json
 import math
 import random
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -27,55 +28,81 @@ from prepare_v12_data import (
 from v7_shaping import get_font_bundle, shape_text_runs
 
 WIN_FONTS = Path(r'C:\Windows\Fonts')
+V7_LATIN = Path(r'D:\glyph_vector\v7_fonts\latin_callig')
+V8_INST = Path(r'D:\glyph_vector\v8_fonts\instanced')
+OFL = Path(r'D:\glyph_vector\hoc_huan_luyen\font_ofl')
 
-SCRIPT_TRAIN_FONTS = [
-    ('Embassy BT.ttf', 'embassy_callig'),
-    ('UTM EdwardianKT.ttf', 'embassy_callig'),
-    ('UTM Scriptina KT.ttf', 'embassy_callig'),
-    ('UTM French Vanilla.ttf', 'embassy_callig'),
-    ('Kaufmann BT.ttf', 'embassy_callig'),
-    ('segoesc.ttf', 'embassy_callig'),
-    ('MTCORSVA.TTF', 'embassy_callig'),
-    ('hlscriptibk2.TTF', 'embassy_callig'),
-    ('VnCommercial-Script-Italic.TTF', 'embassy_callig'),
-    ('AnkeCalligraphthuphap.TTF', 'embassy_callig'),
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'hoc_huan_luyen' / 'cong_cu'))
+from font_tu_so import chia_font, ghi_meta_jsonl  # noqa: E402
+
+# MỘT danh sách font, không chia phần. Phần train/val/test do sổ font chung quyết (hoc_huan_luyen/so_font.json,
+# BH-001/BH-013); font thiếu hoặc không hợp lệ thì dừng (BH-006). Bản r2 (07/12/2026): bỏ UTM Centur
+# (khong_dung_cho_du_lieu_moi); Bodoni theo sổ về val; Clarendon/GeoSlab/EdwardianB/segoescb/.VnMonotype corsiva/
+# Century751 theo sổ về train; thêm font val/test để mỗi loại mẫu có ít nhất 3 nhóm.
+FONT_POOL = [
+    # Connecting calligraphy
+    (WIN_FONTS / 'Embassy BT.ttf', 'embassy_callig'),
+    (WIN_FONTS / 'UTM EdwardianKT.ttf', 'embassy_callig'),
+    (WIN_FONTS / 'UTM EdwardianB.ttf', 'embassy_callig'),
+    (WIN_FONTS / 'UTM Scriptina KT.ttf', 'embassy_callig'),
+    (WIN_FONTS / 'hlscriptibk2.TTF', 'embassy_callig'),
+    (WIN_FONTS / 'UTM French Vanilla.ttf', 'embassy_callig'),
+    (WIN_FONTS / 'Kaufmann BT.ttf', 'embassy_callig'),
+    (WIN_FONTS / 'segoesc.ttf', 'embassy_callig'),
+    (WIN_FONTS / 'segoescb.ttf', 'embassy_callig'),
+    (WIN_FONTS / 'MTCORSVA.TTF', 'embassy_callig'),
+    (WIN_FONTS / 'VnMonotype-corsiva-Italic.TTF', 'embassy_callig'),
+    (WIN_FONTS / 'VnCommercial-Script-Italic.TTF', 'embassy_callig'),
+    (WIN_FONTS / 'AnkeCalligraphthuphap.TTF', 'embassy_callig'),
+    (WIN_FONTS / 'UTM Silk Script.ttf', 'embassy_callig'),
+    (V7_LATIN / 'alexbrush/AlexBrush-Regular.ttf', 'embassy_callig'),
+    (V7_LATIN / 'allura/Allura-Regular.ttf', 'embassy_callig'),
+    (WIN_FONTS / 'UTM IsadoraR.ttf', 'embassy_callig'),
+    (WIN_FONTS / 'UTM Brushtip-C.ttf', 'embassy_callig'),
+    (V7_LATIN / 'marckscript/MarckScript-Regular.ttf', 'embassy_callig'),
+    (V7_LATIN / 'sacramento/Sacramento-Regular.ttf', 'embassy_callig'),
+    (WIN_FONTS / 'UTM Wedding K&T.ttf', 'embassy_callig'),
+    # High-contrast modern serif
+    (WIN_FONTS / 'Century751 No2 BT Bold.ttf', 'embassy_modern_serif'),
+    (WIN_FONTS / 'Century751 BT Roman.ttf', 'embassy_modern_serif'),
+    (V8_INST / 'playfairdisplay_PlayfairDisplay[wght]_w400.ttf', 'embassy_modern_serif'),
+    (V8_INST / 'playfairdisplay_PlayfairDisplay[wght]_w700.ttf', 'embassy_modern_serif'),
+    (OFL / 'prata' / 'Prata-Regular.ttf', 'embassy_modern_serif'),
+    (WIN_FONTS / 'Bodoni Bd BT Bold.ttf', 'embassy_modern_serif'),
+    (WIN_FONTS / 'Bodoni Bk BT Book.ttf', 'embassy_modern_serif'),
+    (WIN_FONTS / 'Bodoni Bk BT Book Italic.ttf', 'embassy_modern_serif'),
+    (WIN_FONTS / 'Bodoni Bd BT Bold Italic.ttf', 'embassy_modern_serif'),
+    (OFL / 'abrilfatface' / 'AbrilFatface-Regular.ttf', 'embassy_modern_serif'),
+    (OFL / 'dmserifdisplay' / 'DMSerifDisplay-Regular.ttf', 'embassy_modern_serif'),
+    (WIN_FONTS / 'CENTURY.TTF', 'embassy_modern_serif'),
+    (WIN_FONTS / 'UTM ClassizismAntiqua.ttf', 'embassy_modern_serif'),
+    (WIN_FONTS / 'DeVinne Txt BT.ttf', 'embassy_modern_serif'),
+    # Heavy slab / display
+    (WIN_FONTS / 'Clarendon BT Bold.ttf', 'embassy_slab_display'),
+    (WIN_FONTS / 'Clarendon Blk BT Black.ttf', 'embassy_slab_display'),
+    (WIN_FONTS / 'Clarendon BT Roman.ttf', 'embassy_slab_display'),
+    (WIN_FONTS / 'Clarendon Lt BT Light.ttf', 'embassy_slab_display'),
+    (WIN_FONTS / 'GeoSlab703 Md BT Bold.ttf', 'embassy_slab_display'),
+    (WIN_FONTS / 'GeoSlab703 Md BT Medium.ttf', 'embassy_slab_display'),
+    (WIN_FONTS / 'UTM Rockwell.ttf', 'embassy_slab_display'),
+    (WIN_FONTS / 'AlfaSlabOne-Regular.ttf', 'embassy_slab_display'),
+    (WIN_FONTS / 'RobotoSlab-Black.ttf', 'embassy_slab_display'),
+    (OFL / 'bitter' / 'instanced' / 'bitter_Bitter[wght]_w700.ttf', 'embassy_slab_display'),
+    (WIN_FONTS / 'Schadow BT Bold.ttf', 'embassy_slab_display'),
+    (WIN_FONTS / 'Bevan-Regular.ttf', 'embassy_slab_display'),
+    (OFL / 'arvo' / 'Arvo-Bold.ttf', 'embassy_slab_display'),
+    (WIN_FONTS / 'UTM Copperplate.ttf', 'embassy_slab_display'),
+    (WIN_FONTS / 'UTM CopperplateB.ttf', 'embassy_slab_display'),
+    (WIN_FONTS / 'News701 BT Bold.ttf', 'embassy_slab_display'),
+    (WIN_FONTS / 'News706 BT Bold.ttf', 'embassy_slab_display'),
+    (OFL / 'zillaslab' / 'ZillaSlab-Bold.ttf', 'embassy_slab_display'),
+    (WIN_FONTS / 'EngraversGothic BT.ttf', 'embassy_slab_display'),
 ]
 
-MODERN_SERIF_TRAIN_FONTS = [
-    ('Bodoni Bd BT Bold.ttf', 'embassy_modern_serif'),
-    ('Bodoni Bk BT Book.ttf', 'embassy_modern_serif'),
-    ('Century751 No2 BT Bold.ttf', 'embassy_modern_serif'),
-    ('UTM Centur.ttf', 'embassy_modern_serif'),
-    ('UTM CenturBold.ttf', 'embassy_modern_serif'),
-]
-
-SLAB_DISPLAY_TRAIN_FONTS = [
-    ('Clarendon BT Bold.ttf', 'embassy_slab_display'),
-    ('Clarendon Blk BT Black.ttf', 'embassy_slab_display'),
-    ('GeoSlab703 Md BT Bold.ttf', 'embassy_slab_display'),
-    ('UTM Rockwell.ttf', 'embassy_slab_display'),
-    ('AlfaSlabOne-Regular.ttf', 'embassy_slab_display'),
-    ('UTM CopperplateB.ttf', 'embassy_slab_display'),
-    ('RobotoSlab-Black.ttf', 'embassy_slab_display'),
-]
-
-SCRIPT_VAL_FONTS = [
-    ('UTM EdwardianB.ttf', 'embassy_callig'),
-    ('UTM Silk Script.ttf', 'embassy_callig'),
-    ('segoescb.ttf', 'embassy_callig'),
-    ('Bodoni Bk BT Book Italic.ttf', 'embassy_modern_serif'),
-    ('Clarendon BT Roman.ttf', 'embassy_slab_display'),
-    ('GeoSlab703 Md BT Medium.ttf', 'embassy_slab_display'),
-]
-
-SCRIPT_TEST_FONTS = [
-    ('UTM Brushtip-C.ttf', 'embassy_callig'),
-    ('VnMonotype-corsiva-Italic.TTF', 'embassy_callig'),
-    ('Bodoni Bd BT Bold Italic.ttf', 'embassy_modern_serif'),
-    ('Century751 BT Roman.ttf', 'embassy_modern_serif'),
-    ('Clarendon Lt BT Light.ttf', 'embassy_slab_display'),
-    ('UTM Copperplate.ttf', 'embassy_slab_display'),
-]
+CHIA_FONT = chia_font(FONT_POOL, nguon='embassy', so_nhom_toi_thieu={'val': 3, 'test': 3})
+EMBASSY_TRAIN_FONTS = CHIA_FONT.danh_sach('train')
+EMBASSY_VAL_FONTS = CHIA_FONT.danh_sach('val')
+EMBASSY_TEST_FONTS = CHIA_FONT.danh_sach('test')
 
 SCRIPT_WORDS = [
     'QTFsdsadsx', 'sdasdsadsx', 'adsasdad', 'Signature', 'Exquisite',
@@ -100,11 +127,12 @@ def _pick_modes(rng):
 
 
 def _resolve_fonts(spec_list):
+    """Font đã được sổ font kiểm ở chia_font; ở đây chỉ chặn file biến mất giữa chừng (không lọc âm thầm, BH-006)."""
     out = []
-    for fname, cat in spec_list:
-        p = WIN_FONTS / fname
-        if p.exists():
-            out.append((str(p), cat))
+    for fpath, cat in spec_list:
+        if not Path(fpath).exists():
+            raise FileNotFoundError(fpath)
+        out.append((str(fpath), cat))
     return out
 
 
@@ -166,7 +194,7 @@ def build_embassy_job(font_path, text, target_h, crop_mode, cat, seed):
             return []
         modes = _pick_modes(rng)
         xs = [degrade_v12(svg, cw, ch, m, rng, apply_dehalo=(i % 2 == 1))[:, y0:y0 + SIZE, x0:x0 + SIZE] for i, m in enumerate(modes)]
-        return [(xs, yw, cat)]
+        return [(xs, yw, cat, {'modes': modes})]
 
     # Framed glyph/flourish closeup
     fit_scale = min(1.0, (SIZE - 22.0) / bw, (SIZE - 22.0) / bh)
@@ -190,7 +218,7 @@ def build_embassy_job(font_path, text, target_h, crop_mode, cat, seed):
         return []
     modes = _pick_modes(rng)
     xs = [degrade_v12(svg, SIZE, SIZE, m, rng, apply_dehalo=(i % 2 == 1)) for i, m in enumerate(modes)]
-    return [(xs, yw, cat)]
+    return [(xs, yw, cat, {'modes': modes})]
 
 
 def _worker_embassy(job):
@@ -236,7 +264,7 @@ def generate_embassy_jobs(font_specs, count, seed):
 def save_qc(jobs, out_png: Path, max_samples=12):
     rows = []
     for job in jobs[:40]:
-        for xs, yw, cat in _worker_embassy(job):
+        for xs, yw, cat, _info in _worker_embassy(job):
             rows.append((xs[0], yw, cat))
             if len(rows) >= max_samples:
                 break
@@ -274,7 +302,7 @@ def materialize_embassy(out_dir: Path, split_name: str, jobs: list, workers: int
     t0 = time.monotonic()
     shard_dir = out_dir / f'_shards_{split_name}'
     shard_dir.mkdir(parents=True, exist_ok=True)
-    x_shards, yw_shards, idx_parts, cats_all = [], [], [], []
+    x_shards, yw_shards, idx_parts, cats_all, meta_all = [], [], [], [], []
     yw_cursor, shard_id, done, total_new = 0, 0, 0, 0
     c_x, c_yw, c_idx = [], [], []
 
@@ -297,16 +325,20 @@ def materialize_embassy(out_dir: Path, split_name: str, jobs: list, workers: int
         shard_id += 1
 
     with ProcessPoolExecutor(max_workers=workers, mp_context=mp.get_context('spawn')) as pool:
-        for items in pool.map(_worker_embassy, jobs, chunksize=8):
+        for job, items in zip(jobs, pool.map(_worker_embassy, jobs, chunksize=8)):
             done += 1
             if done % 500 == 0:
                 print(f'[{split_name}] processed {done}/{len(jobs)} jobs -> {total_new + len(c_x)} images', flush=True)
-            for xs, yw, cat in items:
+            for xs, yw, cat, info in items:
                 for xi in xs:
                     c_x.append(xi)
                     c_idx.append(yw_cursor)
                     cats_all.append(cat)
                 c_yw.append(yw)
+                fpath, txt, h, crop_mode, _cat, seed = job
+                meta_all.append({'i': yw_cursor, 'split': split_name, 'font': Path(fpath).name,
+                                 'nhom': CHIA_FONT.nhom_cua(fpath), 'cat': cat, 'text': txt,
+                                 'target_h': round(float(h), 1), 'crop_mode': crop_mode, 'seed': seed, **info})
                 yw_cursor += 1
             if len(c_x) >= 1200 or len(c_yw) >= 1000:
                 flush()
@@ -321,6 +353,7 @@ def materialize_embassy(out_dir: Path, split_name: str, jobs: list, workers: int
     all_idx = np.concatenate(idx_parts, axis=0)
     np.save(out_dir / f'{split_name}_indices.npy', all_idx)
     (out_dir / f'{split_name}_cats.json').write_text(json.dumps(cats_all), encoding='utf-8')
+    ghi_meta_jsonl(out_dir / f'{split_name}_meta.jsonl', meta_all[:int(n_yw)])
     cat_counts = {}
     for c in cats_all:
         cat_counts[c] = cat_counts.get(c, 0) + 1
@@ -332,25 +365,35 @@ def materialize_embassy(out_dir: Path, split_name: str, jobs: list, workers: int
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--qc-only', action='store_true')
-    parser.add_argument('--qc-out', type=Path, default=Path(r'D:\glyph_vector\v12_multi\data_cache_embassy\qc_embassy.png'))
+    parser.add_argument('--out', type=Path, default=Path(r'D:\glyph_vector\v12_multi\data_cache_embassy_r2'),
+                        help='thư mục ra; mặc định bản r2 (07/12/2026), không ghi đè cache cũ')
+    parser.add_argument('--qc-out', type=Path, default=None)
     parser.add_argument('--workers', type=int, default=12)
+    parser.add_argument('--thu', type=int, default=0, help='chạy thử: số job mỗi phần (0 = đủ số mặc định)')
     args = parser.parse_args()
 
-    out_dir = Path(r'D:\glyph_vector\v12_multi\data_cache_embassy')
+    out_dir = args.out
+    if (out_dir / 'prep_summary.json').exists() and not args.qc_only:
+        raise SystemExit(f'{out_dir} đã có dữ liệu (prep_summary.json). Không ghi đè; chọn --out khác.')
     out_dir.mkdir(parents=True, exist_ok=True)
+    CHIA_FONT.in_bang()
+    n_tr, n_va, n_te = (args.thu,) * 3 if args.thu else (2400, 300, 260)
 
-    # Weight connecting calligraphy ~55%, modern serif ~20%, heavy slab serif ~25%
-    train_specs = SCRIPT_TRAIN_FONTS * 2 + MODERN_SERIF_TRAIN_FONTS + SLAB_DISPLAY_TRAIN_FONTS
-    train_jobs = generate_embassy_jobs(train_specs, count=2400, seed=1281)
+    # Weight connecting calligraphy ~55%, modern serif ~20%, heavy slab serif ~25% (train), như bản cũ
+    callig = [f for f in EMBASSY_TRAIN_FONTS if f[1] == 'embassy_callig']
+    khac = [f for f in EMBASSY_TRAIN_FONTS if f[1] != 'embassy_callig']
+    train_specs = callig * 2 + khac
+    train_jobs = generate_embassy_jobs(train_specs, count=n_tr, seed=1281)
     if args.qc_only:
-        save_qc(train_jobs, args.qc_out, max_samples=12)
+        save_qc(train_jobs, args.qc_out or out_dir / 'qc_embassy.png', max_samples=12)
         return
 
-    val_jobs = generate_embassy_jobs(SCRIPT_VAL_FONTS, count=300, seed=1282)
-    test_jobs = generate_embassy_jobs(SCRIPT_TEST_FONTS, count=260, seed=1283)
+    val_jobs = generate_embassy_jobs(EMBASSY_VAL_FONTS, count=n_va, seed=1282)
+    test_jobs = generate_embassy_jobs(EMBASSY_TEST_FONTS, count=n_te, seed=1283)
     print(f'Planned Embassy/Script/Slab jobs -> train={len(train_jobs)}, val={len(val_jobs)}, test={len(test_jobs)}', flush=True)
 
     summary = {
+        'so_font': CHIA_FONT.meta_font(),
         'train': materialize_embassy(out_dir, 'train', train_jobs, workers=args.workers),
         'val': materialize_embassy(out_dir, 'val', val_jobs, workers=args.workers),
         'test': materialize_embassy(out_dir, 'test', test_jobs, workers=args.workers),

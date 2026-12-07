@@ -42,3 +42,10 @@ Thumbs.db
 hoc_huan_luyen/dem_ket_qua/
 # Kho font sao chép từ C:/Windows/Fonts (bản quyền, không đưa lên git); danh sách + sha256 nằm ở hoc_huan_luyen/so_font_tep.json
 hoc_huan_luyen/font_kho/
+# Font OFL tải từ Google Fonts (07/12/2026); tên file + sha256 nằm ở so_font_tep.json, bản sao trong font_kho
+hoc_huan_luyen/font_ofl/
+
+# Cache sinh lại theo sổ font chung (bản _r2, 07/12/2026) và thư mục chạy thử tạm
+**/data_cache_*_r2/
+v13_research/data_pilot_r2/
+_tam_thu_r2/

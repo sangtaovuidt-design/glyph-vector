@@ -1,7 +1,23 @@
 {
 "ghi_chu": "TỰ SINH bởi so_font.py cap-nhat từ so_font.json. Không sửa tay.",
-"phien_ban_so": "2026-12-07a",
+"phien_ban_so": "2026-12-07c",
 "tep": [
+{
+"file": "AbrilFatface-Regular.ttf",
+"duong_dan": "D:/glyph_vector/hoc_huan_luyen/font_ofl/abrilfatface/AbrilFatface-Regular.ttf",
+"ho": "Abril Fatface",
+"nhom": "abril_fatface",
+"phan": "val",
+"sha256": "5971d4a3758a922a9fedc7f6fb825a96341a2e718c45a4b2c9a6b417c8c4dbe9",
+"kich_thuoc": 67364,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
 {
 "file": "AlexBrush-Regular.ttf",
 "duong_dan": "D:/glyph_vector/v7_fonts/latin_callig/alexbrush/AlexBrush-Regular.ttf",
@@ -106,358 +122,6 @@
 "phan": "train",
 "sha256": "87c52a20e01dc8220bdb7ddffe9319795865aea9409d86235204ba31bdb43969",
 "kich_thuoc": 42512,
-"he_chu": {
-"latin": true,
-"vi": false,
-"cyr": false,
-"cjk": false,
-"arap": false
-}
-},
-{
-"file": "arial.ttf",
-"duong_dan": "C:/Users/Admin/AppData/Local/Microsoft/Windows/Fonts/arial.ttf",
-"ho": "Arial",
-"nhom": "arial",
-"phan": "train",
-"sha256": "db480ed7497d281f7ba0da4f5af917199ccbdc4648f94e9b53e5163949aa57cf",
-"kich_thuoc": 766656,
-"he_chu": {
-"latin": true,
-"vi": true,
-"cyr": true,
-"cjk": false,
-"arap": true
-}
-},
-{
-"file": "arial.ttf",
-"duong_dan": "C:/Windows/Fonts/arial.ttf",
-"ho": "Arial",
-"nhom": "arial",
-"phan": "train",
-"sha256": "baa251526d6862712a58e613ef451d8a2b60482142ec6aab1d47fb8e23e21a7c",
-"kich_thuoc": 1045960,
-"he_chu": {
-"latin": true,
-"vi": true,
-"cyr": true,
-"cjk": false,
-"arap": true
-}
-},
-{
-"file": "arialbd.ttf",
-"duong_dan": "C:/Windows/Fonts/arialbd.ttf",
-"ho": "Arial",
-"nhom": "arial",
-"phan": "train",
-"sha256": "8df7a2c69fc4044835814899534e5fee6e72f78285b5a6dcb19531142b51d742",
-"kich_thuoc": 990208,
-"he_chu": {
-"latin": true,
-"vi": true,
-"cyr": true,
-"cjk": false,
-"arap": true
-}
-},
-{
-"file": "arialbi.ttf",
-"duong_dan": "C:/Windows/Fonts/arialbi.ttf",
-"ho": "Arial",
-"nhom": "arial",
-"phan": "train",
-"sha256": "94d0872622e6d592f01440b58dac8f5d7e010509bd76bb71cbed71fc5f4dc173",
-"kich_thuoc": 730804,
-"he_chu": {
-"latin": true,
-"vi": true,
-"cyr": true,
-"cjk": false,
-"arap": false
-}
-},
-{
-"file": "ariali.ttf",
-"duong_dan": "C:/Windows/Fonts/ariali.ttf",
-"ho": "Arial",
-"nhom": "arial",
-"phan": "train",
-"sha256": "090b89742910172c69e1fd3b1814ad4e482a1c712b87d24e96b377beaac3a6d1",
-"kich_thuoc": 727152,
-"he_chu": {
-"latin": true,
-"vi": true,
-"cyr": true,
-"cjk": false,
-"arap": false
-}
-},
-{
-"file": "ARIALN.TTF",
-"duong_dan": "C:/Windows/Fonts/ARIALN.TTF",
-"ho": "Arial",
-"nhom": "arial",
-"phan": "train",
-"sha256": "cad552553cf2a75afca01955751aaa115e2a64fd6c6eea42e1fbd236630b7e0a",
-"kich_thuoc": 175956,
-"he_chu": {
-"latin": true,
-"vi": false,
-"cyr": true,
-"cjk": false,
-"arap": false
-}
-},
-{
-"file": "ARIALNB.TTF",
-"duong_dan": "C:/Windows/Fonts/ARIALNB.TTF",
-"ho": "Arial",
-"nhom": "arial",
-"phan": "train",
-"sha256": "6c4a4b643461def5411e0217b74a625dcf2fb681252ef5da1db0af4eae80aa7e",
-"kich_thuoc": 180740,
-"he_chu": {
-"latin": true,
-"vi": false,
-"cyr": true,
-"cjk": false,
-"arap": false
-}
-},
-{
-"file": "ARIALNBI.TTF",
-"duong_dan": "C:/Windows/Fonts/ARIALNBI.TTF",
-"ho": "Arial",
-"nhom": "arial",
-"phan": "train",
-"sha256": "161b859efd20c69ddebb23012a49f4f2030d56a0c1b9bcfd4df753217ce3e358",
-"kich_thuoc": 180084,
-"he_chu": {
-"latin": true,
-"vi": false,
-"cyr": true,
-"cjk": false,
-"arap": false
-}
-},
-{
-"file": "ARIALNI.TTF",
-"duong_dan": "C:/Windows/Fonts/ARIALNI.TTF",
-"ho": "Arial",
-"nhom": "arial",
-"phan": "train",
-"sha256": "faf73aa7ce40b77ad19c09507a2263fe3f3ce9fa5642e8a1cd54fb3c9f52d599",
-"kich_thuoc": 181124,
-"he_chu": {
-"latin": true,
-"vi": false,
-"cyr": true,
-"cjk": false,
-"arap": false
-}
-},
-{
-"file": "ariblk.ttf",
-"duong_dan": "C:/Windows/Fonts/ariblk.ttf",
-"ho": "Arial",
-"nhom": "arial",
-"phan": "train",
-"sha256": "10df702864b1f89cb29ba0d6b97c04228338d16807e13e8d8c74b91aba5e5f23",
-"kich_thuoc": 167592,
-"he_chu": {
-"latin": true,
-"vi": false,
-"cyr": true,
-"cjk": false,
-"arap": false
-}
-},
-{
-"file": "VnArial-Bold-Italic.TTF",
-"duong_dan": "C:/Windows/Fonts/VnArial-Bold-Italic.TTF",
-"ho": ".VnArial",
-"nhom": "arial",
-"phan": "train",
-"sha256": "783075fe291ce005d2b68e6280013e68e8276334346809b7063efc4ffd4cd212",
-"kich_thuoc": 54028,
-"he_chu": {
-"latin": true,
-"vi": false,
-"cyr": false,
-"cjk": false,
-"arap": false
-}
-},
-{
-"file": "VnArial-Bold.TTF",
-"duong_dan": "C:/Windows/Fonts/VnArial-Bold.TTF",
-"ho": ".VnArial",
-"nhom": "arial",
-"phan": "train",
-"sha256": "ba844a66c7ef051580a0d66139e295def672e630e68664b9bb4977978d3dc411",
-"kich_thuoc": 46728,
-"he_chu": {
-"latin": true,
-"vi": false,
-"cyr": false,
-"cjk": false,
-"arap": false
-}
-},
-{
-"file": "VnArial-Italic.TTF",
-"duong_dan": "C:/Windows/Fonts/VnArial-Italic.TTF",
-"ho": ".VnArial",
-"nhom": "arial",
-"phan": "train",
-"sha256": "45238cdf0aacd5fe0fa38c892c8bc9831dbf2373f6833200e9a70fa9d91086d5",
-"kich_thuoc": 48212,
-"he_chu": {
-"latin": true,
-"vi": false,
-"cyr": false,
-"cjk": false,
-"arap": false
-}
-},
-{
-"file": "VnArial-Narrow-Bold.TTF",
-"duong_dan": "C:/Windows/Fonts/VnArial-Narrow-Bold.TTF",
-"ho": ".VnArial Narrow",
-"nhom": "arial",
-"phan": "train",
-"sha256": "ee960b1d325cf1b37e33e009ea586b7063053f240d96caef39acc80e2ab1eb1f",
-"kich_thuoc": 35200,
-"he_chu": {
-"latin": true,
-"vi": false,
-"cyr": false,
-"cjk": false,
-"arap": false
-}
-},
-{
-"file": "VnArial-Narrow-Italic.TTF",
-"duong_dan": "C:/Windows/Fonts/VnArial-Narrow-Italic.TTF",
-"ho": ".VnArial Narrow",
-"nhom": "arial",
-"phan": "train",
-"sha256": "8a6b299b3298d706bd96576cc35d08afdeb98170f2fd5d050495129e5bbcc5e5",
-"kich_thuoc": 39360,
-"he_chu": {
-"latin": true,
-"vi": false,
-"cyr": false,
-"cjk": false,
-"arap": false
-}
-},
-{
-"file": "VnArial-Narrow.TTF",
-"duong_dan": "C:/Windows/Fonts/VnArial-Narrow.TTF",
-"ho": ".VnArial Narrow",
-"nhom": "arial",
-"phan": "train",
-"sha256": "b1de5edbb581b041413d73d278ad0112124c2a0fd9301283728128689797ae12",
-"kich_thuoc": 51168,
-"he_chu": {
-"latin": true,
-"vi": false,
-"cyr": false,
-"cjk": false,
-"arap": false
-}
-},
-{
-"file": "VnArial-NarrowH.TTF",
-"duong_dan": "C:/Windows/Fonts/VnArial-NarrowH.TTF",
-"ho": ".VnArial NarrowH",
-"nhom": "arial",
-"phan": "train",
-"sha256": "a5c14c9a181062874beee1bc611dff52f4c465bb3ffe7af96eca8bd5d222f263",
-"kich_thuoc": 36016,
-"he_chu": {
-"latin": true,
-"vi": false,
-"cyr": false,
-"cjk": false,
-"arap": false
-}
-},
-{
-"file": "VnArial.TTF",
-"duong_dan": "C:/Windows/Fonts/VnArial.TTF",
-"ho": ".VnArial",
-"nhom": "arial",
-"phan": "train",
-"sha256": "88a1e9feef2361eeaabadcd3028229f24439128fc4d6ec8066d26a9013fc1b39",
-"kich_thuoc": 47992,
-"he_chu": {
-"latin": true,
-"vi": false,
-"cyr": false,
-"cjk": false,
-"arap": false
-}
-},
-{
-"file": "VnArialH-Bold-Italic.TTF",
-"duong_dan": "C:/Windows/Fonts/VnArialH-Bold-Italic.TTF",
-"ho": ".VnArialH",
-"nhom": "arial",
-"phan": "train",
-"sha256": "5e4c3cb7cf414d762825da61ea26cad485abc370fa81a8a1cd61d9c9c120ffe7",
-"kich_thuoc": 35500,
-"he_chu": {
-"latin": true,
-"vi": false,
-"cyr": false,
-"cjk": false,
-"arap": false
-}
-},
-{
-"file": "VnArialH-Bold.TTF",
-"duong_dan": "C:/Windows/Fonts/VnArialH-Bold.TTF",
-"ho": ".VnArialH",
-"nhom": "arial",
-"phan": "train",
-"sha256": "c5bb800942e7612f135a29c8f409e9aee4af6ada484de202aac512f1b51bce14",
-"kich_thuoc": 43512,
-"he_chu": {
-"latin": true,
-"vi": false,
-"cyr": false,
-"cjk": false,
-"arap": false
-}
-},
-{
-"file": "VnArialH-Italic.TTF",
-"duong_dan": "C:/Windows/Fonts/VnArialH-Italic.TTF",
-"ho": ".VnArialH",
-"nhom": "arial",
-"phan": "train",
-"sha256": "9e035a10a460923a94c9d8a606ec51b6f1f6081c23c35ffea00f4e17e81057d1",
-"kich_thuoc": 44776,
-"he_chu": {
-"latin": true,
-"vi": false,
-"cyr": false,
-"cjk": false,
-"arap": false
-}
-},
-{
-"file": "VnArialH.TTF",
-"duong_dan": "C:/Windows/Fonts/VnArialH.TTF",
-"ho": ".VnArialH",
-"nhom": "arial",
-"phan": "train",
-"sha256": "bedac56a05b85927b74d2bb0848fb94d03524f2a07ad0996d4d496d017fe7185",
-"kich_thuoc": 42860,
 "he_chu": {
 "latin": true,
 "vi": false,
@@ -755,6 +419,262 @@
 }
 },
 {
+"file": "Arvo-Bold.ttf",
+"duong_dan": "D:/glyph_vector/hoc_huan_luyen/font_ofl/arvo/Arvo-Bold.ttf",
+"ho": "Arvo",
+"nhom": "arvo",
+"phan": "val",
+"sha256": "6239b2edee762db0ab99343137c9ba15ae81fc843da2e76a0a395781748cc21f",
+"kich_thuoc": 37652,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "Arvo-BoldItalic.ttf",
+"duong_dan": "D:/glyph_vector/hoc_huan_luyen/font_ofl/arvo/Arvo-BoldItalic.ttf",
+"ho": "Arvo",
+"nhom": "arvo",
+"phan": "val",
+"sha256": "fc29e57f5558873e41ca9ff9a9c77521565f12c6972756d0fbcc592e1f0f4edb",
+"kich_thuoc": 36872,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "Arvo-Italic.ttf",
+"duong_dan": "D:/glyph_vector/hoc_huan_luyen/font_ofl/arvo/Arvo-Italic.ttf",
+"ho": "Arvo",
+"nhom": "arvo",
+"phan": "val",
+"sha256": "a2eb63a0771b8d13d8e54bf650a02aef813eeaa2e10f6298358e6b15d26c6686",
+"kich_thuoc": 35156,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "Arvo-Regular.ttf",
+"duong_dan": "D:/glyph_vector/hoc_huan_luyen/font_ofl/arvo/Arvo-Regular.ttf",
+"ho": "Arvo",
+"nhom": "arvo",
+"phan": "val",
+"sha256": "f41bd41471ec2db7140351bdde614da5341524503598ff7fe79f3c89c13b605e",
+"kich_thuoc": 38780,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "UTM Avo.ttf",
+"duong_dan": "C:/Windows/Fonts/UTM Avo.ttf",
+"ho": "UTM Avo",
+"nhom": "avant_garde",
+"phan": "test",
+"sha256": "7b277458036e6680e115ee58317da527ed2319b1d2c65d7a71c01b320a2bbadc",
+"kich_thuoc": 39308,
+"he_chu": {
+"latin": true,
+"vi": true,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "UTM AvoBold.ttf",
+"duong_dan": "C:/Windows/Fonts/UTM AvoBold.ttf",
+"ho": "UTM Avo",
+"nhom": "avant_garde",
+"phan": "test",
+"sha256": "e43f88561ceb65fb298094c9ee36b8063c05ff0e7b61599ffc301a2042881583",
+"kich_thuoc": 39364,
+"he_chu": {
+"latin": true,
+"vi": true,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "UTM AvoBold_Italic.ttf",
+"duong_dan": "C:/Windows/Fonts/UTM AvoBold_Italic.ttf",
+"ho": "UTM Avo",
+"nhom": "avant_garde",
+"phan": "test",
+"sha256": "90c62d972586381590de253f4ff7b618ea7808a80605a00a1e394b6b586ab3ed",
+"kich_thuoc": 41260,
+"he_chu": {
+"latin": true,
+"vi": true,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "UTM AvoItalic.ttf",
+"duong_dan": "C:/Windows/Fonts/UTM AvoItalic.ttf",
+"ho": "UTM Avo",
+"nhom": "avant_garde",
+"phan": "test",
+"sha256": "751208bdc42e7935ce16ff025e947040f40fb23ed0394f124ad615ee82f6a7d5",
+"kich_thuoc": 41188,
+"he_chu": {
+"latin": true,
+"vi": true,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "VnAvant-Bold-Italic.TTF",
+"duong_dan": "C:/Windows/Fonts/VnAvant-Bold-Italic.TTF",
+"ho": ".VnAvant",
+"nhom": "avant_garde",
+"phan": "test",
+"sha256": "fbeb0efaaa1501a208ca0761a24c2902c17c9a7a2c595e4b9e4390acd0738c70",
+"kich_thuoc": 45384,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "VnAvant-Bold.TTF",
+"duong_dan": "C:/Windows/Fonts/VnAvant-Bold.TTF",
+"ho": ".VnAvant",
+"nhom": "avant_garde",
+"phan": "test",
+"sha256": "fb3448aabbf363ea59f6093452b34b97956bcf7f95a248a0d6a501d833f10d45",
+"kich_thuoc": 33688,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "VnAvant-Italic.TTF",
+"duong_dan": "C:/Windows/Fonts/VnAvant-Italic.TTF",
+"ho": ".VnAvant",
+"nhom": "avant_garde",
+"phan": "test",
+"sha256": "7628acedc32ca18e5c4d95bb69763424ec025e50202deef8961cc277ef973d01",
+"kich_thuoc": 38664,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "VnAvant.TTF",
+"duong_dan": "C:/Windows/Fonts/VnAvant.TTF",
+"ho": ".VnAvant",
+"nhom": "avant_garde",
+"phan": "test",
+"sha256": "fd30e0f04fdf248eda3b18b92c30745140c29095836baadc9e6a120b8585b08f",
+"kich_thuoc": 34688,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "VnAvantH-Bold-Italic.TTF",
+"duong_dan": "C:/Windows/Fonts/VnAvantH-Bold-Italic.TTF",
+"ho": ".VnAvantH",
+"nhom": "avant_garde",
+"phan": "test",
+"sha256": "7bf0f58013d119ce8f85aed6ede2d082bdad77366a7795c3044341907ae30e8f",
+"kich_thuoc": 35496,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "VnAvantH-Bold.TTF",
+"duong_dan": "C:/Windows/Fonts/VnAvantH-Bold.TTF",
+"ho": ".VnAvantH",
+"nhom": "avant_garde",
+"phan": "test",
+"sha256": "fa05a1097f4107547b5b14a1ddcc738804ad748bc80f470a25c5946c89da3588",
+"kich_thuoc": 33316,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "VnAvantH-Italic.TTF",
+"duong_dan": "C:/Windows/Fonts/VnAvantH-Italic.TTF",
+"ho": ".VnAvantH",
+"nhom": "avant_garde",
+"phan": "test",
+"sha256": "2e44d1fc1bc607addc64a983027cd73e2a15c99a423bdf0d569d6bf6c5ed33d5",
+"kich_thuoc": 34668,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "VnAvantH.TTF",
+"duong_dan": "C:/Windows/Fonts/VnAvantH.TTF",
+"ho": ".VnAvantH",
+"nhom": "avant_garde",
+"phan": "test",
+"sha256": "37a1565186f9c9f827706eacd6a495ad4d3fe324b2ff3b9b40177eb3326c0549",
+"kich_thuoc": 31980,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
 "file": "bahnschrift.ttf",
 "duong_dan": "C:/Users/Admin/AppData/Local/Microsoft/Windows/Fonts/bahnschrift.ttf",
 "ho": "Bahnschrift",
@@ -862,6 +782,102 @@
 "latin": true,
 "vi": true,
 "cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "Bitter-Italic[wght].ttf",
+"duong_dan": "D:/glyph_vector/hoc_huan_luyen/font_ofl/bitter/Bitter-Italic[wght].ttf",
+"ho": "Bitter",
+"nhom": "bitter",
+"phan": "train",
+"sha256": "5e6e0af503171c9d7b4be7a22c16f474d7a638cf83a80051d825bcc58d664bc3",
+"kich_thuoc": 317652,
+"he_chu": {
+"latin": true,
+"vi": true,
+"cyr": true,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "Bitter[wght].ttf",
+"duong_dan": "D:/glyph_vector/hoc_huan_luyen/font_ofl/bitter/Bitter[wght].ttf",
+"ho": "Bitter",
+"nhom": "bitter",
+"phan": "train",
+"sha256": "ef2b9a711fb02f1e5823b34da1b7450e0fc76793b7d733a8b41006e24916d4a7",
+"kich_thuoc": 328636,
+"he_chu": {
+"latin": true,
+"vi": true,
+"cyr": true,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "bitter_Bitter-Italic[wght]_w400.ttf",
+"duong_dan": "D:/glyph_vector/hoc_huan_luyen/font_ofl/bitter/instanced/bitter_Bitter-Italic[wght]_w400.ttf",
+"ho": "Bitter",
+"nhom": "bitter",
+"phan": "train",
+"sha256": "a05452d63de7b6c08dbf90257c932b83261c8bc568ba81a0bddbdbb41eee02cf",
+"kich_thuoc": 193700,
+"he_chu": {
+"latin": true,
+"vi": true,
+"cyr": true,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "bitter_Bitter-Italic[wght]_w700.ttf",
+"duong_dan": "D:/glyph_vector/hoc_huan_luyen/font_ofl/bitter/instanced/bitter_Bitter-Italic[wght]_w700.ttf",
+"ho": "Bitter",
+"nhom": "bitter",
+"phan": "train",
+"sha256": "167b540d469965b73b5c7e3bfc69964075dbe7a3bc22d1758e3c8ea58b1f0275",
+"kich_thuoc": 193612,
+"he_chu": {
+"latin": true,
+"vi": true,
+"cyr": true,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "bitter_Bitter[wght]_w400.ttf",
+"duong_dan": "D:/glyph_vector/hoc_huan_luyen/font_ofl/bitter/instanced/bitter_Bitter[wght]_w400.ttf",
+"ho": "Bitter",
+"nhom": "bitter",
+"phan": "train",
+"sha256": "bf3659f0e4458f8bf1fb2c4bd8ce2776d865b45f4cb6738a1c26e7bed2fd2fd3",
+"kich_thuoc": 201240,
+"he_chu": {
+"latin": true,
+"vi": true,
+"cyr": true,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "bitter_Bitter[wght]_w700.ttf",
+"duong_dan": "D:/glyph_vector/hoc_huan_luyen/font_ofl/bitter/instanced/bitter_Bitter[wght]_w700.ttf",
+"ho": "Bitter",
+"nhom": "bitter",
+"phan": "train",
+"sha256": "9b0c572a2c67705bb3442764d205624f1624c0650cd5e5377c0fa0dd7285da82",
+"kich_thuoc": 201500,
+"he_chu": {
+"latin": true,
+"vi": true,
+"cyr": true,
 "cjk": false,
 "arap": false
 }
@@ -1371,6 +1387,82 @@
 }
 },
 {
+"file": "CentSchbkCyrill BT Bold Italic.ttf",
+"duong_dan": "C:/Windows/Fonts/CentSchbkCyrill BT Bold Italic.ttf",
+"ho": "CentSchbkCyrill BT",
+"nhom": "century",
+"phan": "test",
+"sha256": "209dbbe57f292470d810e36dc1c02a30261c4bf962ddf3c0514600bb459329c9",
+"kich_thuoc": 65020,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": true,
+"cjk": false,
+"arap": false
+},
+"trung_noi_dung_voi": [
+"tt6807m_.ttf"
+]
+},
+{
+"file": "CentSchbkCyrill BT Bold.ttf",
+"duong_dan": "C:/Windows/Fonts/CentSchbkCyrill BT Bold.ttf",
+"ho": "CentSchbkCyrill BT",
+"nhom": "century",
+"phan": "test",
+"sha256": "267575778e05de8cce161b3bc954e01190f1d2a89152507277ae0e9b0684446b",
+"kich_thuoc": 61892,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": true,
+"cjk": false,
+"arap": false
+},
+"trung_noi_dung_voi": [
+"tt6806m_.ttf"
+]
+},
+{
+"file": "CentSchbkCyrill BT Italic.ttf",
+"duong_dan": "C:/Windows/Fonts/CentSchbkCyrill BT Italic.ttf",
+"ho": "CentSchbkCyrill BT",
+"nhom": "century",
+"phan": "test",
+"sha256": "d432d4c0f6f051f8abfe79c6a2602204fc791dc41e8eb9a21c86fa164c84ebba",
+"kich_thuoc": 63340,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": true,
+"cjk": false,
+"arap": false
+},
+"trung_noi_dung_voi": [
+"tt6805m_.ttf"
+]
+},
+{
+"file": "CentSchbkCyrill BT Roman.ttf",
+"duong_dan": "C:/Windows/Fonts/CentSchbkCyrill BT Roman.ttf",
+"ho": "CentSchbkCyrill BT",
+"nhom": "century",
+"phan": "test",
+"sha256": "fb4c52d6be5b6c903f2d709f289ca48a96504865003be0613f492a3aa3153ca5",
+"kich_thuoc": 61156,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": true,
+"cjk": false,
+"arap": false
+},
+"trung_noi_dung_voi": [
+"tt6804m_.ttf"
+]
+},
+{
 "file": "CENTURY.TTF",
 "duong_dan": "C:/Windows/Fonts/CENTURY.TTF",
 "ho": "Century",
@@ -1382,6 +1474,210 @@
 "latin": true,
 "vi": false,
 "cyr": true,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "tt6804m_.ttf",
+"duong_dan": "C:/Windows/Fonts/tt6804m_.ttf",
+"ho": "CentSchbkCyrill BT",
+"nhom": "century",
+"phan": "test",
+"sha256": "fb4c52d6be5b6c903f2d709f289ca48a96504865003be0613f492a3aa3153ca5",
+"kich_thuoc": 61156,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": true,
+"cjk": false,
+"arap": false
+},
+"trung_noi_dung_voi": [
+"CentSchbkCyrill BT Roman.ttf"
+]
+},
+{
+"file": "tt6805m_.ttf",
+"duong_dan": "C:/Windows/Fonts/tt6805m_.ttf",
+"ho": "CentSchbkCyrill BT",
+"nhom": "century",
+"phan": "test",
+"sha256": "d432d4c0f6f051f8abfe79c6a2602204fc791dc41e8eb9a21c86fa164c84ebba",
+"kich_thuoc": 63340,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": true,
+"cjk": false,
+"arap": false
+},
+"trung_noi_dung_voi": [
+"CentSchbkCyrill BT Italic.ttf"
+]
+},
+{
+"file": "tt6806m_.ttf",
+"duong_dan": "C:/Windows/Fonts/tt6806m_.ttf",
+"ho": "CentSchbkCyrill BT",
+"nhom": "century",
+"phan": "test",
+"sha256": "267575778e05de8cce161b3bc954e01190f1d2a89152507277ae0e9b0684446b",
+"kich_thuoc": 61892,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": true,
+"cjk": false,
+"arap": false
+},
+"trung_noi_dung_voi": [
+"CentSchbkCyrill BT Bold.ttf"
+]
+},
+{
+"file": "tt6807m_.ttf",
+"duong_dan": "C:/Windows/Fonts/tt6807m_.ttf",
+"ho": "CentSchbkCyrill BT",
+"nhom": "century",
+"phan": "test",
+"sha256": "209dbbe57f292470d810e36dc1c02a30261c4bf962ddf3c0514600bb459329c9",
+"kich_thuoc": 65020,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": true,
+"cjk": false,
+"arap": false
+},
+"trung_noi_dung_voi": [
+"CentSchbkCyrill BT Bold Italic.ttf"
+]
+},
+{
+"file": "VnCentury-Schoolbook-Bold-Italic.TTF",
+"duong_dan": "C:/Windows/Fonts/VnCentury-Schoolbook-Bold-Italic.TTF",
+"ho": ".VnCentury Schoolbook",
+"nhom": "century",
+"phan": "test",
+"sha256": "5d16c843c9f26036fbd1d93128f03d9361673439dba154ccf07e7b1a7f4e0442",
+"kich_thuoc": 47484,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "VnCentury-Schoolbook-Bold.TTF",
+"duong_dan": "C:/Windows/Fonts/VnCentury-Schoolbook-Bold.TTF",
+"ho": ".VnCentury Schoolbook",
+"nhom": "century",
+"phan": "test",
+"sha256": "6ed873a6d01082fd0396d2e1f2996a017d488c07c63759456b6a07f7d982b36b",
+"kich_thuoc": 47764,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "VnCentury-Schoolbook-Italic.TTF",
+"duong_dan": "C:/Windows/Fonts/VnCentury-Schoolbook-Italic.TTF",
+"ho": ".VnCentury Schoolbook",
+"nhom": "century",
+"phan": "test",
+"sha256": "6ea3dbe5b6003c9d15c4f2fbd5c90ff0cafc268bb27857a7cbb74101346a9ed5",
+"kich_thuoc": 55820,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "VnCentury-Schoolbook.TTF",
+"duong_dan": "C:/Windows/Fonts/VnCentury-Schoolbook.TTF",
+"ho": ".VnCentury Schoolbook",
+"nhom": "century",
+"phan": "test",
+"sha256": "328a8a5523dd2c456296607ca7e3b77918b514691106e8cad5349f8c969fc0e8",
+"kich_thuoc": 60648,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "VnCentury-SchoolbookH-Bold-Italic.TTF",
+"duong_dan": "C:/Windows/Fonts/VnCentury-SchoolbookH-Bold-Italic.TTF",
+"ho": ".VnCentury SchoolbookH",
+"nhom": "century",
+"phan": "test",
+"sha256": "9368af0e8c7ad5ff021fcabf471151bbff2fb32eee175b9014642c587fae8afe",
+"kich_thuoc": 50464,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "VnCentury-SchoolbookH-Bold.TTF",
+"duong_dan": "C:/Windows/Fonts/VnCentury-SchoolbookH-Bold.TTF",
+"ho": ".VnCentury SchoolbookH",
+"nhom": "century",
+"phan": "test",
+"sha256": "b071b181964ce017664eebe87c1629fea6702cd32f3388049ef7a20a75344693",
+"kich_thuoc": 48044,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "VnCentury-SchoolbookH-Italic.TTF",
+"duong_dan": "C:/Windows/Fonts/VnCentury-SchoolbookH-Italic.TTF",
+"ho": ".VnCentury SchoolbookH",
+"nhom": "century",
+"phan": "test",
+"sha256": "38b5d9e05384b7a8a7e6d3ca34b6280ef2ff6e3117dd2ef435f8f010d7d53a65",
+"kich_thuoc": 56988,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "VnCentury-SchoolbookH.TTF",
+"duong_dan": "C:/Windows/Fonts/VnCentury-SchoolbookH.TTF",
+"ho": ".VnCentury SchoolbookH",
+"nhom": "century",
+"phan": "test",
+"sha256": "38784b7fcca144bf0650c0d4cf16dc9b783663a8c0c58de04894f2f8811f0fea",
+"kich_thuoc": 50008,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
 "cjk": false,
 "arap": false
 }
@@ -1793,134 +2089,6 @@
 }
 },
 {
-"file": "VnAvant-Bold-Italic.TTF",
-"duong_dan": "C:/Windows/Fonts/VnAvant-Bold-Italic.TTF",
-"ho": ".VnAvant",
-"nhom": "century_gothic",
-"phan": "test",
-"sha256": "fbeb0efaaa1501a208ca0761a24c2902c17c9a7a2c595e4b9e4390acd0738c70",
-"kich_thuoc": 45384,
-"he_chu": {
-"latin": true,
-"vi": false,
-"cyr": false,
-"cjk": false,
-"arap": false
-}
-},
-{
-"file": "VnAvant-Bold.TTF",
-"duong_dan": "C:/Windows/Fonts/VnAvant-Bold.TTF",
-"ho": ".VnAvant",
-"nhom": "century_gothic",
-"phan": "test",
-"sha256": "fb3448aabbf363ea59f6093452b34b97956bcf7f95a248a0d6a501d833f10d45",
-"kich_thuoc": 33688,
-"he_chu": {
-"latin": true,
-"vi": false,
-"cyr": false,
-"cjk": false,
-"arap": false
-}
-},
-{
-"file": "VnAvant-Italic.TTF",
-"duong_dan": "C:/Windows/Fonts/VnAvant-Italic.TTF",
-"ho": ".VnAvant",
-"nhom": "century_gothic",
-"phan": "test",
-"sha256": "7628acedc32ca18e5c4d95bb69763424ec025e50202deef8961cc277ef973d01",
-"kich_thuoc": 38664,
-"he_chu": {
-"latin": true,
-"vi": false,
-"cyr": false,
-"cjk": false,
-"arap": false
-}
-},
-{
-"file": "VnAvant.TTF",
-"duong_dan": "C:/Windows/Fonts/VnAvant.TTF",
-"ho": ".VnAvant",
-"nhom": "century_gothic",
-"phan": "test",
-"sha256": "fd30e0f04fdf248eda3b18b92c30745140c29095836baadc9e6a120b8585b08f",
-"kich_thuoc": 34688,
-"he_chu": {
-"latin": true,
-"vi": false,
-"cyr": false,
-"cjk": false,
-"arap": false
-}
-},
-{
-"file": "VnAvantH-Bold-Italic.TTF",
-"duong_dan": "C:/Windows/Fonts/VnAvantH-Bold-Italic.TTF",
-"ho": ".VnAvantH",
-"nhom": "century_gothic",
-"phan": "test",
-"sha256": "7bf0f58013d119ce8f85aed6ede2d082bdad77366a7795c3044341907ae30e8f",
-"kich_thuoc": 35496,
-"he_chu": {
-"latin": true,
-"vi": false,
-"cyr": false,
-"cjk": false,
-"arap": false
-}
-},
-{
-"file": "VnAvantH-Bold.TTF",
-"duong_dan": "C:/Windows/Fonts/VnAvantH-Bold.TTF",
-"ho": ".VnAvantH",
-"nhom": "century_gothic",
-"phan": "test",
-"sha256": "fa05a1097f4107547b5b14a1ddcc738804ad748bc80f470a25c5946c89da3588",
-"kich_thuoc": 33316,
-"he_chu": {
-"latin": true,
-"vi": false,
-"cyr": false,
-"cjk": false,
-"arap": false
-}
-},
-{
-"file": "VnAvantH-Italic.TTF",
-"duong_dan": "C:/Windows/Fonts/VnAvantH-Italic.TTF",
-"ho": ".VnAvantH",
-"nhom": "century_gothic",
-"phan": "test",
-"sha256": "2e44d1fc1bc607addc64a983027cd73e2a15c99a423bdf0d569d6bf6c5ed33d5",
-"kich_thuoc": 34668,
-"he_chu": {
-"latin": true,
-"vi": false,
-"cyr": false,
-"cjk": false,
-"arap": false
-}
-},
-{
-"file": "VnAvantH.TTF",
-"duong_dan": "C:/Windows/Fonts/VnAvantH.TTF",
-"ho": ".VnAvantH",
-"nhom": "century_gothic",
-"phan": "test",
-"sha256": "37a1565186f9c9f827706eacd6a495ad4d3fe324b2ff3b9b40177eb3326c0549",
-"kich_thuoc": 31980,
-"he_chu": {
-"latin": true,
-"vi": false,
-"cyr": false,
-"cjk": false,
-"arap": false
-}
-},
-{
 "file": "Clarendon Blk BT Black.ttf",
 "duong_dan": "C:/Windows/Fonts/Clarendon Blk BT Black.ttf",
 "ho": "Clarendon Blk BT",
@@ -2233,44 +2401,6 @@
 }
 },
 {
-"file": "EngraversGothic BT.ttf",
-"duong_dan": "C:/Windows/Fonts/EngraversGothic BT.ttf",
-"ho": "EngraversGothic BT",
-"nhom": "copperplate",
-"phan": "test",
-"sha256": "a2d5dbd16f308d5cd97e3453f05cd755cebe87012fa90b7e1a5b6ad4f3dd529b",
-"kich_thuoc": 40360,
-"he_chu": {
-"latin": true,
-"vi": false,
-"cyr": false,
-"cjk": false,
-"arap": false
-},
-"trung_noi_dung_voi": [
-"tt0586m_.ttf"
-]
-},
-{
-"file": "tt0586m_.ttf",
-"duong_dan": "C:/Windows/Fonts/tt0586m_.ttf",
-"ho": "EngraversGothic BT",
-"nhom": "copperplate",
-"phan": "test",
-"sha256": "a2d5dbd16f308d5cd97e3453f05cd755cebe87012fa90b7e1a5b6ad4f3dd529b",
-"kich_thuoc": 40360,
-"he_chu": {
-"latin": true,
-"vi": false,
-"cyr": false,
-"cjk": false,
-"arap": false
-},
-"trung_noi_dung_voi": [
-"EngraversGothic BT.ttf"
-]
-},
-{
 "file": "UTM Copperplate.ttf",
 "duong_dan": "C:/Windows/Fonts/UTM Copperplate.ttf",
 "ho": "UTM Copperplate",
@@ -2533,6 +2663,38 @@
 ]
 },
 {
+"file": "DMSerifDisplay-Italic.ttf",
+"duong_dan": "D:/glyph_vector/hoc_huan_luyen/font_ofl/dmserifdisplay/DMSerifDisplay-Italic.ttf",
+"ho": "DM Serif Display",
+"nhom": "dm_serif_display",
+"phan": "val",
+"sha256": "df74c0ac387baeaeb0fe4f2324e1668e6a3ed8c09cd9796fe162c71753e19e45",
+"kich_thuoc": 71208,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "DMSerifDisplay-Regular.ttf",
+"duong_dan": "D:/glyph_vector/hoc_huan_luyen/font_ofl/dmserifdisplay/DMSerifDisplay-Regular.ttf",
+"ho": "DM Serif Display",
+"nhom": "dm_serif_display",
+"phan": "val",
+"sha256": "8cc3643535edf039aa5d95440a8542735e9197e4f4b8d9303e980fefbf5ab616",
+"kich_thuoc": 76580,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
 "file": "UTM EdwardianB.ttf",
 "duong_dan": "C:/Windows/Fonts/UTM EdwardianB.ttf",
 "ho": "UTM Edwardian",
@@ -2600,6 +2762,44 @@
 },
 "trung_noi_dung_voi": [
 "Embassy BT.ttf"
+]
+},
+{
+"file": "EngraversGothic BT.ttf",
+"duong_dan": "C:/Windows/Fonts/EngraversGothic BT.ttf",
+"ho": "EngraversGothic BT",
+"nhom": "engravers_gothic",
+"phan": "test",
+"sha256": "a2d5dbd16f308d5cd97e3453f05cd755cebe87012fa90b7e1a5b6ad4f3dd529b",
+"kich_thuoc": 40360,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+},
+"trung_noi_dung_voi": [
+"tt0586m_.ttf"
+]
+},
+{
+"file": "tt0586m_.ttf",
+"duong_dan": "C:/Windows/Fonts/tt0586m_.ttf",
+"ho": "EngraversGothic BT",
+"nhom": "engravers_gothic",
+"phan": "test",
+"sha256": "a2d5dbd16f308d5cd97e3453f05cd755cebe87012fa90b7e1a5b6ad4f3dd529b",
+"kich_thuoc": 40360,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+},
+"trung_noi_dung_voi": [
+"EngraversGothic BT.ttf"
 ]
 },
 {
@@ -7347,6 +7547,22 @@
 }
 },
 {
+"file": "Prata-Regular.ttf",
+"duong_dan": "D:/glyph_vector/hoc_huan_luyen/font_ofl/prata/Prata-Regular.ttf",
+"ho": "Prata",
+"nhom": "prata",
+"phan": "train",
+"sha256": "3b2b880737be3bda5f03554297b758516876157c88f9e3b3bae8fa1fc96a2c2c",
+"kich_thuoc": 101284,
+"he_chu": {
+"latin": true,
+"vi": true,
+"cyr": true,
+"cjk": false,
+"arap": false
+}
+},
+{
 "file": "ReemKufi[wght].ttf",
 "duong_dan": "D:/glyph_vector/v7_fonts/arabic/reemkufi/ReemKufi[wght].ttf",
 "ho": "Reem Kufi",
@@ -8153,6 +8369,166 @@
 "he_chu": {
 "latin": true,
 "vi": true,
+"cyr": true,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "arial.ttf",
+"duong_dan": "C:/Users/Admin/AppData/Local/Microsoft/Windows/Fonts/arial.ttf",
+"ho": "Arial",
+"nhom": "swiss721",
+"phan": "train",
+"sha256": "db480ed7497d281f7ba0da4f5af917199ccbdc4648f94e9b53e5163949aa57cf",
+"kich_thuoc": 766656,
+"he_chu": {
+"latin": true,
+"vi": true,
+"cyr": true,
+"cjk": false,
+"arap": true
+}
+},
+{
+"file": "arial.ttf",
+"duong_dan": "C:/Windows/Fonts/arial.ttf",
+"ho": "Arial",
+"nhom": "swiss721",
+"phan": "train",
+"sha256": "baa251526d6862712a58e613ef451d8a2b60482142ec6aab1d47fb8e23e21a7c",
+"kich_thuoc": 1045960,
+"he_chu": {
+"latin": true,
+"vi": true,
+"cyr": true,
+"cjk": false,
+"arap": true
+}
+},
+{
+"file": "arialbd.ttf",
+"duong_dan": "C:/Windows/Fonts/arialbd.ttf",
+"ho": "Arial",
+"nhom": "swiss721",
+"phan": "train",
+"sha256": "8df7a2c69fc4044835814899534e5fee6e72f78285b5a6dcb19531142b51d742",
+"kich_thuoc": 990208,
+"he_chu": {
+"latin": true,
+"vi": true,
+"cyr": true,
+"cjk": false,
+"arap": true
+}
+},
+{
+"file": "arialbi.ttf",
+"duong_dan": "C:/Windows/Fonts/arialbi.ttf",
+"ho": "Arial",
+"nhom": "swiss721",
+"phan": "train",
+"sha256": "94d0872622e6d592f01440b58dac8f5d7e010509bd76bb71cbed71fc5f4dc173",
+"kich_thuoc": 730804,
+"he_chu": {
+"latin": true,
+"vi": true,
+"cyr": true,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "ariali.ttf",
+"duong_dan": "C:/Windows/Fonts/ariali.ttf",
+"ho": "Arial",
+"nhom": "swiss721",
+"phan": "train",
+"sha256": "090b89742910172c69e1fd3b1814ad4e482a1c712b87d24e96b377beaac3a6d1",
+"kich_thuoc": 727152,
+"he_chu": {
+"latin": true,
+"vi": true,
+"cyr": true,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "ARIALN.TTF",
+"duong_dan": "C:/Windows/Fonts/ARIALN.TTF",
+"ho": "Arial",
+"nhom": "swiss721",
+"phan": "train",
+"sha256": "cad552553cf2a75afca01955751aaa115e2a64fd6c6eea42e1fbd236630b7e0a",
+"kich_thuoc": 175956,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": true,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "ARIALNB.TTF",
+"duong_dan": "C:/Windows/Fonts/ARIALNB.TTF",
+"ho": "Arial",
+"nhom": "swiss721",
+"phan": "train",
+"sha256": "6c4a4b643461def5411e0217b74a625dcf2fb681252ef5da1db0af4eae80aa7e",
+"kich_thuoc": 180740,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": true,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "ARIALNBI.TTF",
+"duong_dan": "C:/Windows/Fonts/ARIALNBI.TTF",
+"ho": "Arial",
+"nhom": "swiss721",
+"phan": "train",
+"sha256": "161b859efd20c69ddebb23012a49f4f2030d56a0c1b9bcfd4df753217ce3e358",
+"kich_thuoc": 180084,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": true,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "ARIALNI.TTF",
+"duong_dan": "C:/Windows/Fonts/ARIALNI.TTF",
+"ho": "Arial",
+"nhom": "swiss721",
+"phan": "train",
+"sha256": "faf73aa7ce40b77ad19c09507a2263fe3f3ce9fa5642e8a1cd54fb3c9f52d599",
+"kich_thuoc": 181124,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": true,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "ariblk.ttf",
+"duong_dan": "C:/Windows/Fonts/ariblk.ttf",
+"ho": "Arial",
+"nhom": "swiss721",
+"phan": "train",
+"sha256": "10df702864b1f89cb29ba0d6b97c04228338d16807e13e8d8c74b91aba5e5f23",
+"kich_thuoc": 167592,
+"he_chu": {
+"latin": true,
+"vi": false,
 "cyr": true,
 "cjk": false,
 "arap": false
@@ -9371,6 +9747,198 @@
 }
 },
 {
+"file": "VnArial-Bold-Italic.TTF",
+"duong_dan": "C:/Windows/Fonts/VnArial-Bold-Italic.TTF",
+"ho": ".VnArial",
+"nhom": "swiss721",
+"phan": "train",
+"sha256": "783075fe291ce005d2b68e6280013e68e8276334346809b7063efc4ffd4cd212",
+"kich_thuoc": 54028,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "VnArial-Bold.TTF",
+"duong_dan": "C:/Windows/Fonts/VnArial-Bold.TTF",
+"ho": ".VnArial",
+"nhom": "swiss721",
+"phan": "train",
+"sha256": "ba844a66c7ef051580a0d66139e295def672e630e68664b9bb4977978d3dc411",
+"kich_thuoc": 46728,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "VnArial-Italic.TTF",
+"duong_dan": "C:/Windows/Fonts/VnArial-Italic.TTF",
+"ho": ".VnArial",
+"nhom": "swiss721",
+"phan": "train",
+"sha256": "45238cdf0aacd5fe0fa38c892c8bc9831dbf2373f6833200e9a70fa9d91086d5",
+"kich_thuoc": 48212,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "VnArial-Narrow-Bold.TTF",
+"duong_dan": "C:/Windows/Fonts/VnArial-Narrow-Bold.TTF",
+"ho": ".VnArial Narrow",
+"nhom": "swiss721",
+"phan": "train",
+"sha256": "ee960b1d325cf1b37e33e009ea586b7063053f240d96caef39acc80e2ab1eb1f",
+"kich_thuoc": 35200,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "VnArial-Narrow-Italic.TTF",
+"duong_dan": "C:/Windows/Fonts/VnArial-Narrow-Italic.TTF",
+"ho": ".VnArial Narrow",
+"nhom": "swiss721",
+"phan": "train",
+"sha256": "8a6b299b3298d706bd96576cc35d08afdeb98170f2fd5d050495129e5bbcc5e5",
+"kich_thuoc": 39360,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "VnArial-Narrow.TTF",
+"duong_dan": "C:/Windows/Fonts/VnArial-Narrow.TTF",
+"ho": ".VnArial Narrow",
+"nhom": "swiss721",
+"phan": "train",
+"sha256": "b1de5edbb581b041413d73d278ad0112124c2a0fd9301283728128689797ae12",
+"kich_thuoc": 51168,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "VnArial-NarrowH.TTF",
+"duong_dan": "C:/Windows/Fonts/VnArial-NarrowH.TTF",
+"ho": ".VnArial NarrowH",
+"nhom": "swiss721",
+"phan": "train",
+"sha256": "a5c14c9a181062874beee1bc611dff52f4c465bb3ffe7af96eca8bd5d222f263",
+"kich_thuoc": 36016,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "VnArial.TTF",
+"duong_dan": "C:/Windows/Fonts/VnArial.TTF",
+"ho": ".VnArial",
+"nhom": "swiss721",
+"phan": "train",
+"sha256": "88a1e9feef2361eeaabadcd3028229f24439128fc4d6ec8066d26a9013fc1b39",
+"kich_thuoc": 47992,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "VnArialH-Bold-Italic.TTF",
+"duong_dan": "C:/Windows/Fonts/VnArialH-Bold-Italic.TTF",
+"ho": ".VnArialH",
+"nhom": "swiss721",
+"phan": "train",
+"sha256": "5e4c3cb7cf414d762825da61ea26cad485abc370fa81a8a1cd61d9c9c120ffe7",
+"kich_thuoc": 35500,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "VnArialH-Bold.TTF",
+"duong_dan": "C:/Windows/Fonts/VnArialH-Bold.TTF",
+"ho": ".VnArialH",
+"nhom": "swiss721",
+"phan": "train",
+"sha256": "c5bb800942e7612f135a29c8f409e9aee4af6ada484de202aac512f1b51bce14",
+"kich_thuoc": 43512,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "VnArialH-Italic.TTF",
+"duong_dan": "C:/Windows/Fonts/VnArialH-Italic.TTF",
+"ho": ".VnArialH",
+"nhom": "swiss721",
+"phan": "train",
+"sha256": "9e035a10a460923a94c9d8a606ec51b6f1f6081c23c35ffea00f4e17e81057d1",
+"kich_thuoc": 44776,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "VnArialH.TTF",
+"duong_dan": "C:/Windows/Fonts/VnArialH.TTF",
+"ho": ".VnArialH",
+"nhom": "swiss721",
+"phan": "train",
+"sha256": "bedac56a05b85927b74d2bb0848fb94d03524f2a07ad0996d4d496d017fe7185",
+"kich_thuoc": 42860,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
 "file": "VnHelvetIns-Medium.TTF",
 "duong_dan": "C:/Windows/Fonts/VnHelvetIns-Medium.TTF",
 "ho": ".VnHelvetIns",
@@ -10018,70 +10586,6 @@
 "phan": "train",
 "sha256": "0a9b6aaf432e904e328f15926dae781b3259086beb639d44faffd4edc61a8837",
 "kich_thuoc": 88632,
-"he_chu": {
-"latin": true,
-"vi": true,
-"cyr": false,
-"cjk": false,
-"arap": false
-}
-},
-{
-"file": "UTM Avo.ttf",
-"duong_dan": "C:/Windows/Fonts/UTM Avo.ttf",
-"ho": "UTM Avo",
-"nhom": "utm_avo",
-"phan": "test",
-"sha256": "7b277458036e6680e115ee58317da527ed2319b1d2c65d7a71c01b320a2bbadc",
-"kich_thuoc": 39308,
-"he_chu": {
-"latin": true,
-"vi": true,
-"cyr": false,
-"cjk": false,
-"arap": false
-}
-},
-{
-"file": "UTM AvoBold.ttf",
-"duong_dan": "C:/Windows/Fonts/UTM AvoBold.ttf",
-"ho": "UTM Avo",
-"nhom": "utm_avo",
-"phan": "test",
-"sha256": "e43f88561ceb65fb298094c9ee36b8063c05ff0e7b61599ffc301a2042881583",
-"kich_thuoc": 39364,
-"he_chu": {
-"latin": true,
-"vi": true,
-"cyr": false,
-"cjk": false,
-"arap": false
-}
-},
-{
-"file": "UTM AvoBold_Italic.ttf",
-"duong_dan": "C:/Windows/Fonts/UTM AvoBold_Italic.ttf",
-"ho": "UTM Avo",
-"nhom": "utm_avo",
-"phan": "test",
-"sha256": "90c62d972586381590de253f4ff7b618ea7808a80605a00a1e394b6b586ab3ed",
-"kich_thuoc": 41260,
-"he_chu": {
-"latin": true,
-"vi": true,
-"cyr": false,
-"cjk": false,
-"arap": false
-}
-},
-{
-"file": "UTM AvoItalic.ttf",
-"duong_dan": "C:/Windows/Fonts/UTM AvoItalic.ttf",
-"ho": "UTM Avo",
-"nhom": "utm_avo",
-"phan": "test",
-"sha256": "751208bdc42e7935ce16ff025e947040f40fb23ed0394f124ad615ee82f6a7d5",
-"kich_thuoc": 41188,
 "he_chu": {
 "latin": true,
 "vi": true,
@@ -11238,6 +11742,166 @@
 "latin": true,
 "vi": true,
 "cyr": true,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "ZillaSlab-Bold.ttf",
+"duong_dan": "D:/glyph_vector/hoc_huan_luyen/font_ofl/zillaslab/ZillaSlab-Bold.ttf",
+"ho": "Zilla Slab",
+"nhom": "zilla_slab",
+"phan": "test",
+"sha256": "4ec3a04a4eef37074b42ef542e4d874e13646668cfe65256e0bf100441cf8719",
+"kich_thuoc": 273044,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "ZillaSlab-BoldItalic.ttf",
+"duong_dan": "D:/glyph_vector/hoc_huan_luyen/font_ofl/zillaslab/ZillaSlab-BoldItalic.ttf",
+"ho": "Zilla Slab",
+"nhom": "zilla_slab",
+"phan": "test",
+"sha256": "5891a78d63aab318fac4a89d40d4d663d18f6b55b4b0644caf463df6190113f1",
+"kich_thuoc": 280236,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "ZillaSlab-Italic.ttf",
+"duong_dan": "D:/glyph_vector/hoc_huan_luyen/font_ofl/zillaslab/ZillaSlab-Italic.ttf",
+"ho": "Zilla Slab",
+"nhom": "zilla_slab",
+"phan": "test",
+"sha256": "ff0cd7a2f0db59d017d51b4ed9003f58bf21ae218ab2a965aa3bc1dd894c152b",
+"kich_thuoc": 277732,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "ZillaSlab-Light.ttf",
+"duong_dan": "D:/glyph_vector/hoc_huan_luyen/font_ofl/zillaslab/ZillaSlab-Light.ttf",
+"ho": "Zilla Slab",
+"nhom": "zilla_slab",
+"phan": "test",
+"sha256": "4057bfe68f1fb5f880bd68d0b2b5c17035283d21911e6f56ecc14772506e7594",
+"kich_thuoc": 265056,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "ZillaSlab-LightItalic.ttf",
+"duong_dan": "D:/glyph_vector/hoc_huan_luyen/font_ofl/zillaslab/ZillaSlab-LightItalic.ttf",
+"ho": "Zilla Slab",
+"nhom": "zilla_slab",
+"phan": "test",
+"sha256": "28fd4cd06c9e80c9cb72f5189c7d154d2fc12393021f9245bf1c32103bb136bb",
+"kich_thuoc": 270260,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "ZillaSlab-Medium.ttf",
+"duong_dan": "D:/glyph_vector/hoc_huan_luyen/font_ofl/zillaslab/ZillaSlab-Medium.ttf",
+"ho": "Zilla Slab",
+"nhom": "zilla_slab",
+"phan": "test",
+"sha256": "04328e442f8c079a8c57e2cc3d06d1a2792bd34c377160c11de26cf149e3960b",
+"kich_thuoc": 268184,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "ZillaSlab-MediumItalic.ttf",
+"duong_dan": "D:/glyph_vector/hoc_huan_luyen/font_ofl/zillaslab/ZillaSlab-MediumItalic.ttf",
+"ho": "Zilla Slab",
+"nhom": "zilla_slab",
+"phan": "test",
+"sha256": "93bdd2cd25de443248d36aa4b1e10baf5030cc55c64c03697473fd07f90324ee",
+"kich_thuoc": 276812,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "ZillaSlab-Regular.ttf",
+"duong_dan": "D:/glyph_vector/hoc_huan_luyen/font_ofl/zillaslab/ZillaSlab-Regular.ttf",
+"ho": "Zilla Slab",
+"nhom": "zilla_slab",
+"phan": "test",
+"sha256": "41a4626844da9216b031308d4423045c765fe4231d99862d85d7d74509d37703",
+"kich_thuoc": 270104,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "ZillaSlab-SemiBold.ttf",
+"duong_dan": "D:/glyph_vector/hoc_huan_luyen/font_ofl/zillaslab/ZillaSlab-SemiBold.ttf",
+"ho": "Zilla Slab",
+"nhom": "zilla_slab",
+"phan": "test",
+"sha256": "c337e1d25bffc555988958ba3b9cf02264a5af60ecd0e8d7a2432566f014f453",
+"kich_thuoc": 270088,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
+"cjk": false,
+"arap": false
+}
+},
+{
+"file": "ZillaSlab-SemiBoldItalic.ttf",
+"duong_dan": "D:/glyph_vector/hoc_huan_luyen/font_ofl/zillaslab/ZillaSlab-SemiBoldItalic.ttf",
+"ho": "Zilla Slab",
+"nhom": "zilla_slab",
+"phan": "test",
+"sha256": "df4991523ea245877bf4e0bebd3fd42cbe420d45bb91a85f632dcd29f5068494",
+"kich_thuoc": 277604,
+"he_chu": {
+"latin": true,
+"vi": false,
+"cyr": false,
 "cjk": false,
 "arap": false
 }

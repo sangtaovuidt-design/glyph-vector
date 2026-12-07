@@ -1,0 +1,731 @@
+{
+ "cach_do": "Đo hai font có cùng thiết kế hay không, bằng chồng hình từng chữ, có cặp mốc để hiệu chỉnh thang.\n\nDùng khi quyết gộp hay tách nhóm thiết kế trong sổ font (BH-014, BH-017). Số đo chỉ là bằng chứng\nphụ cho mắt người: ca nằm giữa hai ngưỡng thì phải xem bảng chồng hình và hỏi người dùng.\n\nCách đo, cho mỗi chữ trong A-Z a-z 0-9:\n- vẽ hai font ở cùng chiều cao chữ hoa H (90 px), cùng chân chữ, căn giữa theo khung chữ;\n- dò độ dời tốt nhất ±5 px (khung chữ lệch vì chân serif, lề trái phải);\n- F có dung sai 2 px (khoảng 2% chiều cao chữ hoa): phần nét của font này nằm trong 2 px của font kia, hai chiều.\n\"Tỷ lệ chữ lệch\" = phần trăm chữ có F < 0.9. Đây là số dùng để kết luận.\n\nMốc ngày 07/12/2026:\n  cùng thiết kế:  Times/Dutch801 2%, Palatino/Book Antiqua 0%\n  khác thiết kế:  Arial/Verdana 11%, Times/Georgia 18%\nNgưỡng: <= 3% cùng thiết kế; >= 10% khác thiết kế; ở giữa là ngờ, xem mắt.\nChỉ có 4 cặp mốc: ngưỡng còn thô. Thêm mốc khi gặp cặp đã biết chắc.\n\nGiới hạn: chỉ so được hai font cùng độ rộng (thường với thường, hẹp với hẹp) và độ đậm gần nhau.\nFont chỉ có chữ hoa (Copperplate, Engravers) thì chữ thường là chữ hoa nhỏ, số đo lệch lên.\n\nVí dụ:\n  python hoc_huan_luyen/cong_cu/so_sanh_font.py --moc\n  python hoc_huan_luyen/cong_cu/so_sanh_font.py --cap arial.ttf \"Swis721 BT Roman.ttf\" --cap century century751 --json ra.json\n  (tên có thể là đường dẫn, tên file trong sổ font / thư mục font hệ thống, hoặc id nhóm trong so_font.json)\nCần Pillow, numpy; có fontTools thì chọn file đại diện của nhóm theo thuộc tính trong file (đứng, đậm gần 400).\n",
+ "nguong": [
+  0.03,
+  0.1
+ ],
+ "ket_qua": [
+  {
+   "a": "Times New Roman [times · train]",
+   "b": "Dutch801 Rm BT [times · train]",
+   "file_a": "C:\\Users\\Admin\\AppData\\Local\\Microsoft\\Windows\\Fonts\\times.ttf",
+   "file_b": "C:\\Windows\\Fonts\\dutch.ttf",
+   "ghi_chu": "mốc cùng thiết kế",
+   "so_chu": 62,
+   "iou_tb": 0.807,
+   "f_dung_sai_2px_tb": 0.989,
+   "ty_le_chu_lech": 0.016,
+   "ket_luan": "cùng thiết kế",
+   "chu_lech_nhat": [
+    [
+     "E",
+     0.9
+    ],
+    [
+     "H",
+     0.93
+    ],
+    [
+     "F",
+     0.93
+    ],
+    [
+     "Q",
+     0.94
+    ],
+    [
+     "Z",
+     0.94
+    ],
+    [
+     "R",
+     0.97
+    ]
+   ]
+  },
+  {
+   "a": "Palatino Linotype [palatino · train]",
+   "b": "Book Antiqua [palatino · train]",
+   "file_a": "C:\\Windows\\Fonts\\pala.ttf",
+   "file_b": "C:\\Windows\\Fonts\\BKANT.TTF",
+   "ghi_chu": "mốc cùng thiết kế",
+   "so_chu": 62,
+   "iou_tb": 0.904,
+   "f_dung_sai_2px_tb": 1.0,
+   "ty_le_chu_lech": 0.0,
+   "ket_luan": "cùng thiết kế",
+   "chu_lech_nhat": [
+    [
+     "S",
+     0.99
+    ],
+    [
+     "E",
+     1.0
+    ],
+    [
+     "1",
+     1.0
+    ],
+    [
+     "x",
+     1.0
+    ],
+    [
+     "3",
+     1.0
+    ],
+    [
+     "G",
+     1.0
+    ]
+   ]
+  },
+  {
+   "a": "Arial [arial · train]",
+   "b": "Verdana [verdana_tahoma · train]",
+   "file_a": "C:\\Users\\Admin\\AppData\\Local\\Microsoft\\Windows\\Fonts\\arial.ttf",
+   "file_b": "C:\\Windows\\Fonts\\verdana.ttf",
+   "ghi_chu": "mốc khác thiết kế",
+   "so_chu": 62,
+   "iou_tb": 0.766,
+   "f_dung_sai_2px_tb": 0.96,
+   "ty_le_chu_lech": 0.113,
+   "ket_luan": "khác thiết kế",
+   "chu_lech_nhat": [
+    [
+     "M",
+     0.81
+    ],
+    [
+     "R",
+     0.84
+    ],
+    [
+     "1",
+     0.86
+    ],
+    [
+     "I",
+     0.86
+    ],
+    [
+     "m",
+     0.88
+    ],
+    [
+     "Q",
+     0.88
+    ]
+   ]
+  },
+  {
+   "a": "Times New Roman [times · train]",
+   "b": "Georgia [georgia · test]",
+   "file_a": "C:\\Users\\Admin\\AppData\\Local\\Microsoft\\Windows\\Fonts\\times.ttf",
+   "file_b": "C:\\Windows\\Fonts\\georgia.ttf",
+   "ghi_chu": "mốc khác thiết kế",
+   "so_chu": 62,
+   "iou_tb": 0.68,
+   "f_dung_sai_2px_tb": 0.919,
+   "ty_le_chu_lech": 0.177,
+   "ket_luan": "khác thiết kế",
+   "chu_lech_nhat": [
+    [
+     "5",
+     0.31
+    ],
+    [
+     "3",
+     0.38
+    ],
+    [
+     "7",
+     0.47
+    ],
+    [
+     "9",
+     0.5
+    ],
+    [
+     "4",
+     0.61
+    ],
+    [
+     "2",
+     0.61
+    ]
+   ]
+  },
+  {
+   "a": "CENTURY.TTF [century · test]",
+   "b": "UTM Centur.ttf [utm_centur · val]",
+   "file_a": "C:\\Windows\\Fonts\\CENTURY.TTF",
+   "file_b": "C:\\Windows\\Fonts\\UTM Centur.ttf",
+   "ghi_chu": "",
+   "so_chu": 62,
+   "iou_tb": 0.906,
+   "f_dung_sai_2px_tb": 1.0,
+   "ty_le_chu_lech": 0.0,
+   "ket_luan": "cùng thiết kế",
+   "chu_lech_nhat": [
+    [
+     "1",
+     0.99
+    ],
+    [
+     "k",
+     1.0
+    ],
+    [
+     "A",
+     1.0
+    ],
+    [
+     "B",
+     1.0
+    ],
+    [
+     "C",
+     1.0
+    ],
+    [
+     "D",
+     1.0
+    ]
+   ]
+  },
+  {
+   "a": "Century [century · test]",
+   "b": "VnCentury-Schoolbook.TTF [chưa có trong sổ]",
+   "file_a": "C:\\Windows\\Fonts\\CENTURY.TTF",
+   "file_b": "C:\\Windows\\Fonts\\VnCentury-Schoolbook.TTF",
+   "ghi_chu": "",
+   "so_chu": 62,
+   "iou_tb": 0.931,
+   "f_dung_sai_2px_tb": 1.0,
+   "ty_le_chu_lech": 0.0,
+   "ket_luan": "cùng thiết kế",
+   "chu_lech_nhat": [
+    [
+     "r",
+     1.0
+    ],
+    [
+     "n",
+     1.0
+    ],
+    [
+     "7",
+     1.0
+    ],
+    [
+     "A",
+     1.0
+    ],
+    [
+     "B",
+     1.0
+    ],
+    [
+     "C",
+     1.0
+    ]
+   ]
+  },
+  {
+   "a": "Century [century · test]",
+   "b": "CentSchbkCyrill BT Roman.ttf [chưa có trong sổ]",
+   "file_a": "C:\\Windows\\Fonts\\CENTURY.TTF",
+   "file_b": "C:\\Windows\\Fonts\\CentSchbkCyrill BT Roman.ttf",
+   "ghi_chu": "",
+   "so_chu": 62,
+   "iou_tb": 0.846,
+   "f_dung_sai_2px_tb": 0.998,
+   "ty_le_chu_lech": 0.0,
+   "ket_luan": "cùng thiết kế",
+   "chu_lech_nhat": [
+    [
+     "j",
+     0.97
+    ],
+    [
+     "u",
+     0.99
+    ],
+    [
+     "g",
+     0.99
+    ],
+    [
+     "M",
+     0.99
+    ],
+    [
+     "f",
+     0.99
+    ],
+    [
+     "a",
+     1.0
+    ]
+   ]
+  },
+  {
+   "a": "CENTURY.TTF [century · test]",
+   "b": "tt0868m_.ttf [century751 · train]",
+   "file_a": "C:\\Windows\\Fonts\\CENTURY.TTF",
+   "file_b": "C:\\Windows\\Fonts\\tt0868m_.ttf",
+   "ghi_chu": "",
+   "so_chu": 62,
+   "iou_tb": 0.686,
+   "f_dung_sai_2px_tb": 0.953,
+   "ty_le_chu_lech": 0.097,
+   "ket_luan": "ngờ: xem mắt, hỏi người dùng",
+   "chu_lech_nhat": [
+    [
+     "J",
+     0.77
+    ],
+    [
+     "K",
+     0.88
+    ],
+    [
+     "c",
+     0.88
+    ],
+    [
+     "A",
+     0.89
+    ],
+    [
+     "5",
+     0.89
+    ],
+    [
+     "j",
+     0.9
+    ]
+   ]
+  },
+  {
+   "a": "Arial [arial · train]",
+   "b": "Swis721 BT [swiss721 · train]",
+   "file_a": "C:\\Users\\Admin\\AppData\\Local\\Microsoft\\Windows\\Fonts\\arial.ttf",
+   "file_b": "C:\\Windows\\Fonts\\Swis721 BT Roman.ttf",
+   "ghi_chu": "",
+   "so_chu": 62,
+   "iou_tb": 0.879,
+   "f_dung_sai_2px_tb": 0.994,
+   "ty_le_chu_lech": 0.0,
+   "ket_luan": "cùng thiết kế",
+   "chu_lech_nhat": [
+    [
+     "R",
+     0.94
+    ],
+    [
+     "d",
+     0.96
+    ],
+    [
+     "2",
+     0.97
+    ],
+    [
+     "g",
+     0.97
+    ],
+    [
+     "b",
+     0.97
+    ],
+    [
+     "p",
+     0.98
+    ]
+   ]
+  },
+  {
+   "a": "Swis721 BT [swiss721 · train]",
+   "b": "UTM Helve [swiss721 · train]",
+   "file_a": "C:\\Windows\\Fonts\\Swis721 BT Roman.ttf",
+   "file_b": "C:\\Windows\\Fonts\\UTM Helve.ttf",
+   "ghi_chu": "",
+   "so_chu": 62,
+   "iou_tb": 0.914,
+   "f_dung_sai_2px_tb": 0.999,
+   "ty_le_chu_lech": 0.0,
+   "ket_luan": "cùng thiết kế",
+   "chu_lech_nhat": [
+    [
+     "R",
+     0.96
+    ],
+    [
+     "4",
+     1.0
+    ],
+    [
+     "P",
+     1.0
+    ],
+    [
+     "g",
+     1.0
+    ],
+    [
+     "d",
+     1.0
+    ],
+    [
+     "b",
+     1.0
+    ]
+   ]
+  },
+  {
+   "a": "Clarendon BT [clarendon · train]",
+   "b": "tt0320m_.ttf [news_ionic · test]",
+   "file_a": "C:\\Windows\\Fonts\\Clarendon BT Bold.ttf",
+   "file_b": "C:\\Windows\\Fonts\\tt0320m_.ttf",
+   "ghi_chu": "",
+   "so_chu": 62,
+   "iou_tb": 0.709,
+   "f_dung_sai_2px_tb": 0.932,
+   "ty_le_chu_lech": 0.177,
+   "ket_luan": "khác thiết kế",
+   "chu_lech_nhat": [
+    [
+     "3",
+     0.82
+    ],
+    [
+     "0",
+     0.84
+    ],
+    [
+     "2",
+     0.84
+    ],
+    [
+     "8",
+     0.86
+    ],
+    [
+     "Q",
+     0.86
+    ],
+    [
+     "7",
+     0.87
+    ]
+   ]
+  },
+  {
+   "a": "Clarendon BT [clarendon · train]",
+   "b": "News706 BT [news_ionic · test]",
+   "file_a": "C:\\Windows\\Fonts\\Clarendon BT Bold.ttf",
+   "file_b": "C:\\Windows\\Fonts\\News706 BT Bold.ttf",
+   "ghi_chu": "",
+   "so_chu": 62,
+   "iou_tb": 0.697,
+   "f_dung_sai_2px_tb": 0.925,
+   "ty_le_chu_lech": 0.226,
+   "ket_luan": "khác thiết kế",
+   "chu_lech_nhat": [
+    [
+     "2",
+     0.79
+    ],
+    [
+     "0",
+     0.83
+    ],
+    [
+     "3",
+     0.83
+    ],
+    [
+     "Q",
+     0.83
+    ],
+    [
+     "5",
+     0.84
+    ],
+    [
+     "8",
+     0.84
+    ]
+   ]
+  },
+  {
+   "a": "UTM Avo.ttf [utm_avo · test]",
+   "b": ".VnAvant [century_gothic · test]",
+   "file_a": "C:\\Windows\\Fonts\\UTM Avo.ttf",
+   "file_b": "C:\\Windows\\Fonts\\VnAvant.TTF",
+   "ghi_chu": "",
+   "so_chu": 62,
+   "iou_tb": 0.907,
+   "f_dung_sai_2px_tb": 1.0,
+   "ty_le_chu_lech": 0.0,
+   "ket_luan": "cùng thiết kế",
+   "chu_lech_nhat": [
+    [
+     "A",
+     1.0
+    ],
+    [
+     "B",
+     1.0
+    ],
+    [
+     "C",
+     1.0
+    ],
+    [
+     "D",
+     1.0
+    ],
+    [
+     "E",
+     1.0
+    ],
+    [
+     "F",
+     1.0
+    ]
+   ]
+  },
+  {
+   "a": "Century Gothic [century_gothic · test]",
+   "b": ".VnAvant [century_gothic · test]",
+   "file_a": "C:\\Windows\\Fonts\\GOTHIC.TTF",
+   "file_b": "C:\\Windows\\Fonts\\VnAvant.TTF",
+   "ghi_chu": "",
+   "so_chu": 62,
+   "iou_tb": 0.79,
+   "f_dung_sai_2px_tb": 0.97,
+   "ty_le_chu_lech": 0.097,
+   "ket_luan": "ngờ: xem mắt, hỏi người dùng",
+   "chu_lech_nhat": [
+    [
+     "K",
+     0.76
+    ],
+    [
+     "9",
+     0.85
+    ],
+    [
+     "6",
+     0.86
+    ],
+    [
+     "4",
+     0.86
+    ],
+    [
+     "R",
+     0.86
+    ],
+    [
+     "P",
+     0.88
+    ]
+   ]
+  },
+  {
+   "a": "UTM Avo.ttf [utm_avo · test]",
+   "b": "Century Gothic [century_gothic · test]",
+   "file_a": "C:\\Windows\\Fonts\\UTM Avo.ttf",
+   "file_b": "C:\\Windows\\Fonts\\GOTHIC.TTF",
+   "ghi_chu": "",
+   "so_chu": 62,
+   "iou_tb": 0.789,
+   "f_dung_sai_2px_tb": 0.972,
+   "ty_le_chu_lech": 0.081,
+   "ket_luan": "ngờ: xem mắt, hỏi người dùng",
+   "chu_lech_nhat": [
+    [
+     "4",
+     0.79
+    ],
+    [
+     "K",
+     0.83
+    ],
+    [
+     "6",
+     0.85
+    ],
+    [
+     "9",
+     0.87
+    ],
+    [
+     "R",
+     0.87
+    ],
+    [
+     "P",
+     0.92
+    ]
+   ]
+  },
+  {
+   "a": "Verdana [verdana_tahoma · train]",
+   "b": "Tahoma [verdana_tahoma · train]",
+   "file_a": "C:\\Windows\\Fonts\\verdana.ttf",
+   "file_b": "C:\\Windows\\Fonts\\tahoma.ttf",
+   "ghi_chu": "",
+   "so_chu": 62,
+   "iou_tb": 0.849,
+   "f_dung_sai_2px_tb": 0.987,
+   "ty_le_chu_lech": 0.016,
+   "ket_luan": "cùng thiết kế",
+   "chu_lech_nhat": [
+    [
+     "m",
+     0.87
+    ],
+    [
+     "G",
+     0.93
+    ],
+    [
+     "H",
+     0.95
+    ],
+    [
+     "B",
+     0.95
+    ],
+    [
+     "4",
+     0.96
+    ],
+    [
+     "D",
+     0.96
+    ]
+   ]
+  },
+  {
+   "a": "UTM Copperplate [copperplate · test]",
+   "b": "EngraversGothic BT [copperplate · test]",
+   "file_a": "C:\\Windows\\Fonts\\UTM Copperplate.ttf",
+   "file_b": "C:\\Windows\\Fonts\\EngraversGothic BT.ttf",
+   "ghi_chu": "",
+   "so_chu": 62,
+   "iou_tb": 0.669,
+   "f_dung_sai_2px_tb": 0.931,
+   "ty_le_chu_lech": 0.242,
+   "ket_luan": "khác thiết kế",
+   "chu_lech_nhat": [
+    [
+     "n",
+     0.72
+    ],
+    [
+     "Q",
+     0.74
+    ],
+    [
+     "N",
+     0.75
+    ],
+    [
+     "O",
+     0.77
+    ],
+    [
+     "d",
+     0.85
+    ],
+    [
+     "w",
+     0.85
+    ]
+   ]
+  },
+  {
+   "a": "Monotype Corsiva [monotype_corsiva · train]",
+   "b": ".VnMonotype corsiva [monotype_corsiva · train]",
+   "file_a": "C:\\Windows\\Fonts\\MTCORSVA.TTF",
+   "file_b": "C:\\Windows\\Fonts\\VnMonotype-corsiva-Italic.TTF",
+   "ghi_chu": "",
+   "so_chu": 62,
+   "iou_tb": 0.791,
+   "f_dung_sai_2px_tb": 0.997,
+   "ty_le_chu_lech": 0.0,
+   "ket_luan": "cùng thiết kế",
+   "chu_lech_nhat": [
+    [
+     "L",
+     0.97
+    ],
+    [
+     "P",
+     0.98
+    ],
+    [
+     "f",
+     0.98
+    ],
+    [
+     "R",
+     0.98
+    ],
+    [
+     "p",
+     0.98
+    ],
+    [
+     "T",
+     0.99
+    ]
+   ]
+  },
+  {
+   "a": "Nunito [nunito · train]",
+   "b": "Nunito Sans [nunito · train]",
+   "file_a": "D:\\glyph_vector\\v8_fonts\\instanced\\nunito_Nunito[wght]_w400.ttf",
+   "file_b": "C:\\Users\\Admin\\AppData\\Local\\Microsoft\\Windows\\Fonts\\NunitoSans-VariableFont_YTLC,opsz,wdth,wght.ttf",
+   "ghi_chu": "",
+   "so_chu": 62,
+   "iou_tb": 0.55,
+   "f_dung_sai_2px_tb": 0.939,
+   "ty_le_chu_lech": 0.177,
+   "ket_luan": "khác thiết kế",
+   "chu_lech_nhat": [
+    [
+     "1",
+     0.86
+    ],
+    [
+     "Z",
+     0.87
+    ],
+    [
+     "C",
+     0.88
+    ],
+    [
+     "O",
+     0.88
+    ],
+    [
+     "G",
+     0.89
+    ],
+    [
+     "D",
+     0.89
+    ]
+   ]
+  }
+ ]
+}

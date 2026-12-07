@@ -9,6 +9,7 @@ import argparse
 import json
 import math
 import random
+import sys
 from concurrent.futures import ProcessPoolExecutor
 import multiprocessing as mp
 from pathlib import Path
@@ -31,36 +32,55 @@ from v7_shaping import shape_text_runs
 
 WIN_FONTS = Path(r'C:\Windows\Fonts')
 
-KNOCKOUT_TRAIN_FONTS = [
-    'ARIALN.TTF',
-    'ARIALNB.TTF',
-    'Swis721 Cn BT Roman.ttf',
-    'Swis721 Cn BT Bold.ttf',
-    'UTM Swiss Condensed.ttf',
-    'UTM Swiss CondensedBold.ttf',
-    'UTM Bebas.ttf',
-    'UTM Alter Gothic.ttf',
-    'bahnschrift.ttf',
-    'Montserrat-SemiBold.ttf',
-    'Montserrat-Bold.ttf',
-    'Futura Md BT Medium.ttf',
-    'arialbd.ttf',
-    'segoeuib.ttf',
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'hoc_huan_luyen' / 'cong_cu'))
+from font_tu_so import chia_font, ghi_meta_jsonl  # noqa: E402
+
+# MỘT danh sách font, không chia phần. Phần train/val/test do sổ font chung quyết (hoc_huan_luyen/so_font.json,
+# BH-001/BH-013); font thiếu hoặc không hợp lệ thì dừng (BH-006). Bản r2 (07/12/2026): swissc/swisscb/UTM HelveBold/
+# Montserrat-Medium (val cũ) và Swis721 BlkCn (test cũ) nay theo sổ về train; thêm font val/test mới.
+FONT_POOL = [
+    WIN_FONTS / 'ARIALN.TTF',
+    WIN_FONTS / 'ARIALNB.TTF',
+    WIN_FONTS / 'arialbd.ttf',
+    WIN_FONTS / 'Swis721 Cn BT Roman.ttf',
+    WIN_FONTS / 'Swis721 Cn BT Bold.ttf',
+    WIN_FONTS / 'Swis721 BlkCn BT Black.ttf',
+    WIN_FONTS / 'swissc.ttf',
+    WIN_FONTS / 'swisscb.ttf',
+    WIN_FONTS / 'UTM Swiss Condensed.ttf',
+    WIN_FONTS / 'UTM Swiss CondensedBold.ttf',
+    WIN_FONTS / 'UTM HelveBold.ttf',
+    WIN_FONTS / 'UTM Bebas.ttf',
+    WIN_FONTS / 'UTM Alter Gothic.ttf',
+    WIN_FONTS / 'bahnschrift.ttf',
+    WIN_FONTS / 'Montserrat-SemiBold.ttf',
+    WIN_FONTS / 'Montserrat-Bold.ttf',
+    WIN_FONTS / 'Montserrat-Medium.ttf',
+    WIN_FONTS / 'Futura Md BT Medium.ttf',
+    WIN_FONTS / 'segoeuib.ttf',
+    # val theo sổ
+    WIN_FONTS / 'Oswald-Bold.ttf',
+    WIN_FONTS / 'Oswald-Medium.ttf',
+    WIN_FONTS / 'Humnst777 Cn BT Bold.ttf',
+    WIN_FONTS / 'Humnst777 BlkCn BT Black.ttf',
+    WIN_FONTS / 'NewsGoth BT Bold.ttf',
+    WIN_FONTS / 'trebucbd.ttf',
+    WIN_FONTS / 'OpenSans-Bold.ttf',
+    WIN_FONTS / 'Candarab.ttf',
+    # test theo sổ
+    WIN_FONTS / 'Century725 Cn BT.ttf',
+    WIN_FONTS / 'UTM Iron Gothic.ttf',
+    WIN_FONTS / 'GOTHICB.TTF',
+    WIN_FONTS / 'impact.ttf',
+    WIN_FONTS / 'Geometr706 BlkCn BT Black.ttf',
+    WIN_FONTS / 'calibrib.ttf',
+    WIN_FONTS / 'framd.ttf',
 ]
 
-KNOCKOUT_VAL_FONTS = [
-    'swissc.ttf',
-    'swisscb.ttf',
-    'UTM HelveBold.ttf',
-    'Montserrat-Medium.ttf',
-]
-
-KNOCKOUT_TEST_FONTS = [
-    'Century725 Cn BT.ttf',
-    'Swis721 BlkCn BT Black.ttf',
-    'UTM Iron Gothic.ttf',
-    'GOTHICB.TTF',
-]
+CHIA_FONT = chia_font(FONT_POOL, nguon='knockout', so_nhom_toi_thieu={'val': 3, 'test': 3})
+KNOCKOUT_TRAIN_FONTS = [t[0] for t in CHIA_FONT.danh_sach('train')]
+KNOCKOUT_VAL_FONTS = [t[0] for t in CHIA_FONT.danh_sach('val')]
+KNOCKOUT_TEST_FONTS = [t[0] for t in CHIA_FONT.danh_sach('test')]
 
 BADGE_LABELS = [
     'FR', 'FR', 'FR', 'PAP', '21', 'PP', 'PE', 'HDPE', 'LDPE', 'ALU', 'FE', 'GL',
@@ -68,10 +88,6 @@ BADGE_LABELS = [
     'TRI', 'INF', 'ECO', 'BIO', 'MAX', 'PRO', 'A+', '41', '05', '02', '04',
     '2026', 'LOT', 'NET', '100%', 'ISO', 'OK', 'NO', 'YES', 'RE', 'CARTON',
 ]
-
-
-def _resolve_fonts(names):
-    return [str(WIN_FONTS / n) for n in names if (WIN_FONTS / n).exists()]
 
 
 def _rounded_rect(x0, y0, x1, y1, r):
@@ -99,11 +115,11 @@ def _sample_knockout_badge(rng, font_path, text, size=256):
     target_h = float(rng.uniform(34.0, 62.0)) if small_mode else float(rng.uniform(68.0, 118.0))
     tgeom = _text_to_geom(font_path, text, target_h, tracking=float(rng.uniform(0.01, 0.09)))
     if tgeom is None:
-        return None
+        return None, {}
     bx0, by0, bx1, by1 = tgeom.bounds
     tw, th = bx1 - bx0, by1 - by0
     if tw < 12 or th < 14 or tw > size * 0.78:
-        return None
+        return None, {}
 
     cx, cy = size * 0.5 + rng.uniform(-12.0, 12.0), size * 0.5 + rng.uniform(-12.0, 12.0)
     # Center text
@@ -111,6 +127,7 @@ def _sample_knockout_badge(rng, font_path, text, size=256):
     pad_x = float(rng.uniform(14.0, 32.0))
     pad_y = float(rng.uniform(12.0, 28.0))
     style = rng.choice(['top_tab_bar', 'rounded_badge', 'pill', 'split_chevron_badge', 'framed_tab'])
+    info = {'style': style, 'text': text, 'target_h': round(target_h, 1), 'text_h': round(float(th), 1)}
 
     rx0, ry0 = cx - tw * 0.5 - pad_x, cy - th * 0.5 - pad_y
     rx1, ry1 = cx + tw * 0.5 + pad_x, cy + th * 0.5 + pad_y
@@ -157,8 +174,8 @@ def _sample_knockout_badge(rng, font_path, text, size=256):
     # Optionally shrink or add slight bottom/top border accent
     out = badge.difference(tgeom).buffer(0)
     if out.is_empty:
-        return None
-    return out
+        return None, info
+    return out, info
 
 
 def _sample_knockout_bin_arrow(rng, size=256):
@@ -347,8 +364,9 @@ def _geom_to_svg(geom):
 def _worker_knockout(job):
     kind, font_path, text, seed = job
     rng = random.Random(seed)
+    info = {}
     if kind == 'knockout_badge_text':
-        geom = _sample_knockout_badge(rng, font_path, text, size=SIZE)
+        geom, info = _sample_knockout_badge(rng, font_path, text, size=SIZE)
     elif kind == 'knockout_icon_bin':
         geom = _sample_knockout_bin_arrow(rng, size=SIZE)
     elif kind == 'triman_arrows':
@@ -365,10 +383,12 @@ def _worker_knockout(job):
     geoms = list(geom.geoms) if hasattr(geom, 'geoms') else [geom]
     yw = union_sdf_and_corners_v9(geoms, SIZE, SIZE)
     xs = []
-    for idx, mode in enumerate(_pick_modes(rng)):
+    modes = _pick_modes(rng)
+    for idx, mode in enumerate(modes):
         apply_dehalo = (idx % 2 == 1) and (mode != 'clean_256')
         xs.append(degrade_v12(svg, SIZE, SIZE, mode, rng, apply_dehalo=apply_dehalo))
-    return [(xs, yw, kind)]
+    info['modes'] = modes
+    return [(xs, yw, kind, info)]
 
 
 def generate_knockout_jobs(fonts, count, seed):
@@ -401,7 +421,7 @@ def save_qc(jobs, out_png, max_samples=12):
         items = _worker_knockout(job)
         if not items:
             continue
-        xs, yw, cat = items[0]
+        xs, yw, cat, _info = items[0]
         seen[cat] = seen.get(cat, 0) + 1
         img = np.clip((1.0 - xs[0][0]) * 255.0, 0, 255).astype(np.uint8)
         sdf = yw[0].astype(np.float32)
@@ -429,7 +449,7 @@ def save_qc(jobs, out_png, max_samples=12):
 def materialize_knockout(out_dir, split_name, jobs, target_targets, workers=12):
     shard_dir = out_dir / f'_shards_{split_name}'
     shard_dir.mkdir(parents=True, exist_ok=True)
-    x_shards, yw_shards, idx_parts, cats_all = [], [], [], []
+    x_shards, yw_shards, idx_parts, cats_all, meta_all = [], [], [], [], []
     c_x, c_yw, c_idx = [], [], []
     yw_cursor, shard_id, done = 0, 0, 0
     import time
@@ -453,14 +473,18 @@ def materialize_knockout(out_dir, split_name, jobs, target_targets, workers=12):
         shard_id += 1
 
     with ProcessPoolExecutor(max_workers=workers, mp_context=mp.get_context('spawn')) as pool:
-        for items in pool.map(_worker_knockout, jobs, chunksize=8):
+        for job, items in zip(jobs, pool.map(_worker_knockout, jobs, chunksize=8)):
             done += 1
-            for xs, yw, cat in items:
+            for xs, yw, cat, info in items:
                 for xi in xs:
                     c_x.append(xi)
                     c_idx.append(yw_cursor)
                     cats_all.append(cat)
                 c_yw.append(yw)
+                co_chu = cat == 'knockout_badge_text'
+                meta_all.append({'i': yw_cursor, 'split': split_name, 'cat': cat, 'seed': job[3],
+                                 'font': Path(job[1]).name if co_chu else None,
+                                 'nhom': CHIA_FONT.nhom_cua(job[1]) if co_chu else None, **info})
                 yw_cursor += 1
             if len(c_x) >= 1200 or len(c_yw) >= 1000:
                 flush()
@@ -477,6 +501,7 @@ def materialize_knockout(out_dir, split_name, jobs, target_targets, workers=12):
     all_idx = np.concatenate(idx_parts, axis=0)
     np.save(out_dir / f'{split_name}_indices.npy', all_idx)
     (out_dir / f'{split_name}_cats.json').write_text(json.dumps(cats_all), encoding='utf-8')
+    ghi_meta_jsonl(out_dir / f'{split_name}_meta.jsonl', meta_all[:int(n_yw)])
     cat_counts = {}
     for c in cats_all:
         cat_counts[c] = cat_counts.get(c, 0) + 1
@@ -488,31 +513,35 @@ def materialize_knockout(out_dir, split_name, jobs, target_targets, workers=12):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--qc-only', action='store_true')
-    parser.add_argument('--qc-out', type=Path, default=Path(r'D:\glyph_vector\v12_multi\data_cache_knockout\qc_knockout.png'))
+    parser.add_argument('--out', type=Path, default=Path(r'D:\glyph_vector\v12_multi\data_cache_knockout_r2'),
+                        help='thư mục ra; mặc định bản r2 (07/12/2026), không ghi đè cache cũ')
+    parser.add_argument('--qc-out', type=Path, default=None)
     parser.add_argument('--workers', type=int, default=12)
+    parser.add_argument('--thu', type=int, default=0, help='chạy thử: số đích mỗi phần (0 = đủ số mặc định)')
     args = parser.parse_args()
 
-    out_dir = Path(r'D:\glyph_vector\v12_multi\data_cache_knockout')
+    out_dir = args.out
+    if (out_dir / 'prep_summary.json').exists() and not args.qc_only:
+        raise SystemExit(f'{out_dir} đã có dữ liệu (prep_summary.json). Không ghi đè; chọn --out khác.')
     out_dir.mkdir(parents=True, exist_ok=True)
+    CHIA_FONT.in_bang()
+    tr_fonts, va_fonts, te_fonts = KNOCKOUT_TRAIN_FONTS, KNOCKOUT_VAL_FONTS, KNOCKOUT_TEST_FONTS
+    n_tr, n_va, n_te = (args.thu,) * 3 if args.thu else (2000, 260, 260)
 
-    tr_fonts = _resolve_fonts(KNOCKOUT_TRAIN_FONTS)
-    va_fonts = _resolve_fonts(KNOCKOUT_VAL_FONTS)
-    te_fonts = _resolve_fonts(KNOCKOUT_TEST_FONTS)
-    assert tr_fonts and va_fonts and te_fonts, f'Missing fonts: {len(tr_fonts)}/{len(va_fonts)}/{len(te_fonts)}'
-
-    train_jobs = generate_knockout_jobs(tr_fonts, count=2000, seed=1301)
+    train_jobs = generate_knockout_jobs(tr_fonts, count=n_tr, seed=1301)
     if args.qc_only:
-        save_qc(train_jobs, args.qc_out, max_samples=12)
+        save_qc(train_jobs, args.qc_out or out_dir / 'qc_knockout.png', max_samples=12)
         return
 
-    val_jobs = generate_knockout_jobs(va_fonts, count=260, seed=1302)
-    test_jobs = generate_knockout_jobs(te_fonts, count=260, seed=1303)
+    val_jobs = generate_knockout_jobs(va_fonts, count=n_va, seed=1302)
+    test_jobs = generate_knockout_jobs(te_fonts, count=n_te, seed=1303)
     print(f'Fonts train/val/test={len(tr_fonts)}/{len(va_fonts)}/{len(te_fonts)}', flush=True)
 
     summary = {
-        'train': materialize_knockout(out_dir, 'train', train_jobs, target_targets=2000, workers=args.workers),
-        'val': materialize_knockout(out_dir, 'val', val_jobs, target_targets=260, workers=args.workers),
-        'test': materialize_knockout(out_dir, 'test', test_jobs, target_targets=260, workers=args.workers),
+        'so_font': CHIA_FONT.meta_font(),
+        'train': materialize_knockout(out_dir, 'train', train_jobs, target_targets=n_tr, workers=args.workers),
+        'val': materialize_knockout(out_dir, 'val', val_jobs, target_targets=n_va, workers=args.workers),
+        'test': materialize_knockout(out_dir, 'test', test_jobs, target_targets=n_te, workers=args.workers),
     }
     (out_dir / 'prep_summary.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')
     print('ALL KNOCKOUT DATA DONE!', json.dumps(summary, indent=2), flush=True)

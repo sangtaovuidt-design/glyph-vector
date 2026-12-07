@@ -28,12 +28,23 @@ from scipy.spatial import cKDTree
 
 SIZE = 256
 ROOT = Path(__file__).resolve().parents[1]
-FONT_SPLITS = {
-    'train': ['arial.ttf', 'arialbd.ttf', 'tahoma.ttf', 'tahomabd.ttf',
-              'verdana.ttf', 'verdanab.ttf'],
-    'val': ['segoeui.ttf', 'segoeuib.ttf'],
-    'test': ['calibri.ttf', 'calibrib.ttf'],
-}
+WIN_FONTS = Path(os.environ.get('WINDIR', r'C:\Windows')) / 'Fonts'
+
+import sys  # noqa: E402
+sys.path.insert(0, str(ROOT / 'hoc_huan_luyen' / 'cong_cu'))
+from font_tu_so import chia_font  # noqa: E402
+
+# MỘT danh sách font; phần train/val/test do sổ font chung quyết (hoc_huan_luyen/so_font.json, BH-001/BH-013).
+# Bản r2 (07/12/2026): Segoe UI (val cũ) đã được train ở các bước trước nên theo sổ về train; val mới là
+# Trebuchet và Candara; thêm Franklin Gothic vào test. Thiếu font thì dừng (BH-006).
+FONT_POOL = [WIN_FONTS / n for n in (
+    'arial.ttf', 'arialbd.ttf', 'tahoma.ttf', 'tahomabd.ttf', 'verdana.ttf', 'verdanab.ttf',
+    'segoeui.ttf', 'segoeuib.ttf',
+    'trebuc.ttf', 'trebucbd.ttf', 'Candara.ttf', 'Candarab.ttf',
+    'calibri.ttf', 'calibrib.ttf', 'framd.ttf',
+)]
+CHIA_FONT = chia_font(FONT_POOL, nguon='v13_corner_pilot', so_nhom_toi_thieu={'val': 2, 'test': 2})
+FONT_SPLITS = {ph: [t[0] for t in CHIA_FONT.danh_sach(ph)] for ph in ('train', 'val', 'test')}
 
 
 class NativePen(BasePen):
@@ -173,15 +184,16 @@ def glyph_contours(font, text, height, cx, cy):
 
 def generate(args):
     args.out.mkdir(parents=True,exist_ok=True)
-    font_root=Path(os.environ.get('WINDIR',r'C:\Windows'))/'Fonts'
     all_meta={}
     preview=[]
     for split,n,seed in [('train',args.train,1301),('val',args.val,1302),('test',args.test,1303)]:
         rng=np.random.default_rng(seed)
-        fonts=[(name,TTFont(font_root/name)) for name in FONT_SPLITS[split] if (font_root/name).exists()]
+        fonts=[(Path(fp).name,TTFont(fp)) for fp in FONT_SPLITS[split]]
         if not fonts:
             raise RuntimeError(f'No fonts for {split}')
         xs,ys,meta=[],[],[]
+        fonts_path=[(Path(fp).name,fp) for fp in FONT_SPLITS[split]]
+        fonts_path=dict(fonts_path)
         for i in range(n):
             inverse=bool(i%2)
             if i%4 != 0:
@@ -214,7 +226,8 @@ def generate(args):
             elif mode=='jpeg':
                 b=io.BytesIO();im.save(b,format='JPEG',quality=int(rng.integers(65,96)));b.seek(0);im=Image.open(b).convert('L')
             xs.append(input_from_gray(im));ys.append(target)
-            meta.append({'font':name,'text':text,'inverse':inverse,'category':category,'degradation':mode})
+            meta.append({'font':name,'nhom':(CHIA_FONT.nhom_cua(dict(fonts_path)[name]) if name in fonts_path else None),
+                         'text':text,'inverse':inverse,'category':category,'degradation':mode})
             if i<12:
                 preview.append((split,im.copy()))
                 (args.out/f'{split}_{i:03d}_gt.svg').write_text(svg)
@@ -232,12 +245,12 @@ def generate(args):
     (args.out/'manifest.json').write_text(json.dumps({'splits':all_meta,'source_user_image_used':False,
         'target_channels':['sdf','true_corner','smooth_curve_band','straight_band'],
         'sdf_distance_note':'distance to native curves sampled at <=0.15 px control-polygon step; approximate',
-        'family_split':'Arial/Tahoma/Verdana train; Segoe UI validation; Calibri test'},indent=2)+'\n')
+        'family_split':'theo sổ font chung (hoc_huan_luyen/so_font.json)','so_font':CHIA_FONT.meta_font()},indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
 
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser()
-    ap.add_argument('--out',type=Path,default=ROOT/'v13_research/data_pilot')
+    ap.add_argument('--out',type=Path,default=ROOT/'v13_research/data_pilot_r2')
     ap.add_argument('--train',type=int,default=128)
     ap.add_argument('--val',type=int,default=32)
     ap.add_argument('--test',type=int,default=32)
