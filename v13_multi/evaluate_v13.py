@@ -138,7 +138,10 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     root = Path(__file__).resolve().parent
     v12_root = root.parent / 'v12_multi'
-    parser.add_argument('--checkpoint', type=Path, default=root / 'run_v13_geoprim' / 'best.pt')
+    # cùng mặc định với infer_v13.py: trộn 50% mốc run_v12 + V14 ep8 (từ tối 07/12/2026); GeoPrim cũ ở
+    # run_v13_geoprim/best.pt. Số cũ trong run_v13_eval đo bằng GeoPrim.
+    parser.add_argument('--checkpoint', type=Path,
+                        default=root.parent / 'v14_multi' / 'run_v14_tron' / 'moc_v14b8_a50.pt')
     parser.add_argument('--out', type=Path, default=root / 'run_v13_eval')
     parser.add_argument('--workers', type=int, default=6)
     parser.add_argument('--splits', nargs='*', default=None)

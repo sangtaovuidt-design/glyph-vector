@@ -126,7 +126,10 @@ if __name__ == '__main__':
     root = Path(__file__).resolve().parent
     v12_root = root.parent / 'v12_multi'
     parser.add_argument('image', type=Path)
-    parser.add_argument('--checkpoint', type=Path, default=root / 'run_v13_geoprim' / 'best.pt')
+    # Mặc định từ tối 07/12/2026 (người dùng duyệt): trộn 50% trọng số mốc run_v12 + V14 lượt hai ep8
+    # (sha256 f79c74f5...). GeoPrim cũ: --checkpoint v13_multi/run_v13_geoprim/best.pt
+    parser.add_argument('--checkpoint', type=Path,
+                        default=root.parent / 'v14_multi' / 'run_v14_tron' / 'moc_v14b8_a50.pt')
     # Mặc định từ 07/12/2026: cấu hình v6 + làm trơn điểm nối (noi_tron_v13). Muốn hậu xử lý cũ:
     # --config v6_multi/run_v6/export_config.json
     parser.add_argument('--config', type=Path, default=root / 'export_config_noi_tron.json')

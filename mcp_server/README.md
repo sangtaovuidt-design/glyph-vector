@@ -1,6 +1,6 @@
 # Glyph Vector V13 MCP Server
 
-Stdio Model Context Protocol (MCP) server exposing the V13 vectorization pipeline (GeoPrim checkpoint `v13_multi/run_v13_geoprim/best.pt` on the `GlyphBoundaryNetV10` architecture, V13 post-processing, and join smoothing; the same pipeline as `v13_multi/infer_v13.py`; switched from V10 on 2026-12-07) so AI assistants (**Antigravity**, **Claude Desktop**, **Claude Code**, **Cursor**) can inspect raster glyph images and generate Adobe Illustrator-ready SVG/PDF curves directly.
+Stdio Model Context Protocol (MCP) server exposing the V13 vectorization pipeline (default checkpoint `v14_multi/run_v14_tron/moc_v14b8_a50.pt` since the evening of 2026-12-07, a 50/50 weight average of the v12 baseline and the V14 retrain; previously GeoPrim `v13_multi/run_v13_geoprim/best.pt`, still selectable with `checkpoint=...`; `GlyphBoundaryNetV10` architecture, V13 post-processing, and join smoothing; the same pipeline as `v13_multi/infer_v13.py`; switched from V10 on 2026-12-07) so AI assistants (**Antigravity**, **Claude Desktop**, **Claude Code**, **Cursor**) can inspect raster glyph images and generate Adobe Illustrator-ready SVG/PDF curves directly.
 
 ## Exposed Tools
 

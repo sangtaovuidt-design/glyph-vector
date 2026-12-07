@@ -1,7 +1,9 @@
 """Stdio MCP server exposing Glyph Vector V13 raster-to-vector tools.
 
-Pipeline (same as v13_multi/infer_v13.py, switched from V10 on 2026-12-07): GeoPrim checkpoint
-(v13_multi/run_v13_geoprim/best.pt, GlyphBoundaryNetV10 architecture), monochrome input cleanup, V13 post-processing
+Pipeline (same as v13_multi/infer_v13.py, switched from V10 on 2026-12-07): checkpoint
+v14_multi/run_v14_tron/moc_v14b8_a50.pt (default since the evening of 2026-12-07: a 50/50 weight average of the v12
+baseline and the V14 retrain at epoch 8; GlyphBoundaryNetV10 architecture; the previous default, GeoPrim, is
+v13_multi/run_v13_geoprim/best.pt and can be passed as checkpoint=...), monochrome input cleanup, V13 post-processing
 (ellipse fit, acute-tip/corner preservation, straight-span cleanup, micro-topology rescue) and join smoothing
 (v13_multi/noi_tron_v13.py, enabled by v13_multi/export_config_noi_tron.json). Pass
 config="D:/glyph_vector/v6_multi/run_v6/export_config.json" to turn join smoothing off. The old V10 pipeline is still
@@ -31,7 +33,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 V13_DIR = REPO_ROOT / 'v13_multi'
 V12_DIR = REPO_ROOT / 'v12_multi'
 PIPELINE = 'v13'
-DEFAULT_CHECKPOINT = V13_DIR / 'run_v13_geoprim' / 'best.pt'
+DEFAULT_CHECKPOINT = REPO_ROOT / 'v14_multi' / 'run_v14_tron' / 'moc_v14b8_a50.pt'
 DEFAULT_CONFIG = V13_DIR / 'export_config_noi_tron.json'
 
 # V13 modules import V12 helpers (metrics, model_v10, infer_v12) by bare name: keep v10_multi off sys.path so the
@@ -96,7 +98,9 @@ def _compute_page_metrics(page_svg: str, gray_gt: Image.Image) -> dict:
 
 @mcp.tool()
 def get_model_info(checkpoint: str = '', config: str = '') -> dict:
-    """Return the loaded checkpoint (GeoPrim by default), device, parameter count, pipeline and export config."""
+    """Return the loaded checkpoint (50/50 v12-baseline + V14 weight blend by default), device, parameter count,
+    pipeline and export config. 'blend' is set when the checkpoint is a weight average (revision/epoch then describe
+    the fine-tuned side of the blend)."""
     ckpt_p = _resolve_checkpoint(checkpoint)
     cfg_p = _resolve_config(config)
     _, device, bundle, sha, params = _get_model(ckpt_p)
@@ -107,6 +111,7 @@ def get_model_info(checkpoint: str = '', config: str = '') -> dict:
         'checkpoint_sha256': sha,
         'revision': bundle.get('revision'),
         'epoch': bundle.get('epoch'),
+        'blend': bundle.get('tron'),
         'parameters': params,
         'device': str(device),
         'cuda_available': bool(torch.cuda.is_available()),
