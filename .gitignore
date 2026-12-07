@@ -49,3 +49,10 @@ hoc_huan_luyen/font_ofl/
 **/data_cache_*_r2/
 v13_research/data_pilot_r2/
 _tam_thu_r2/
+
+# V14: chỉ commit best/last, lịch sử, tóm tắt; bỏ checkpoint từng epoch, trạng thái resume, lần chạy thử
+v14_multi/run_*/ep_*.pt
+v14_multi/run_*/trang_thai_resume.pt
+v14_multi/run_v14_thu/
+# Bản chép ảnh nguồn của ca khóa (ảnh của người dùng, không đưa lên git)
+hoc_huan_luyen/ca_khoa_anh/

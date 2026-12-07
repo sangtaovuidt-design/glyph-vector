@@ -1,0 +1,57 @@
+{
+  "ghi_chu": "Ca khóa: ảnh thật của người dùng, chạy lại ở mỗi lần đổi model hay hậu xử lý (quy_tac_huan_luyen.md mục 5). Lệnh: hoc_huan_luyen/cong_cu/chay_ca_khoa.py. Vùng tính theo tọa độ pixel ảnh gốc (= tọa độ SVG trang). Ngưỡng hiệu chỉnh ngày 07/12/2026 trên V10, V12-Embassy (đã biết sai, QC.txt của CA-001) và V13-GeoPrim; số đo tái hiện đúng QC cũ (54.4°, 46.1/49.3/50.8°, 6.4°). Đạt các phép kiểm chưa đủ để đặt da_sua: người dùng phải xem bằng mắt (SKILL.md mục C.5).",
+  "nguong": {
+    "muot_toi_da_do": 8.0,
+    "thang_toi_da_do": 2.0,
+    "goc_that_tu_do": 60.0,
+    "bo_toi_da_do": 30.0,
+    "cong_vong_toi_da_px": 0.3,
+    "lech_ngang_doc_toi_da_do": 1.0,
+    "khung_tu_do": 8.0,
+    "khung_den_do": 45.0
+  },
+  "giai_thich_loai": {
+    "muot": "mọi điểm nối trong vùng gãy không quá muot_toi_da_do (đường cong phải liền mạch G1)",
+    "thang_va_goc": "mọi điểm nối hoặc thẳng tiếp (≤ thang_toi_da_do) hoặc là góc thật (≥ goc_that_tu_do); đoạn cong không võng quá cong_vong_toi_da_px; đoạn thẳng dài hơn 4 px không vừa lệch ngang/dọc quá lech_ngang_doc_toi_da_do vừa lệch ngang quá cong_vong_toi_da_px trên cả đoạn; số góc thật đúng bằng so_goc",
+    "bo": "không điểm nối nào gãy quá bo_toi_da_do (góc bo không bị làm nhọn)",
+    "con_nhon": "ít nhất it_nhat điểm nối gãy từ goc_that_tu_do (phép đối chứng: góc nhọn đúng không bị làm tròn)"
+  },
+  "ca": [
+    {
+      "id": "gemini_m8w7",
+      "ca_lam_sai": "CA-001",
+      "anh": "C:/Users/Admin/Downloads/Gemini_Generated_Image_m8w7ckm8w7ckm8w7.tif",
+      "sha256": "ecdc7843e430a0bf99c85f637025a4516708d15ba093f2c1bfdb51a72f1043f4",
+      "kiem": [
+        {"ten": "R_long_trong", "loai": "muot", "vung": [726, 100, 739, 124], "phong": 14,
+         "nguon": "CA-001, lời người dùng: lòng chữ R gãy tiếp tuyến ở chỗ phải cong mượt. V10 54.4°, V12 46.1/49.3°."},
+        {"ten": "R_vai_trong", "loai": "muot", "vung": [726, 126, 733.5, 136], "phong": 14,
+         "nguon": "CA-001 (QC.txt): vai cong bên trong nối xuống chân R. V12 50.8°. Vùng tránh góc thật chỗ bụng R gặp chân (khoảng 734.5, 124.5)."},
+        {"ten": "R_bung_ngoai", "loai": "muot", "vung": [735, 95, 748, 122], "phong": 14,
+         "nguon": "Cùng loại lỗi với lòng R, phía ngoài bụng chữ (đo 07/12/2026: V13-GeoPrim 11.7°)."},
+        {"ten": "F_thang_vuong", "loai": "thang_va_goc", "vung": [682, 95, 712, 153], "so_goc": 10, "phong": 9,
+         "nguon": "CA-001, lời người dùng: cạnh ngang chữ F bị tách thành hai đoạn L (gãy 6.4°) và nghiêng; F phải thẳng và vuông."},
+        {"ten": "nap_thung_bo_trong", "loai": "bo", "vung": [1133, 244, 1154, 261], "phong": 18,
+         "nguon": "CA-001, lời người dùng: góc bo trong của nắp thùng bị làm nhọn. V10 92.2°, V12 89.3°."},
+        {"ten": "mui_ten_nhon", "loai": "con_nhon", "vung": [404, 205, 526, 286], "it_nhat": 6, "phong": 4,
+         "nguon": "Đối chứng (QC.txt): đầu mũi tên phải còn nhọn; V10, V12, V13-GeoPrim đều có 6 góc > 60°."}
+      ]
+    },
+    {
+      "id": "thetys_xanh",
+      "ca_lam_sai": null,
+      "anh": "C:/Users/Admin/Downloads/Thetys_Xanh.tif",
+      "sha256": "4e808ccfcbe575f8c401bb99eb1ea0af741fdeef0bd1d1ff5105e41c0509d165",
+      "kiem": [],
+      "ghi_chu": "Chưa có vùng kiểm do người dùng chỉ ra: chỉ đo số liệu toàn trang và xuất ảnh so cạnh nhau để xem bằng mắt."
+    },
+    {
+      "id": "sdasdascx",
+      "ca_lam_sai": null,
+      "anh": "C:/Users/Admin/Downloads/SDASDASCX.tif",
+      "sha256": "61952345e451797a53dab4b78eb375f39289804c9b9cf896f01ec79d8c4747a4",
+      "kiem": [],
+      "ghi_chu": "Bodoni + Embassy BT nối nét + slab, 2480x3508 300 DPI. Chưa có vùng kiểm do người dùng chỉ ra."
+    }
+  ]
+}
