@@ -35,12 +35,14 @@ from v7_shaping import get_font_bundle, shape_text_runs
 WIN_FONTS = Path(r'C:\Windows\Fonts')
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'hoc_huan_luyen' / 'cong_cu'))
-from font_tu_so import chia_font, ghi_meta_jsonl  # noqa: E402
+from font_tu_so import KIRIN_CO_BAN, chia_font, ghi_meta_jsonl  # noqa: E402
 
 # MỘT danh sách cặp (đậm, thường, nhãn), không chia phần. Phần train/val/test do sổ font chung quyết
 # (hoc_huan_luyen/so_font.json, BH-001/BH-013); hai font của một cặp phải cùng nhóm; thiếu font thì dừng (BH-006).
-# Bản r2 (07/12/2026): các cặp Montserrat/Artifakt/Segoe/Swiss/Futura ở val/test cũ nay theo sổ về train;
+# Bản r2 (07/12/2026): các cặp Montserrat/Artifakt/Segoe/Swiss ở val/test cũ nay theo sổ về train;
 # Calibri về test; thêm cặp val/test có chữ Kirin từ sổ.
+# Bỏ 2 cặp Futura BT (07/12/2026, người dùng duyệt): Futura Md/Bk BT không có chữ Kirin nào, script thay bằng
+# dấu cách nên mẫu chỉ còn chữ Latin (BH-018). Mọi font phải có đủ KIRIN_CO_BAN, thiếu thì dừng.
 FONT_PAIRS = [
     (WIN_FONTS / 'Montserrat-Bold.ttf', WIN_FONTS / 'Montserrat-Regular.ttf', 'montserrat_main'),
     (WIN_FONTS / 'Montserrat-ExtraBold.ttf', WIN_FONTS / 'Montserrat-Regular.ttf', 'montserrat_xbold'),
@@ -63,8 +65,6 @@ FONT_PAIRS = [
     (WIN_FONTS / 'tahomabd.ttf', WIN_FONTS / 'tahoma.ttf', 'tahoma'),
     (WIN_FONTS / 'verdanab.ttf', WIN_FONTS / 'verdana.ttf', 'verdana'),
     (WIN_FONTS / 'corbelb.ttf', WIN_FONTS / 'corbel.ttf', 'corbel'),
-    (WIN_FONTS / 'Futura Md BT Bold.ttf', WIN_FONTS / 'Futura Bk BT Book.ttf', 'futura_bt'),
-    (WIN_FONTS / 'Futura Md BT Medium.ttf', WIN_FONTS / 'Futura Bk BT Book Italic.ttf', 'futura_bt_italic'),
     # val theo sổ (có chữ Kirin)
     (WIN_FONTS / 'trebucbd.ttf', WIN_FONTS / 'trebuc.ttf', 'trebuchet'),
     (WIN_FONTS / 'Oswald-Bold.ttf', WIN_FONTS / 'Oswald-Regular.ttf', 'oswald'),
@@ -80,7 +80,7 @@ FONT_PAIRS = [
 ]
 
 CHIA_FONT = chia_font(FONT_PAIRS, nguon='cyrpack', so_font_moi_muc=2, so_nhom_toi_thieu={'val': 3, 'test': 3},
-                      chi_so_loai=99)
+                      chi_so_loai=99, ky_tu_can=KIRIN_CO_BAN)
 FONT_PAIRS_TRAIN = CHIA_FONT.danh_sach('train')
 FONT_PAIRS_VAL = CHIA_FONT.danh_sach('val')
 FONT_PAIRS_TEST = CHIA_FONT.danh_sach('test')

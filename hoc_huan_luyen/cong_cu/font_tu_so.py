@@ -13,6 +13,9 @@ Cách dùng trong script:
     TRAIN = CHIA.danh_sach('train')        # [(đường_dẫn_kho, 'neg_sans'), ...]
     CHIA.nhom_cua(duong_dan)               # id nhóm, để ghi meta từng mẫu
     CHIA.in_bang()                         # bảng phủ: phần x loại -> số nhóm / số file
+
+Bộ dữ liệu cần một bộ chữ riêng thì truyền ky_tu_can (vd. KIRIN_CO_BAN cho cyrpack): font nào thiếu dù một ký tự
+cũng dừng, vì script sinh dữ liệu thay ký tự thiếu bằng dấu cách mà không báo (BH-018: Futura BT không có Kirin).
 """
 import hashlib
 import json
@@ -23,6 +26,7 @@ from pathlib import Path
 GOC = Path(__file__).resolve().parents[2]
 _DA_KIEM_ENV = 'FONT_TU_SO_DA_KIEM'  # tiến trình con (spawn) không phải băm lại
 PHAN = ('train', 'val', 'test')
+KIRIN_CO_BAN = ''.join(chr(c) for c in range(0x410, 0x450))  # А..я, 64 chữ
 
 
 class LoiSoFont(RuntimeError):
@@ -101,11 +105,21 @@ def tra_font(ten, goc=GOC):
             'loai': n['loai'], 'sha256': r['sha256'], 'he_chu': r.get('he_chu', {})}
 
 
+def thieu_ky_tu(duong_dan, ky_tu):
+    """Các ký tự trong ky_tu mà font không có trong cmap (font đầu tiên nếu là .ttc)."""
+    from fontTools.ttLib import TTFont
+    cmap = TTFont(str(duong_dan), fontNumber=0, lazy=True).getBestCmap() or {}
+    if not isinstance(cmap, dict):  # fontTools giả (stub của kiem_ro_ri_font khi máy không có fontTools)
+        raise ImportError('fontTools không dùng được')
+    return ''.join(ch for ch in dict.fromkeys(ky_tu) if not ch.isspace() and ord(ch) not in cmap)
+
+
 class ChiaFont:
-    def __init__(self, muc, nguon, phien_ban):
+    def __init__(self, muc, nguon, phien_ban, ky_tu_can=''):
         self.muc = muc            # list dict: {'fonts': [info...], 'them': tuple, 'phan': str}
         self.nguon = nguon
         self.phien_ban = phien_ban
+        self.ky_tu_can = ky_tu_can
         self._nhom = {}
         for m in muc:
             for f in m['fonts']:
@@ -140,17 +154,17 @@ class ChiaFont:
 
     def meta_font(self):
         """Ghi vào prep_summary: danh sách font từng phần kèm nhóm, sha256, nguồn gốc."""
-        return {'phien_ban_so_font': self.phien_ban, 'nguon': self.nguon,
-                'font': {ph: [{'file': [f['file'] for f in m['fonts']], 'nhom': m['fonts'][0]['nhom'],
+        return {'phien_ban_so_font': self.phien_ban, 'nguon': self.nguon, 'ky_tu_can': self.ky_tu_can,
+                'font':{ph: [{'file': [f['file'] for f in m['fonts']], 'nhom': m['fonts'][0]['nhom'],
                                'sha256': [f['sha256'] for f in m['fonts']], 'goc': [f['goc'] for f in m['fonts']],
                                'them': list(m['them'])} for m in self.muc if m['phan'] == ph] for ph in PHAN}}
 
 
-def chia_font(danh_sach, nguon, so_font_moi_muc=1, so_nhom_toi_thieu=None, chi_so_loai=0, goc=GOC):
+def chia_font(danh_sach, nguon, so_font_moi_muc=1, so_nhom_toi_thieu=None, chi_so_loai=0, ky_tu_can='', goc=GOC):
     """danh_sach: mỗi mục là đường dẫn, hoặc tuple (font_1, ..., font_k, *them) với k = so_font_moi_muc.
 
     Các font trong một mục (cặp đậm/thường của cyrpack) phải cùng nhóm. so_nhom_toi_thieu: {'val': 2, 'test': 2}
-    áp cho mọi loại mẫu (them[chi_so_loai]) có mặt ở train.
+    áp cho mọi loại mẫu (them[chi_so_loai]) có mặt ở train. ky_tu_can: mọi font phải có đủ các ký tự này.
     """
     so = nap_so(goc)[0]
     # Tiến trình con (spawn) thừa hưởng biến môi trường có PID của tiến trình cha đã kiểm: khỏi băm lại.
@@ -175,10 +189,19 @@ def chia_font(danh_sach, nguon, so_font_moi_muc=1, so_nhom_toi_thieu=None, chi_s
                 if f['kho'] not in da_kiem and _sha(f['kho']) != f['sha256']:
                     loi.append(f"{f['kho']}: sha256 khác sổ. Chạy lại so_font.py chep.")
                 da_kiem.add(f['kho'])
+        if ky_tu_can and kiem_sha:
+            try:
+                for f in fonts:
+                    thieu = thieu_ky_tu(f['kho'], ky_tu_can)
+                    if thieu:
+                        loi.append(f"{f['file']}: thiếu {len(thieu)} ký tự bộ dữ liệu cần ({thieu[:12]}...). "
+                                   'Script sẽ thay chúng bằng dấu cách mà không báo; bỏ font khỏi script.')
+            except ImportError:
+                print(f'[font_tu_so] {nguon}: không có fontTools, chưa kiểm được bộ chữ cần.')
         muc.append({'fonts': fonts, 'them': them, 'phan': fonts[0]['phan']})
     if loi:
         raise LoiSoFont(f'{nguon}: {len(loi)} lỗi font\n  - ' + '\n  - '.join(loi))
-    chia = ChiaFont(muc, nguon, so.get('phien_ban'))
+    chia = ChiaFont(muc, nguon, so.get('phien_ban'), ky_tu_can)
     if so_nhom_toi_thieu:
         bang = chia.bang_phu(chi_so_loai)
         thieu = [f'{ph}/{lm}: {bang[ph].get(lm, (0, 0))[0]} nhóm (cần {can})'
