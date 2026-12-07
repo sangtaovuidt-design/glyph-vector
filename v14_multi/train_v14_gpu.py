@@ -201,7 +201,10 @@ def main(a):
     for c in caches:
         if not (c / 'train_x.npy').exists():
             raise SystemExit(f'Thiếu cache {c}')
-    so_moi_bo = [n if not a.thu else 48 for _, _, n in TRON]
+    doi = dict(s.split('=') for s in a.so_anh)
+    if set(doi) - {t for t, _, _ in TRON}:
+        raise SystemExit(f'--so-anh: tên bộ lạ {sorted(set(doi) - {t for t, _, _ in TRON})}')
+    so_moi_bo = [48 if a.thu else int(doi.get(t, n)) for t, _, n in TRON]
     ds = TronDataset(caches)
     sampler = TronSampler(ds.offset, so_moi_bo, seed=1400)
     kw = dict(batch_size=a.batch_size, num_workers=a.num_workers, pin_memory=(device.type == 'cuda'),
@@ -348,6 +351,7 @@ if __name__ == '__main__':
     ap.add_argument('--l2sp', type=float, default=150.0)
     ap.add_argument('--l2sp-goc', type=float, default=0.5, help='lực neo corner head trên mỗi phần tử, so với thân')
     ap.add_argument('--chon-hon', type=float, default=0.0005, help='điểm phải hơn best bấy nhiêu mới đổi sang epoch sau')
+    ap.add_argument('--so-anh', nargs='*', default=[], help='đổi số ảnh mỗi epoch của một bộ, vd v8=6000 v11_blur=9000')
     ap.add_argument('--num-workers', type=int, default=4)
     ap.add_argument('--resume', action='store_true')
     ap.add_argument('--thu', action='store_true', help='chạy thử: 48 ảnh mỗi bộ, kiểm 16 nhãn mỗi tập')

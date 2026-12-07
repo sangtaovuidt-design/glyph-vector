@@ -1,0 +1,595 @@
+{
+ "hau_xu_ly": "c394a656b236",
+ "nguong": {
+  "muot_toi_da_do": 8.0,
+  "thang_toi_da_do": 2.0,
+  "goc_that_tu_do": 60.0,
+  "bo_toi_da_do": 30.0,
+  "cong_vong_toi_da_px": 0.3,
+  "lech_ngang_doc_toi_da_do": 1.0,
+  "khung_tu_do": 8.0,
+  "khung_den_do": 45.0
+ },
+ "ca": {
+  "gemini_m8w7": {
+   "ban": {
+    "moc_v12": {
+     "svg": "D:\\glyph_vector\\hoc_huan_luyen\\dem_ket_qua\\ca_khoa\\65317f97ea6931ae_hxlc394a656b236\\gemini_m8w7_page.svg",
+     "kiem": {
+      "R_long_trong": {
+       "so_diem_noi": 4,
+       "gay_lon_nhat": 23.01932591463084,
+       "diem_truot": [
+        [
+         735.275274,
+         123.592656,
+         13.37338926625027
+        ],
+        [
+         732.853773,
+         108.952401,
+         23.01932591463084
+        ]
+       ],
+       "dat": false
+      },
+      "R_vai_trong": {
+       "so_diem_noi": 2,
+       "gay_lon_nhat": 16.065876405508035,
+       "diem_truot": [
+        [
+         731.795941,
+         130.73932,
+         16.065876405508035
+        ]
+       ],
+       "dat": false
+      },
+      "R_bung_ngoai": {
+       "so_diem_noi": 1,
+       "gay_lon_nhat": 11.955047685226752,
+       "diem_truot": [
+        [
+         740.002851,
+         112.282283,
+         11.955047685226752
+        ]
+       ],
+       "dat": false
+      },
+      "F_thang_vuong": {
+       "so_diem_noi": 12,
+       "gay_lon_nhat": 90.25055240312817,
+       "diem_truot": [
+        [
+         692.890215,
+         106.102122,
+         12.309181289010814
+        ],
+        [
+         689.725617,
+         149.968999,
+         6.345187534208501
+        ]
+       ],
+       "so_goc_that": 10,
+       "doan_cong_vong": [],
+       "doan_lech": [],
+       "dat": false
+      },
+      "nap_thung_bo_trong": {
+       "so_diem_noi": 2,
+       "gay_lon_nhat": 2.2918011669100355,
+       "diem_truot": [],
+       "dat": true
+      },
+      "mui_ten_nhon": {
+       "so_diem_noi": 7,
+       "gay_lon_nhat": 131.9645730208181,
+       "diem_truot": [],
+       "so_goc_that": 6,
+       "dat": true
+      }
+     },
+     "toan_trang": {
+      "so_doan": 314,
+      "so_C": 148,
+      "so_L": 166,
+      "diem_noi_khung_8_45": 33,
+      "loi_tay_nam": 0,
+      "fallback_thanh_phan": 0
+     }
+    },
+    "geoprim": {
+     "svg": "D:\\glyph_vector\\hoc_huan_luyen\\dem_ket_qua\\ca_khoa\\2cbe0c052cd8a1c9_hxlc394a656b236\\gemini_m8w7_page.svg",
+     "kiem": {
+      "R_long_trong": {
+       "so_diem_noi": 4,
+       "gay_lon_nhat": 22.93598598836565,
+       "diem_truot": [
+        [
+         735.245183,
+         123.556426,
+         14.987905986838134
+        ],
+        [
+         732.85617,
+         108.944989,
+         22.93598598836565
+        ]
+       ],
+       "dat": false
+      },
+      "R_vai_trong": {
+       "so_diem_noi": 2,
+       "gay_lon_nhat": 15.532846316593098,
+       "diem_truot": [
+        [
+         731.78746,
+         130.746577,
+         15.532846316593098
+        ]
+       ],
+       "dat": false
+      },
+      "R_bung_ngoai": {
+       "so_diem_noi": 1,
+       "gay_lon_nhat": 11.716539376899137,
+       "diem_truot": [
+        [
+         739.99404,
+         112.255559,
+         11.716539376899137
+        ]
+       ],
+       "dat": false
+      },
+      "F_thang_vuong": {
+       "so_diem_noi": 12,
+       "gay_lon_nhat": 91.0498838108953,
+       "diem_truot": [
+        [
+         692.876119,
+         106.100327,
+         13.620579983983404
+        ],
+        [
+         689.495236,
+         149.962978,
+         6.42763103034526
+        ]
+       ],
+       "so_goc_that": 10,
+       "doan_cong_vong": [],
+       "doan_lech": [],
+       "dat": false
+      },
+      "nap_thung_bo_trong": {
+       "so_diem_noi": 2,
+       "gay_lon_nhat": 0.3894844530547736,
+       "diem_truot": [],
+       "dat": true
+      },
+      "mui_ten_nhon": {
+       "so_diem_noi": 7,
+       "gay_lon_nhat": 132.32190898780664,
+       "diem_truot": [],
+       "so_goc_that": 6,
+       "dat": true
+      }
+     },
+     "toan_trang": {
+      "so_doan": 320,
+      "so_C": 150,
+      "so_L": 170,
+      "diem_noi_khung_8_45": 32,
+      "loi_tay_nam": 0,
+      "fallback_thanh_phan": 0
+     }
+    },
+    "v14b_ep01": {
+     "svg": "D:\\glyph_vector\\hoc_huan_luyen\\dem_ket_qua\\ca_khoa\\41676ea93ed2c4a4_hxlc394a656b236\\gemini_m8w7_page.svg",
+     "kiem": {
+      "R_long_trong": {
+       "so_diem_noi": 4,
+       "gay_lon_nhat": 21.248621742305115,
+       "diem_truot": [
+        [
+         735.297665,
+         123.549149,
+         11.531525830523258
+        ],
+        [
+         732.908458,
+         109.118929,
+         21.248621742305115
+        ]
+       ],
+       "dat": false
+      },
+      "R_vai_trong": {
+       "so_diem_noi": 2,
+       "gay_lon_nhat": 15.54399569161491,
+       "diem_truot": [
+        [
+         731.818165,
+         130.799658,
+         15.54399569161491
+        ]
+       ],
+       "dat": false
+      },
+      "R_bung_ngoai": {
+       "so_diem_noi": 1,
+       "gay_lon_nhat": 11.790653998974763,
+       "diem_truot": [
+        [
+         739.99955,
+         112.233631,
+         11.790653998974763
+        ]
+       ],
+       "dat": false
+      },
+      "F_thang_vuong": {
+       "so_diem_noi": 12,
+       "gay_lon_nhat": 90.0,
+       "diem_truot": [
+        [
+         692.881771,
+         106.132909,
+         11.24200032761029
+        ],
+        [
+         689.711827,
+         149.975361,
+         6.6738559402929365
+        ]
+       ],
+       "so_goc_that": 10,
+       "doan_cong_vong": [],
+       "doan_lech": [],
+       "dat": false
+      },
+      "nap_thung_bo_trong": {
+       "so_diem_noi": 2,
+       "gay_lon_nhat": 0.7456357483419546,
+       "diem_truot": [],
+       "dat": true
+      },
+      "mui_ten_nhon": {
+       "so_diem_noi": 7,
+       "gay_lon_nhat": 131.84595575485773,
+       "diem_truot": [],
+       "so_goc_that": 6,
+       "dat": true
+      }
+     },
+     "toan_trang": {
+      "so_doan": 319,
+      "so_C": 154,
+      "so_L": 165,
+      "diem_noi_khung_8_45": 37,
+      "loi_tay_nam": 0,
+      "fallback_thanh_phan": 0
+     }
+    },
+    "v14b_ep08": {
+     "svg": "D:\\glyph_vector\\hoc_huan_luyen\\dem_ket_qua\\ca_khoa\\debd1e987ab39fdb_hxlc394a656b236\\gemini_m8w7_page.svg",
+     "kiem": {
+      "R_long_trong": {
+       "so_diem_noi": 4,
+       "gay_lon_nhat": 23.226575865660376,
+       "diem_truot": [
+        [
+         735.313425,
+         123.513498,
+         10.789080722570672
+        ],
+        [
+         732.857292,
+         108.945021,
+         23.226575865660376
+        ]
+       ],
+       "dat": false
+      },
+      "R_vai_trong": {
+       "so_diem_noi": 2,
+       "gay_lon_nhat": 15.393055086126592,
+       "diem_truot": [
+        [
+         731.819076,
+         130.785642,
+         15.393055086126592
+        ]
+       ],
+       "dat": false
+      },
+      "R_bung_ngoai": {
+       "so_diem_noi": 1,
+       "gay_lon_nhat": 11.64223419205632,
+       "diem_truot": [
+        [
+         739.996054,
+         112.1824,
+         11.64223419205632
+        ]
+       ],
+       "dat": false
+      },
+      "F_thang_vuong": {
+       "so_diem_noi": 13,
+       "gay_lon_nhat": 90.75695339126881,
+       "diem_truot": [
+        [
+         706.938551,
+         126.435917,
+         11.394488295432422
+        ],
+        [
+         692.872949,
+         106.14681,
+         11.071303866969474
+        ],
+        [
+         689.723223,
+         149.968363,
+         6.729495461158361
+        ]
+       ],
+       "so_goc_that": 10,
+       "doan_cong_vong": [],
+       "doan_lech": [],
+       "dat": false
+      },
+      "nap_thung_bo_trong": {
+       "so_diem_noi": 2,
+       "gay_lon_nhat": 21.003212106656285,
+       "diem_truot": [],
+       "dat": true
+      },
+      "mui_ten_nhon": {
+       "so_diem_noi": 7,
+       "gay_lon_nhat": 131.73595057956481,
+       "diem_truot": [],
+       "so_goc_that": 6,
+       "dat": true
+      }
+     },
+     "toan_trang": {
+      "so_doan": 311,
+      "so_C": 147,
+      "so_L": 164,
+      "diem_noi_khung_8_45": 45,
+      "loi_tay_nam": 0,
+      "fallback_thanh_phan": 0
+     }
+    },
+    "v14b_ep08c": {
+     "svg": "D:\\glyph_vector\\hoc_huan_luyen\\dem_ket_qua\\ca_khoa\\1ac04838094aa1aa_hxlc394a656b236\\gemini_m8w7_page.svg",
+     "kiem": {
+      "R_long_trong": {
+       "so_diem_noi": 4,
+       "gay_lon_nhat": 23.226575865660376,
+       "diem_truot": [
+        [
+         735.313425,
+         123.513498,
+         10.789080722570672
+        ],
+        [
+         732.857292,
+         108.945021,
+         23.226575865660376
+        ]
+       ],
+       "dat": false
+      },
+      "R_vai_trong": {
+       "so_diem_noi": 2,
+       "gay_lon_nhat": 15.393055086126592,
+       "diem_truot": [
+        [
+         731.819076,
+         130.785642,
+         15.393055086126592
+        ]
+       ],
+       "dat": false
+      },
+      "R_bung_ngoai": {
+       "so_diem_noi": 1,
+       "gay_lon_nhat": 11.64223419205632,
+       "diem_truot": [
+        [
+         739.996054,
+         112.1824,
+         11.64223419205632
+        ]
+       ],
+       "dat": false
+      },
+      "F_thang_vuong": {
+       "so_diem_noi": 13,
+       "gay_lon_nhat": 90.75695339126881,
+       "diem_truot": [
+        [
+         706.938551,
+         126.435917,
+         11.394488295432422
+        ],
+        [
+         692.872949,
+         106.14681,
+         11.071303866969474
+        ],
+        [
+         689.723223,
+         149.968363,
+         6.729495461158361
+        ]
+       ],
+       "so_goc_that": 10,
+       "doan_cong_vong": [],
+       "doan_lech": [],
+       "dat": false
+      },
+      "nap_thung_bo_trong": {
+       "so_diem_noi": 2,
+       "gay_lon_nhat": 21.003212106656285,
+       "diem_truot": [],
+       "dat": true
+      },
+      "mui_ten_nhon": {
+       "so_diem_noi": 7,
+       "gay_lon_nhat": 131.73595057956481,
+       "diem_truot": [],
+       "so_goc_that": 6,
+       "dat": true
+      }
+     },
+     "toan_trang": {
+      "so_doan": 311,
+      "so_C": 147,
+      "so_L": 164,
+      "diem_noi_khung_8_45": 45,
+      "loi_tay_nam": 0,
+      "fallback_thanh_phan": 0
+     }
+    }
+   },
+   "anh_so_sanh": "_tam_thu_r2\\ca_khoa_v14b_c\\gemini_m8w7__moc_v12_geoprim_v14b_ep01_v14b_ep08_v14b_ep08c.png"
+  },
+  "thetys_xanh": {
+   "ban": {
+    "moc_v12": {
+     "svg": "D:\\glyph_vector\\hoc_huan_luyen\\dem_ket_qua\\ca_khoa\\65317f97ea6931ae_hxlc394a656b236\\thetys_xanh_page.svg",
+     "kiem": {},
+     "toan_trang": {
+      "so_doan": 426,
+      "so_C": 307,
+      "so_L": 119,
+      "diem_noi_khung_8_45": 30,
+      "loi_tay_nam": 0,
+      "fallback_thanh_phan": 0
+     }
+    },
+    "geoprim": {
+     "svg": "D:\\glyph_vector\\hoc_huan_luyen\\dem_ket_qua\\ca_khoa\\2cbe0c052cd8a1c9_hxlc394a656b236\\thetys_xanh_page.svg",
+     "kiem": {},
+     "toan_trang": {
+      "so_doan": 416,
+      "so_C": 297,
+      "so_L": 119,
+      "diem_noi_khung_8_45": 31,
+      "loi_tay_nam": 0,
+      "fallback_thanh_phan": 0
+     }
+    },
+    "v14b_ep01": {
+     "svg": "D:\\glyph_vector\\hoc_huan_luyen\\dem_ket_qua\\ca_khoa\\41676ea93ed2c4a4_hxlc394a656b236\\thetys_xanh_page.svg",
+     "kiem": {},
+     "toan_trang": {
+      "so_doan": 415,
+      "so_C": 296,
+      "so_L": 119,
+      "diem_noi_khung_8_45": 25,
+      "loi_tay_nam": 0,
+      "fallback_thanh_phan": 0
+     }
+    },
+    "v14b_ep08": {
+     "svg": "D:\\glyph_vector\\hoc_huan_luyen\\dem_ket_qua\\ca_khoa\\debd1e987ab39fdb_hxlc394a656b236\\thetys_xanh_page.svg",
+     "kiem": {},
+     "toan_trang": {
+      "so_doan": 423,
+      "so_C": 301,
+      "so_L": 122,
+      "diem_noi_khung_8_45": 29,
+      "loi_tay_nam": 0,
+      "fallback_thanh_phan": 0
+     }
+    },
+    "v14b_ep08c": {
+     "svg": "D:\\glyph_vector\\hoc_huan_luyen\\dem_ket_qua\\ca_khoa\\1ac04838094aa1aa_hxlc394a656b236\\thetys_xanh_page.svg",
+     "kiem": {},
+     "toan_trang": {
+      "so_doan": 427,
+      "so_C": 304,
+      "so_L": 123,
+      "diem_noi_khung_8_45": 33,
+      "loi_tay_nam": 0,
+      "fallback_thanh_phan": 0
+     }
+    }
+   },
+   "anh_so_sanh": "_tam_thu_r2\\ca_khoa_v14b_c\\thetys_xanh__moc_v12_geoprim_v14b_ep01_v14b_ep08_v14b_ep08c.png"
+  },
+  "sdasdascx": {
+   "ban": {
+    "moc_v12": {
+     "svg": "D:\\glyph_vector\\hoc_huan_luyen\\dem_ket_qua\\ca_khoa\\65317f97ea6931ae_hxlc394a656b236\\sdasdascx_page.svg",
+     "kiem": {},
+     "toan_trang": {
+      "so_doan": 1416,
+      "so_C": 1003,
+      "so_L": 413,
+      "diem_noi_khung_8_45": 105,
+      "loi_tay_nam": 0,
+      "fallback_thanh_phan": 0
+     }
+    },
+    "geoprim": {
+     "svg": "D:\\glyph_vector\\hoc_huan_luyen\\dem_ket_qua\\ca_khoa\\2cbe0c052cd8a1c9_hxlc394a656b236\\sdasdascx_page.svg",
+     "kiem": {},
+     "toan_trang": {
+      "so_doan": 1516,
+      "so_C": 1020,
+      "so_L": 496,
+      "diem_noi_khung_8_45": 107,
+      "loi_tay_nam": 0,
+      "fallback_thanh_phan": 0
+     }
+    },
+    "v14b_ep01": {
+     "svg": "D:\\glyph_vector\\hoc_huan_luyen\\dem_ket_qua\\ca_khoa\\41676ea93ed2c4a4_hxlc394a656b236\\sdasdascx_page.svg",
+     "kiem": {},
+     "toan_trang": {
+      "so_doan": 1609,
+      "so_C": 1104,
+      "so_L": 505,
+      "diem_noi_khung_8_45": 138,
+      "loi_tay_nam": 0,
+      "fallback_thanh_phan": 0
+     }
+    },
+    "v14b_ep08": {
+     "svg": "D:\\glyph_vector\\hoc_huan_luyen\\dem_ket_qua\\ca_khoa\\debd1e987ab39fdb_hxlc394a656b236\\sdasdascx_page.svg",
+     "kiem": {},
+     "toan_trang": {
+      "so_doan": 1615,
+      "so_C": 1139,
+      "so_L": 476,
+      "diem_noi_khung_8_45": 138,
+      "loi_tay_nam": 0,
+      "fallback_thanh_phan": 0
+     }
+    },
+    "v14b_ep08c": {
+     "svg": "D:\\glyph_vector\\hoc_huan_luyen\\dem_ket_qua\\ca_khoa\\1ac04838094aa1aa_hxlc394a656b236\\sdasdascx_page.svg",
+     "kiem": {},
+     "toan_trang": {
+      "so_doan": 1616,
+      "so_C": 1140,
+      "so_L": 476,
+      "diem_noi_khung_8_45": 140,
+      "loi_tay_nam": 0,
+      "fallback_thanh_phan": 0
+     }
+    }
+   },
+   "anh_so_sanh": "_tam_thu_r2\\ca_khoa_v14b_c\\sdasdascx__moc_v12_geoprim_v14b_ep01_v14b_ep08_v14b_ep08c.png"
+  }
+ }
+}

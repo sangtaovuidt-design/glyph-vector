@@ -1,0 +1,128 @@
+{
+  "status": "completed",
+  "epochs_run": 8,
+  "best_epoch": 1,
+  "best_diem_chon": 0.005892827318376944,
+  "chon_theo": "qua cổng (không GIAM_THAT trên 12 tập của bo_kiem_hoi_quy so với mốc) và điểm cao nhất = trung bình chênh 3 chỉ số trên ['v8', 'v9', 'v11_blur', 'v12', 'cyrpack_r2', 'embassy_r2', 'knockout_r2', 'negfonts_r2']; chênh dưới 0.0005 thì giữ epoch sớm hơn. Chọn cuối cùng còn phải xét số trên SVG cuối và ca khóa (BH-005).",
+  "init_checkpoint": "D:\\glyph_vector\\v12_multi\\run_v12\\best.pt",
+  "init_sha256": "65317f97ea6931ae3842fb75c512f809e150dcae8f8819d39105d546e2987f79",
+  "moc_neo": "D:\\glyph_vector\\v12_multi\\run_v12\\best.pt",
+  "moc_sha256": "65317f97ea6931ae3842fb75c512f809e150dcae8f8819d39105d546e2987f79",
+  "best_checkpoint_sha256": "41676ea93ed2c4a47ec21b980eddb20ee4f9900eb678342fe9a0751f788b3cf3",
+  "phien_ban_so_font": "2026-12-07c",
+  "du_lieu": [
+    {
+      "ten": "v12",
+      "cache": "v12_multi/data_cache",
+      "anh_moi_epoch": 8000,
+      "so_anh_train": 10924,
+      "dau_van_tay": "3f0df81ab55f0382"
+    },
+    {
+      "ten": "v11_blur",
+      "cache": "v11_multi/data_cache",
+      "anh_moi_epoch": 8000,
+      "so_anh_train": 13704,
+      "dau_van_tay": "4b19a166f93c0eae"
+    },
+    {
+      "ten": "v9",
+      "cache": "v9_multi/data_cache",
+      "anh_moi_epoch": 6000,
+      "so_anh_train": 9568,
+      "dau_van_tay": "9207ffff0cd4e3db"
+    },
+    {
+      "ten": "v8",
+      "cache": "v8_multi/data_cache",
+      "anh_moi_epoch": 6000,
+      "so_anh_train": 22050,
+      "dau_van_tay": "8cdbde4451ec2ed8"
+    },
+    {
+      "ten": "cyrpack_r2",
+      "cache": "v12_multi/data_cache_cyrpack_r2",
+      "anh_moi_epoch": 3000,
+      "so_anh_train": 5156,
+      "dau_van_tay": "92590f57fba2732d"
+    },
+    {
+      "ten": "embassy_r2",
+      "cache": "v12_multi/data_cache_embassy_r2",
+      "anh_moi_epoch": 3500,
+      "so_anh_train": 4800,
+      "dau_van_tay": "c304c5c54d3e93ef"
+    },
+    {
+      "ten": "knockout_r2",
+      "cache": "v12_multi/data_cache_knockout_r2",
+      "anh_moi_epoch": 3000,
+      "so_anh_train": 4000,
+      "dau_van_tay": "b654c1f795f21e6d"
+    },
+    {
+      "ten": "negfonts_r2",
+      "cache": "v12_multi/data_cache_negfonts_r2",
+      "anh_moi_epoch": 4500,
+      "so_anh_train": 6400,
+      "dau_van_tay": "dd428a75189d58f1"
+    }
+  ],
+  "bo_kiem_hoi_quy": [
+    "v8",
+    "v9",
+    "v11_blur",
+    "v12",
+    "cyrpack",
+    "embassy",
+    "knockout",
+    "negfonts",
+    "cyrpack_r2",
+    "embassy_r2",
+    "knockout_r2",
+    "negfonts_r2"
+  ],
+  "tap_chon": [
+    "v8",
+    "v9",
+    "v11_blur",
+    "v12",
+    "cyrpack_r2",
+    "embassy_r2",
+    "knockout_r2",
+    "negfonts_r2"
+  ],
+  "bo_khong_on_lai": {
+    "cyrpack": "thay bằng cyrpack_r2 (cùng script, font theo sổ, bỏ Futura BT)",
+    "embassy": "thay bằng embassy_r2 (cùng script, font theo sổ)",
+    "knockout": "thay bằng knockout_r2 (cùng script, font theo sổ)",
+    "negfonts": "thay bằng negfonts_r2 (cùng script, font theo sổ)"
+  },
+  "sieu_tham_so": {
+    "run": "v14_multi\\run_v14b",
+    "init": "v12_multi/run_v12/best.pt",
+    "epochs": 8,
+    "batch_size": 32,
+    "trunk_lr": 1.4e-05,
+    "sdf_lr": 4e-05,
+    "corner_lr": 4e-05,
+    "l2sp": 150.0,
+    "l2sp_goc": 2.0,
+    "chon_hon": 0.0005,
+    "so_anh": [
+      "v8=6000",
+      "v9=6000",
+      "v11_blur=8000",
+      "cyrpack_r2=3000",
+      "embassy_r2=3500",
+      "knockout_r2=3000",
+      "negfonts_r2=4500"
+    ],
+    "num_workers": 4,
+    "resume": false,
+    "thu": false
+  },
+  "bao_cao_hoi_quy_moi_epoch": "hoi_quy_epXX.json trong thư mục run",
+  "test_used_for_selection": false,
+  "seconds": 5719.4
+}
